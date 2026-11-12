@@ -1,0 +1,18 @@
+# Use only the isolated benchmark project/database prepared by scripts/load-fixture.sql.
+services:
+  db:
+    cpuset: "0,1"
+    cpus: 2.0
+    command: ["postgres", "-c", "shared_preload_libraries=pg_stat_statements"]
+  app:
+    cpuset: "0,1"
+    cpus: 2.0
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://db:5432/food_manager_load_test?reWriteBatchedInserts=true
+      CATALOG_DEMO_ENABLED: "false"
+  proxy:
+    cpuset: "0,1"
+    cpus: 2.0
+  backup:
+    cpuset: "0,1"
+    cpus: 2.0

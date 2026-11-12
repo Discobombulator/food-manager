@@ -1,0 +1,13 @@
+# Prepared for the final deployment stage. No .env import; secrets supplied by the host.
+spring:
+  datasource:
+    url: ${PRODUCTION_DB_URL}
+    username: ${PRODUCTION_DB_USER}
+    password: ${PRODUCTION_DB_PASSWORD}
+catalog:
+  demo-enabled: false
+server:
+  servlet:
+    session:
+      cookie:
+        secure: true

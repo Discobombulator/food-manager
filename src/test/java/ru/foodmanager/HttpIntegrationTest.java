@@ -1,0 +1,508 @@
+package ru.foodmanager;
+
+import com.fasterxml.jackson.databind.*;
+import org.junit.jupiter.api.*;
+import org.junit.jupiter.api.condition.EnabledIfEnvironmentVariable;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.boot.test.web.server.LocalServerPort;
+import org.springframework.jdbc.core.JdbcTemplate;
+import org.springframework.test.context.DynamicPropertyRegistry;
+import org.springframework.test.context.DynamicPropertySource;
+import org.springframework.test.context.ActiveProfiles;
+import java.net.*;
+import java.net.http.*;
+import java.util.*;
+import java.time.*;
+import ru.foodmanager.catalog.CatalogImportService;
+import static org.assertj.core.api.Assertions.*;
+
+@SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT)
+@ActiveProfiles("test")
+@EnabledIfEnvironmentVariable(named = "TEST_DB_URL", matches = ".+")
+class HttpIntegrationTest {
+    @DynamicPropertySource static void database(DynamicPropertyRegistry registry) {
+        registry.add("spring.datasource.url", () -> System.getenv("TEST_DB_URL"));
+        registry.add("spring.datasource.username", () -> System.getenv().getOrDefault("TEST_DB_USER", "food_test"));
+        registry.add("spring.datasource.password", () -> System.getenv().getOrDefault("TEST_DB_PASSWORD", ""));
+        registry.add("server.servlet.session.cookie.secure", () -> "false");
+        registry.add("limits.registration-per-ip",()->"100");
+        registry.add("health.internal.probes",()->"true");
+        registry.add("server.servlet.session.cookie.name",()->"FOOD_MANAGER_TEST_SESSION");
+    }
+    @LocalServerPort int port;
+    @Autowired ObjectMapper json;
+    @Autowired JdbcTemplate jdbc;
+    @Autowired CatalogImportService importer;
+    @Autowired ru.foodmanager.catalog.CatalogRepository catalog;
+    @Autowired ru.foodmanager.planning.PlanningService planning;
+    @Autowired ru.foodmanager.identity.AccountService accounts;
+    @Autowired ru.foodmanager.profile.ProfileService profiles;
+    @Autowired ru.foodmanager.discovery.DiscoveryService discovery;
+    @Autowired ru.foodmanager.api.SchemaContractValidator schemaValidator;
+    private HttpClient client;
+    private String token;
+    @BeforeEach void browser() { client = HttpClient.newBuilder().cookieHandler(new CookieManager(null, CookiePolicy.ACCEPT_ALL)).build(); }
+    private HttpResponse<String> request(String method, String path, String body, boolean csrf) throws Exception {
+        return request(method,path,body,csrf,Map.of());
+    }
+    private HttpResponse<String> request(String method,String path,String body,boolean csrf,Map<String,String> headers) throws Exception {
+        var builder = HttpRequest.newBuilder(URI.create("http://localhost:" + port + "/api/v1" + path));
+        if (csrf) builder.header("X-CSRF-TOKEN", token);
+        headers.forEach(builder::header);
+        builder.header("Content-Type", "application/json").method(method,
+                body == null ? HttpRequest.BodyPublishers.noBody() : HttpRequest.BodyPublishers.ofString(body));
+        return client.send(builder.build(), HttpResponse.BodyHandlers.ofString());
+    }
+    private void account() throws Exception {
+        csrf();String credentials="{\"login\":\"test_"+UUID.randomUUID().toString().replace("-","").substring(0,20)+"\",\"password\":\"long password for tests\"}";
+        assertThat(request("POST","/auth/register",credentials,true).statusCode()).isEqualTo(201);
+        assertThat(request("POST","/auth/login",credentials,true).statusCode()).isEqualTo(200);csrf();
+        assertThat(request("PUT","/me/profile","{\"name\":\"Тестовый пользователь\"}",true).statusCode()).isEqualTo(200);
+        assertThat(settings(List.of()).statusCode()).isEqualTo(200);
+    }
+    private HttpResponse<String> settings(List<String> allergens) throws Exception {
+        return request("PUT","/me/food-settings",json.writeValueAsString(Map.of("allergenIds",allergens,"excludedIngredientIds",List.of(),"preferenceTagIds",List.of(),"onboardingCompleted",true)),true);
+    }
+    private String date() { return LocalDate.now(ZoneId.of("Asia/Yekaterinburg")).toString(); }
+    private HttpResponse<String> generate(int days,String key) throws Exception {
+        return request("POST","/meal-plans/generate","{\"startDate\":\""+date()+"\",\"daysCount\":"+days+"}",true,Map.of("Idempotency-Key",key));
+    }
+    private List<UUID> likeOnePerMeal() throws Exception {
+        var dishes=jdbc.queryForList("SELECT DISTINCT ON (m.meal_type) v.dish_id FROM dish_versions v JOIN dish_meal_types m ON m.dish_version_id=v.id WHERE v.state='PUBLISHED' ORDER BY m.meal_type,v.dish_id",UUID.class);
+        for(UUID dish:dishes) assertThat(request("PUT","/dishes/"+dish+"/reaction","{\"reaction\":\"LIKE\"}",true).statusCode()).isEqualTo(200);
+        return dishes;
+    }
+    @Test void settingsCountOnlyOwnedSavedMenusAndOnlyChangedHardRestrictions() throws Exception {
+        account();likeOnePerMeal();
+        var menu=json.readTree(generate(7,UUID.randomUUID().toString()).body());
+        String plan=menu.at("/plan/id").asText();
+        assertThat(request("POST","/meal-plans/"+plan+"/save","{\"expectedRevision\":1}",true).statusCode()).isEqualTo(200);
+        assertThat(generate(1,UUID.randomUUID().toString()).statusCode()).isEqualTo(201); // Draft does not count.
+        var owner=client;String ownerToken=token;
+        client=HttpClient.newBuilder().cookieHandler(new CookieManager(null,CookiePolicy.ACCEPT_ALL)).build();
+        account();likeOnePerMeal();
+        var foreign=json.readTree(generate(1,UUID.randomUUID().toString()).body());
+        assertThat(request("POST","/meal-plans/"+foreign.at("/plan/id").asText()+"/save","{\"expectedRevision\":1}",true).statusCode()).isEqualTo(200);
+        client=owner;token=ownerToken;
+        var allergens=jdbc.queryForList("SELECT DISTINCT a.allergen_id FROM meal_plan_items i JOIN dish_ingredients d ON d.dish_version_id=i.dish_version_id JOIN ingredient_allergens a ON a.ingredient_id=d.ingredient_id WHERE i.plan_id=?",UUID.class,UUID.fromString(plan)).stream().map(UUID::toString).toList();
+        assertThat(allergens).isNotEmpty();
+        var added=json.readTree(settings(allergens).body());
+        assertThat(added.get("affectedSavedPlans").asLong()).isEqualTo(1);
+        assertThat(added.get("onboardingCompleted").asBoolean()).isTrue();
+        var repeated=json.readTree(settings(allergens).body());
+        assertThat(repeated.get("affectedSavedPlans").asLong()).isZero();
+        assertThat(repeated.get("restrictionsRevision")).isEqualTo(added.get("restrictionsRevision"));
+        assertThat(json.readTree(settings(List.of()).body()).get("affectedSavedPlans").asLong()).isEqualTo(1);
+        String ingredient=menu.at("/items/0/ingredients/0/ingredientId").asText();
+        var body=new LinkedHashMap<String,Object>(Map.of("allergenIds",List.of(),"excludedIngredientIds",List.of(ingredient),"preferenceTagIds",List.of(),"onboardingCompleted",true));
+        var exclusion=request("PUT","/me/food-settings",json.writeValueAsString(body),true);
+        assertThat(exclusion.statusCode()).as(exclusion.body()).isEqualTo(200);
+        assertThat(json.readTree(exclusion.body()).get("affectedSavedPlans").asLong()).isEqualTo(1);
+        body.put("preferenceTagIds",List.of(jdbc.queryForObject("SELECT id FROM tags LIMIT 1",UUID.class).toString()));
+        var preference=request("PUT","/me/food-settings",json.writeValueAsString(body),true);
+        assertThat(preference.statusCode()).as(preference.body()).isEqualTo(200);
+        assertThat(json.readTree(preference.body()).get("affectedSavedPlans").asLong()).isZero();
+    }
+    @Test void internalLoopbackProbeReportsApplicationAndDatabaseReady() throws Exception {
+        var response=client.send(HttpRequest.newBuilder(URI.create("http://localhost:"+port+"/internal/ready")).GET().build(),HttpResponse.BodyHandlers.ofString());
+        assertThat(response.statusCode()).isEqualTo(200);
+        assertThat(json.readTree(response.body()).get("status").asText()).isEqualTo("UP");
+    }
+    @Test void fullMenuLifecycleIdempotencyRevisionShoppingAndRestrictions() throws Exception {
+        account();
+        var missing=generate(1,UUID.randomUUID().toString());
+        assertThat(missing.statusCode()).as(missing.body()).isEqualTo(422);
+        assertThat(json.readTree(missing.body()).at("/details/missingMealTypes")).hasSize(4);
+        likeOnePerMeal();
+        assertThat(json.readTree(request("GET","/meal-plans/eligibility",null,false).body()).get("canGenerate").asBoolean()).isTrue();
+        String key=UUID.randomUUID().toString();var response=generate(7,key);
+        assertThat(response.statusCode()).as(response.body()).isEqualTo(201);
+        var initial=json.readTree(response.body());String id=initial.at("/plan/id").asText();
+        assertThat(initial.get("items")).hasSize(28);
+        assertThat(initial.get("warnings").toString()).contains("REPEATED_DISHES");
+        var duplicate=generate(7,key);assertThat(duplicate.statusCode()).isEqualTo(200);
+        assertThat(json.readTree(duplicate.body()).at("/plan/id").asText()).isEqualTo(id);
+        assertThat(generate(1,key).statusCode()).isEqualTo(409);
+        var first=initial.get("items").get(0);String item=first.get("id").asText();String version=first.get("versionId").asText();
+        var ingredient=first.get("ingredients").get(0);UUID ingredientId=UUID.fromString(ingredient.get("ingredientId").asText());
+        var oldPrice=new java.math.BigDecimal(ingredient.get("price100g").asText());
+        jdbc.update("INSERT INTO ingredient_prices(id,ingredient_id,price_100g,currency,effective_at,source) VALUES (?, ?, ?, 'RUB',now(),'Integration price')",UUID.randomUUID(),ingredientId,oldPrice.add(java.math.BigDecimal.ONE));
+        String patch="{\"expectedRevision\":1,\"portionGrams\":\"250\"}";
+        var patched=request("PATCH","/meal-plans/"+id+"/items/"+item,patch,true);
+        assertThat(patched.statusCode()).as(patched.body()).isEqualTo(200);
+        var changed=json.readTree(patched.body());assertThat(changed.at("/plan/revision").asInt()).isEqualTo(2);
+        var changedFirst=changed.get("items").get(0);assertThat(changedFirst.get("portionGrams").asText()).isEqualTo("250.000");
+        assertThat(new java.math.BigDecimal(changedFirst.get("ingredients").get(0).get("price100g").asText())).isEqualByComparingTo(oldPrice);
+        assertThat(request("PATCH","/meal-plans/"+id+"/items/"+item,patch,true).statusCode()).isEqualTo(409);
+        assertThat(request("PATCH","/meal-plans/"+id+"/items/"+UUID.randomUUID(),"{\"expectedRevision\":2,\"portionGrams\":250}",true).statusCode()).isEqualTo(404);
+        var alternatives=request("GET","/meal-plans/"+id+"/items/"+item+"/alternatives",null,false);
+        assertThat(alternatives.statusCode()).as(alternatives.body()).isEqualTo(200);
+        String replacement=json.readTree(alternatives.body()).get("items").get(0).get("id").asText();
+        var replaced=request("PATCH","/meal-plans/"+id+"/items/"+item,"{\"expectedRevision\":2,\"dishId\":\""+replacement+"\"}",true);
+        assertThat(replaced.statusCode()).as(replaced.body()).isEqualTo(200);
+        var saved=request("POST","/meal-plans/"+id+"/save","{\"expectedRevision\":3}",true);
+        assertThat(saved.statusCode()).as(saved.body()).isEqualTo(200);
+        assertThat(json.readTree(saved.body()).at("/plan/state").asText()).isEqualTo("SAVED");
+        var shopping=request("GET","/meal-plans/"+id+"/shopping-list",null,false);
+        assertThat(shopping.statusCode()).as(shopping.body()).isEqualTo(200);
+        assertThat(new java.math.BigDecimal(json.readTree(shopping.body()).get("totalCost").asText()))
+                .isEqualByComparingTo(new java.math.BigDecimal(json.readTree(saved.body()).at("/totals/cost").asText()));
+        var allergen=jdbc.queryForList("SELECT DISTINCT ia.allergen_id FROM meal_plan_items mi JOIN dish_ingredients di ON di.dish_version_id=mi.dish_version_id JOIN ingredient_allergens ia ON ia.ingredient_id=di.ingredient_id WHERE mi.plan_id=?",UUID.class,UUID.fromString(id));
+        assertThat(allergen).isNotEmpty();
+        {
+            assertThat(settings(allergen.stream().map(UUID::toString).toList()).statusCode()).isEqualTo(200);
+            var conflict=json.readTree(request("GET","/meal-plans/"+id,null,false).body());assertThat(conflict.get("hasConflicts").asBoolean()).isTrue();
+            assertThat(request("POST","/meal-plans/"+id+"/save","{\"expectedRevision\":4}",true).statusCode()).isEqualTo(422);
+        }
+        // A different browser/account must never read, change or delete this plan.
+        var owner=client;String ownerToken=token;client=HttpClient.newBuilder().cookieHandler(new CookieManager(null,CookiePolicy.ACCEPT_ALL)).build();account();
+        assertThat(request("GET","/meal-plans/"+id,null,false).statusCode()).isEqualTo(404);
+        assertThat(request("DELETE","/meal-plans/"+id+"?expectedRevision=4",null,true).statusCode()).isEqualTo(404);
+        assertThat(request("PATCH","/meal-plans/"+id+"/items/"+item,"{\"expectedRevision\":4,\"portionGrams\":100}",true).statusCode()).isEqualTo(404);
+        client=owner;token=ownerToken;
+        assertThat(request("DELETE","/meal-plans/"+id+"?expectedRevision=4",null,true).statusCode()).isEqualTo(204);
+        assertThat(jdbc.queryForObject("SELECT count(*) FROM meal_plan_items WHERE plan_id=?",Integer.class,UUID.fromString(id))).isZero();
+        assertThat(jdbc.queryForObject("SELECT count(*) FROM dish_versions WHERE id=?",Integer.class,UUID.fromString(version))).isEqualTo(1);
+    }
+    @Test void favoritesReactionsCursorAndHardExclusions() throws Exception {
+        account();var response=request("GET","/dishes/feed?limit=1",null,false);assertThat(response.statusCode()).as(response.body()).isEqualTo(200);
+        var feed=json.readTree(response.body());String dish=feed.get("items").get(0).get("id").asText();String cursor=feed.get("nextCursor").asText();
+        assertThat(request("PUT","/favorites/"+dish,null,true).statusCode()).isEqualTo(200);
+        assertThat(request("GET","/dishes/feed?limit=1&cursor="+cursor,null,false).statusCode()).isEqualTo(200);
+        var fav=json.readTree(request("GET","/favorites",null,false).body()).get("items");assertThat(fav).hasSize(1);assertThat(fav.get(0).get("reaction").asText()).isEqualTo("LIKE");
+        assertThat(request("DELETE","/favorites/"+dish,null,true).statusCode()).isEqualTo(204);
+        assertThat(json.readTree(request("GET","/me/reactions?reaction=LIKE",null,false).body()).get("items")).hasSize(1);
+        assertThat(request("PUT","/favorites/"+dish,null,true).statusCode()).isEqualTo(200);
+        assertThat(request("PUT","/dishes/"+dish+"/reaction","{\"reaction\":\"SKIP\"}",true).statusCode()).isEqualTo(200);
+        assertThat(json.readTree(request("GET","/favorites",null,false).body()).get("items")).isEmpty();
+        assertThat(request("DELETE","/dishes/"+dish+"/reaction",null,true).statusCode()).isEqualTo(204);
+        assertThat(settings(List.of("00000000-0000-0000-0000-000000000002")).statusCode()).isEqualTo(200);
+        assertThat(request("GET","/dishes/feed?cursor="+cursor,null,false).statusCode()).isEqualTo(409);
+        var dishes=json.readTree(request("GET","/dishes/feed?limit=50",null,false).body()).get("items");
+        for(var d:dishes) {
+            UUID version=UUID.fromString(d.get("versionId").asText());
+            assertThat(jdbc.queryForObject("SELECT count(*) FROM dish_ingredients di JOIN ingredient_allergens ia ON ia.ingredient_id=di.ingredient_id WHERE di.dish_version_id=? AND ia.allergen_id='00000000-0000-0000-0000-000000000002'",Integer.class,version)).isZero();
+        }
+        assertThat(request("GET","/ingredients?q=молоко&limit=50",null,false).statusCode()).isEqualTo(200);
+    }
+    @Test void schemaDriftIsRejectedEvenWhenFlywayHistoryIsUnchanged() {
+        jdbc.execute("ALTER TABLE user_profiles ALTER COLUMN name DROP NOT NULL");
+        try {
+            assertThatThrownBy(schemaValidator::validate).isInstanceOf(IllegalStateException.class)
+                    .hasMessageContaining("user_profiles.name").hasMessageContaining("required=true");
+            new org.springframework.boot.test.context.runner.ApplicationContextRunner()
+                    .withBean(JdbcTemplate.class,()->jdbc).withBean(ObjectMapper.class,()->json)
+                    .withUserConfiguration(ru.foodmanager.api.SchemaContractValidator.class)
+                    .run(context->{
+                        assertThat(context).hasFailed();
+                        assertThat(context.getStartupFailure()).hasRootCauseInstanceOf(IllegalStateException.class)
+                                .hasStackTraceContaining("user_profiles.name");
+                    });
+        } finally {
+            jdbc.execute("ALTER TABLE user_profiles ALTER COLUMN name SET NOT NULL");
+        }
+        schemaValidator.validate();
+    }
+    @Test void possibleAllergenTracesExcludeFeedAndConflictWithSavedMenu() throws Exception {
+        account();likeOnePerMeal();
+        var generated=generate(1,UUID.randomUUID().toString());
+        assertThat(generated.statusCode()).as(generated.body()).isEqualTo(201);
+        var plan=json.readTree(generated.body());
+        String planId=plan.at("/plan/id").asText();
+        UUID ingredient=UUID.fromString(plan.at("/items/0/ingredients/0/ingredientId").asText());
+        UUID allergen=UUID.randomUUID();
+        jdbc.update("INSERT INTO allergens(id,code,name) VALUES (?,?,?)",allergen,"TEST_"+allergen.toString().replace("-", "").substring(0,12),"Тест возможных следов");
+        try {
+            jdbc.update("INSERT INTO ingredient_allergens(ingredient_id,allergen_id,presence) VALUES (?,?,'MAY_CONTAIN')",ingredient,allergen);
+            assertThat(settings(List.of(allergen.toString())).statusCode()).isEqualTo(200);
+            var feed=json.readTree(request("GET","/dishes/feed?limit=50",null,false).body()).get("items");
+            for(var dish:feed) assertThat(jdbc.queryForObject("SELECT count(*) FROM dish_ingredients WHERE dish_version_id=? AND ingredient_id=?",Integer.class,UUID.fromString(dish.get("versionId").asText()),ingredient)).isZero();
+            var historical=json.readTree(request("GET","/meal-plans/"+planId,null,false).body());
+            assertThat(historical.get("hasConflicts").asBoolean()).isTrue();
+            assertThat(request("POST","/meal-plans/"+planId+"/save","{\"expectedRevision\":1}",true).statusCode()).isEqualTo(422);
+        } finally {
+            settings(List.of());
+            jdbc.update("DELETE FROM ingredient_allergens WHERE allergen_id=?",allergen);
+            jdbc.update("DELETE FROM allergens WHERE id=?",allergen);
+        }
+    }
+    @Test void importerDryRunIdempotencyAndValidation() throws Exception {
+        byte[] bytes=getClass().getResourceAsStream("/catalog/demo.json").readAllBytes();
+        int before=jdbc.queryForObject("SELECT count(*) FROM dish_versions",Integer.class);
+        var dry=importer.run(bytes,true,true);assertThat(dry.valid()).isTrue();assertThat(dry.alreadyImported()).isTrue();
+        assertThat(importer.run(bytes,false,true).alreadyImported()).isTrue();
+        assertThat(jdbc.queryForObject("SELECT count(*) FROM dish_versions",Integer.class)).isEqualTo(before);
+        var tree=(com.fasterxml.jackson.databind.node.ObjectNode)json.readTree(bytes);
+        ((com.fasterxml.jackson.databind.node.ObjectNode)tree.get("dishes").get(0)).put("difficulty",6);
+        var bad=importer.run(json.writeValueAsBytes(tree),false,true);assertThat(bad.valid()).isFalse();assertThat(bad.errors().toString()).contains("difficulty");
+        assertThat(jdbc.queryForObject("SELECT count(*) FROM dish_versions",Integer.class)).isEqualTo(before);
+        assertThat(importer.run(bytes,true,false).valid()).isFalse();
+    }
+    @Test void concurrentDuplicateGenerationCreatesOnePlan() throws Exception {
+        account();likeOnePerMeal();String key=UUID.randomUUID().toString();
+        var builder=HttpRequest.newBuilder(URI.create("http://localhost:"+port+"/api/v1/meal-plans/generate"))
+                .header("Content-Type","application/json").header("X-CSRF-TOKEN",token).header("Idempotency-Key",key)
+                .POST(HttpRequest.BodyPublishers.ofString("{\"startDate\":\""+date()+"\",\"daysCount\":7}"));
+        var request=builder.build();var a=client.sendAsync(request,HttpResponse.BodyHandlers.ofString());var b=client.sendAsync(request,HttpResponse.BodyHandlers.ofString());
+        var ar=a.get();var br=b.get();assertThat(List.of(ar.statusCode(),br.statusCode())).containsExactlyInAnyOrder(200,201);
+        assertThat(json.readTree(ar.body()).at("/plan/id").asText()).isEqualTo(json.readTree(br.body()).at("/plan/id").asText());
+        assertThat(jdbc.queryForObject("SELECT count(*) FROM meal_plans WHERE request_key=?",Integer.class,UUID.fromString(key))).isEqualTo(1);
+    }
+    @Test void rejectsLargeBodiesAndProvidesTraceId() throws Exception {
+        var result=request("POST","/auth/register","{\"login\":\""+"x".repeat(70_000)+"\"}",false);
+        assertThat(result.statusCode()).isEqualTo(413);
+        assertThat(result.headers().firstValue("X-Trace-Id").orElseThrow()).isEqualTo(json.readTree(result.body()).get("traceId").asText());
+    }
+    @Test void concurrentEditsCannotOverwriteAndItemMustBelongToPlan() throws Exception {
+        account();likeOnePerMeal();
+        var a=json.readTree(generate(1,UUID.randomUUID().toString()).body());var b=json.readTree(generate(1,UUID.randomUUID().toString()).body());
+        String id=a.at("/plan/id").asText(),item=a.get("items").get(0).get("id").asText(),foreign=b.get("items").get(0).get("id").asText();
+        for(String route:List.of("/recipe","/alternatives"))assertThat(request("GET","/meal-plans/"+id+"/items/"+foreign+route,null,false).statusCode()).isEqualTo(404);
+        assertThat(request("PATCH","/meal-plans/"+id+"/items/"+foreign,"{\"expectedRevision\":1,\"portionGrams\":100}",true).statusCode()).isEqualTo(404);
+        var requests=new ArrayList<java.util.concurrent.CompletableFuture<HttpResponse<String>>>();
+        for(int mass:List.of(100,500)){
+            var req=HttpRequest.newBuilder(URI.create("http://localhost:"+port+"/api/v1/meal-plans/"+id+"/items/"+item))
+                    .header("Content-Type","application/json").header("X-CSRF-TOKEN",token)
+                    .method("PATCH",HttpRequest.BodyPublishers.ofString("{\"expectedRevision\":1,\"portionGrams\":"+mass+"}")).build();
+            requests.add(client.sendAsync(req,HttpResponse.BodyHandlers.ofString()));
+        }
+        var first=requests.get(0).get();var second=requests.get(1).get();
+        assertThat(List.of(first.statusCode(),second.statusCode())).containsExactlyInAnyOrder(200,409);
+        var current=json.readTree(request("GET","/meal-plans/"+id,null,false).body());assertThat(current.at("/plan/revision").asInt()).isEqualTo(2);
+        var winner=json.readTree((first.statusCode()==200?first:second).body());assertThat(current.get("items")).isEqualTo(winner.get("items"));
+    }
+    @Test void invalidMutationsDoNotChangePlanAndSavedRepeatIsIdempotent() throws Exception {
+        account();likeOnePerMeal();var created=json.readTree(generate(1,UUID.randomUUID().toString()).body());
+        String id=created.at("/plan/id").asText(),item=created.get("items").get(0).get("id").asText(),dish=created.get("items").get(0).get("dishId").asText();
+        assertThat(request("POST","/meal-plans/generate","{\"startDate\":\""+date()+"\",\"daysCount\":1}",true).statusCode()).isEqualTo(400);
+        assertThat(request("PATCH","/meal-plans/"+id+"/items/"+item,"{\"expectedRevision\":1,\"portionGrams\":200,\"dishId\":\""+dish+"\"}",true).statusCode()).isEqualTo(400);
+        assertThat(request("PATCH","/meal-plans/"+id+"/items/"+item,"{\"expectedRevision\":1,\"portionGrams\":0}",true).statusCode()).isEqualTo(400);
+        assertThat(request("PATCH","/meal-plans/"+id+"/items/"+item,"{\"expectedRevision\":1,\"portionGrams\":2001}",true).statusCode()).isEqualTo(400);
+        assertThat(json.readTree(request("GET","/meal-plans/"+id,null,false).body()).at("/plan/revision").asInt()).isEqualTo(1);
+        var saved=request("POST","/meal-plans/"+id+"/save","{\"expectedRevision\":1}",true);assertThat(saved.statusCode()).isEqualTo(200);
+        var repeat=request("POST","/meal-plans/"+id+"/save","{\"expectedRevision\":2}",true);assertThat(repeat.statusCode()).isEqualTo(200);
+        assertThat(json.readTree(repeat.body()).at("/plan/revision").asInt()).isEqualTo(2);
+    }
+    @Test void failedLoginWindowReturns429AndRetryAfter() throws Exception {
+        csrf();String credentials="{\"login\":\"missing_"+UUID.randomUUID().toString().replace("-","").substring(0,16)+"\",\"password\":\"incorrect password 123\"}";
+        for(int i=0;i<5;i++)assertThat(request("POST","/auth/login",credentials,true).statusCode()).isEqualTo(401);
+        var limited=request("POST","/auth/login",credentials,true);assertThat(limited.statusCode()).isEqualTo(429);
+        assertThat(Integer.parseInt(limited.headers().firstValue("Retry-After").orElseThrow())).isBetween(1,901);
+        assertThat(json.readTree(limited.body()).get("code").asText()).isEqualTo("RATE_LIMITED");
+    }
+    @Test void operatorMetricsAreNotExposedToRegularUsers() throws Exception {
+        account();likeOnePerMeal();assertThat(generate(1,UUID.randomUUID().toString()).statusCode()).isEqualTo(201);
+        var metricsUrl=URI.create("http://localhost:"+port+"/actuator/metrics/food_manager.generation");
+        assertThat(client.send(HttpRequest.newBuilder(metricsUrl).GET().build(),HttpResponse.BodyHandlers.ofString()).statusCode()).isEqualTo(403);
+        UUID id=UUID.fromString(json.readTree(request("GET","/me",null,false).body()).get("id").asText());
+        jdbc.update("UPDATE users SET role='OPERATOR' WHERE id=?",id);
+        String login=jdbc.queryForObject("SELECT login FROM users WHERE id=?",String.class,id);
+        var credentials=json.writeValueAsString(Map.of("login",login,"password","long password for tests"));
+        assertThat(request("POST","/auth/login",credentials,true).statusCode()).isEqualTo(200);csrf();
+        var result=client.send(HttpRequest.newBuilder(metricsUrl).GET().build(),HttpResponse.BodyHandlers.ofString());
+        assertThat(result.statusCode()).as(result.body()).isEqualTo(200);
+        assertThat(json.readTree(result.body()).get("name").asText()).isEqualTo("food_manager.generation");
+        var ready=client.send(HttpRequest.newBuilder(URI.create("http://localhost:"+port+"/actuator/health/readiness")).GET().build(),HttpResponse.BodyHandlers.ofString());
+        assertThat(ready.statusCode()).isEqualTo(200);
+        assertThat(json.readTree(ready.body()).get("status").asText()).isEqualTo("UP");
+    }
+    @Test void databaseCannotPersistAnAuthenticatedSessionForDeletedAccount() {
+        UUID session=UUID.randomUUID();
+        assertThatThrownBy(()->jdbc.update("INSERT INTO spring_session(primary_id,session_id,creation_time,last_access_time,max_inactive_interval,expiry_time,principal_name) VALUES (?, ?, 1, 1, 3600, 9999999999999, ?)",
+                session.toString(),session.toString(),UUID.randomUUID().toString())).isInstanceOf(org.springframework.dao.DataIntegrityViolationException.class);
+    }
+    @Test @org.springframework.transaction.annotation.Transactional
+    void referenceCatalogHasOneHundredActiveRecipesAndCanBuildAWeek() throws Exception {
+        var bytes=getClass().getResourceAsStream("/catalog/reference-100.json").readAllBytes();
+        var dry=importer.run(bytes,true,true);assertThat(dry.valid()).as(dry.errors().toString()).isTrue();
+        var result=importer.run(bytes,false,true);assertThat(result.valid()).as(result.errors().toString()).isTrue();
+        assertThat(jdbc.queryForObject("SELECT count(*) FROM dishes WHERE active",Integer.class)).isEqualTo(100);
+        var world=catalog.load(Instant.now());var active=world.current().values().stream().filter(r->r.active()).toList();assertThat(active).hasSize(100);
+        for(var meal:ru.foodmanager.planning.PlanGenerator.MealType.values())assertThat(active.stream().filter(r->r.mealTypes().contains(meal)).count()).isGreaterThanOrEqualTo(20);
+        UUID user=accounts.register("test_"+UUID.randomUUID().toString().replace("-","").substring(0,20),"long password for tests");
+        profiles.update(user,"Каталог 100",null,null);profiles.settings(user,Set.of(),Set.of(),Set.of(),true);
+        for(var meal:ru.foodmanager.planning.PlanGenerator.MealType.values()) {
+            var r=active.stream().filter(x->x.mealTypes().contains(meal)).findFirst().orElseThrow();discovery.react(user,r.dishId(),"LIKE",null);
+        }
+        var generated=planning.generate(user,LocalDate.now(ZoneId.of("Asia/Yekaterinburg")),7,UUID.randomUUID()).view();
+        assertThat(generated.items()).hasSize(28);assertThat(generated.hasConflicts()).isFalse();assertThat(generated.totals().cost()).isPositive();
+        assertThat(planning.shopping(user,generated.plan().id()).items()).isNotEmpty();
+        assertThat(importer.run(bytes,false,true).alreadyImported()).isTrue();
+        // A catalog-wide price refresh must not publish identical recipe versions or rewrite old snapshots.
+        long versionCount=jdbc.queryForObject("SELECT count(*) FROM dish_versions",Long.class);
+        var snapshot=generated.items().getFirst().ingredients().getFirst();
+        String code=jdbc.queryForObject("SELECT code FROM ingredients WHERE id=?",String.class,snapshot.ingredientId());
+        var refreshed=(com.fasterxml.jackson.databind.node.ObjectNode)json.readTree(bytes);
+        for(var product:refreshed.withArray("ingredients")) if(product.get("code").asText().equals(code)) {
+            var changed=(com.fasterxml.jackson.databind.node.ObjectNode)product;
+            changed.put("price100g",snapshot.price100g().add(java.math.BigDecimal.TEN));
+            changed.put("priceEffectiveAt",Instant.now().toString());
+            changed.put("priceSource","Integration price-only refresh");
+        }
+        var priceImport=importer.run(json.writeValueAsBytes(refreshed),false,true);
+        assertThat(priceImport.valid()).as(priceImport.errors().toString()).isTrue();
+        assertThat(jdbc.queryForObject("SELECT count(*) FROM dish_versions",Long.class)).isEqualTo(versionCount);
+        var preserved=planning.read(user,generated.plan().id());
+        assertThat(preserved.totals().cost()).isEqualByComparingTo(generated.totals().cost());
+        assertThat(preserved.items().getFirst().ingredients()).isEqualTo(generated.items().getFirst().ingredients());
+        var current=catalog.load(Instant.now()).versions().get(generated.items().getFirst().versionId());
+        assertThat(current.ingredients().stream().filter(i->i.id().equals(snapshot.ingredientId())).findFirst().orElseThrow().price100g())
+                .isEqualByComparingTo(snapshot.price100g().add(java.math.BigDecimal.TEN));
+    }
+    @Test void snapshotWriteFailureRollsBackEntirePlan() throws Exception {
+        account();likeOnePerMeal();String key=UUID.randomUUID().toString();
+        jdbc.execute("CREATE FUNCTION test_fail_snapshot() RETURNS trigger LANGUAGE plpgsql AS $$ BEGIN RAISE EXCEPTION 'injected test failure'; END $$");
+        jdbc.execute("CREATE TRIGGER test_snapshot_failure BEFORE INSERT ON plan_item_ingredients FOR EACH ROW EXECUTE FUNCTION test_fail_snapshot()");
+        try {
+            assertThat(generate(7,key).statusCode()).isEqualTo(500);
+            assertThat(jdbc.queryForObject("SELECT count(*) FROM meal_plans WHERE request_key=?",Integer.class,UUID.fromString(key))).isZero();
+            assertThat(jdbc.queryForObject("SELECT count(*) FROM meal_plan_items i LEFT JOIN meal_plans p ON p.id=i.plan_id WHERE p.id IS NULL",Integer.class)).isZero();
+        } finally {jdbc.execute("DROP TRIGGER test_snapshot_failure ON plan_item_ingredients");jdbc.execute("DROP FUNCTION test_fail_snapshot()");}
+        assertThat(generate(7,key).statusCode()).isEqualTo(201);
+    }
+    @Test void historicalSourcesRemainDistinctForSameIngredientAndPriceDate() throws Exception {
+        account();likeOnePerMeal();
+        var initial=json.readTree(generate(7,UUID.randomUUID().toString()).body());
+        UUID plan=UUID.fromString(initial.at("/plan/id").asText());
+        String ingredient=initial.at("/items/0/ingredients/0/ingredientId").asText();
+        var matching=new ArrayList<String>();
+        for(var item:initial.get("items")) for(var row:item.get("ingredients"))
+            if(row.get("ingredientId").asText().equals(ingredient)) matching.add(item.get("id").asText());
+        assertThat(matching).hasSizeGreaterThanOrEqualTo(2);
+        var expected=Map.of(matching.get(0),"Исторический источник: e\u0301",matching.get(1),"Исторический источник: \u00e9");
+        expected.forEach((item,source)->assertThat(jdbc.update(
+                "UPDATE plan_item_ingredients SET price_source=? WHERE item_id=? AND ingredient_id=?",
+                source,UUID.fromString(item),UUID.fromString(ingredient))).isEqualTo(1));
+        var response=request("GET","/meal-plans/"+plan,null,false);
+        assertThat(response.statusCode()).as(response.body()).isEqualTo(200);
+        var read=json.readTree(response.body());assertThat(read.get("totals")).isEqualTo(initial.get("totals"));
+        for(var item:read.get("items")) if(expected.containsKey(item.get("id").asText()))
+            for(var row:item.get("ingredients")) if(row.get("ingredientId").asText().equals(ingredient))
+                assertThat(row.get("priceSource").asText()).isEqualTo(expected.get(item.get("id").asText()));
+    }
+    @Test void newPublicationPreservesOldMenuRecipeAndTotals() throws Exception {
+        account();likeOnePerMeal();
+        var original=json.readTree(generate(1,UUID.randomUUID().toString()).body());String id=original.at("/plan/id").asText();
+        var tree=(com.fasterxml.jackson.databind.node.ObjectNode)json.readTree(getClass().getResourceAsStream("/catalog/demo.json"));
+        var firstItem=original.get("items").get(0);
+        String changedCode=jdbc.queryForObject("SELECT code FROM dishes WHERE id=?",String.class,UUID.fromString(firstItem.get("dishId").asText()));
+        for(var d:tree.get("dishes"))if(d.get("code").asText().equals(changedCode))
+            ((com.fasterxml.jackson.databind.node.ObjectNode)d).put("name","Новая тестовая версия "+UUID.randomUUID().toString().substring(0,8));
+        UUID previous=jdbc.queryForObject("SELECT v.id FROM dish_versions v JOIN dishes d ON d.id=v.dish_id WHERE d.code=? AND v.state='PUBLISHED'",UUID.class,changedCode);
+        var imported=importer.run(json.writeValueAsBytes(tree),false,true);assertThat(imported.valid()).isTrue();
+        assertThat(jdbc.queryForObject("SELECT state FROM dish_versions WHERE id=?",String.class,previous)).isEqualTo("RETIRED");
+        var preserved=json.readTree(request("GET","/meal-plans/"+id,null,false).body());
+        assertThat(preserved.get("totals")).isEqualTo(original.get("totals"));
+        assertThat(preserved.get("items")).isEqualTo(original.get("items"));
+        var historicalRecipe=request("GET","/meal-plans/"+id+"/items/"+firstItem.get("id").asText()+"/recipe",null,false);
+        assertThat(historicalRecipe.statusCode()).as(historicalRecipe.body()).isEqualTo(200);
+        var oldRecipe=json.readTree(historicalRecipe.body());
+        assertThat(oldRecipe.get("name")).isEqualTo(firstItem.get("name"));
+        assertThat(oldRecipe.get("nutrition100g")).isEqualTo(firstItem.get("nutrition100g"));
+    }
+    private void csrf() throws Exception {
+        var result = request("GET", "/auth/csrf", null, false);
+        assertThat(result.statusCode()).isEqualTo(200);
+        token = json.readTree(result.body()).get("csrfToken").asText();
+    }
+    @Test void simultaneousRegistrationCreatesOneUserAndProfileAndCannotAssignRole() throws Exception {
+        csrf();
+        var other=HttpClient.newBuilder().cookieHandler(new CookieManager(null,CookiePolicy.ACCEPT_ALL)).build();
+        String otherToken=json.readTree(other.send(HttpRequest.newBuilder(URI.create("http://localhost:"+port+"/api/v1/auth/csrf")).GET().build(),HttpResponse.BodyHandlers.ofString()).body()).get("csrfToken").asText();
+        String login="race_"+UUID.randomUUID().toString().replace("-", "").substring(0,20);
+        String body=json.writeValueAsString(Map.of("login",login,"password","simultaneous registration password"));
+        var first=HttpRequest.newBuilder(URI.create("http://localhost:"+port+"/api/v1/auth/register")).header("Content-Type","application/json").header("X-CSRF-TOKEN",token).POST(HttpRequest.BodyPublishers.ofString(body)).build();
+        var second=HttpRequest.newBuilder(URI.create("http://localhost:"+port+"/api/v1/auth/register")).header("Content-Type","application/json").header("X-CSRF-TOKEN",otherToken).POST(HttpRequest.BodyPublishers.ofString(body.replace(login,login.toUpperCase(Locale.ROOT)))).build();
+        var a=client.sendAsync(first,HttpResponse.BodyHandlers.ofString());var b=other.sendAsync(second,HttpResponse.BodyHandlers.ofString());
+        var ar=a.get();var br=b.get();assertThat(List.of(ar.statusCode(),br.statusCode())).containsExactlyInAnyOrder(201,409);
+        assertThat(json.readTree(ar.statusCode()==409?ar.body():br.body()).get("code").asText()).isEqualTo("LOGIN_TAKEN");
+        assertThat(jdbc.queryForObject("SELECT count(*) FROM users WHERE login=?",Integer.class,login)).isEqualTo(1);
+        assertThat(jdbc.queryForObject("SELECT count(*) FROM user_profiles p JOIN users u ON u.id=p.user_id WHERE u.login=?",Integer.class,login)).isEqualTo(1);
+        assertThat(jdbc.queryForObject("SELECT role FROM users WHERE login=?",String.class,login)).isEqualTo("USER");
+        assertThat(request("POST","/auth/register",body.substring(0,body.length()-1)+",\"role\":\"OPERATOR\"}",true).statusCode()).isEqualTo(400);
+    }
+    @Test void loginRotatesSessionAndExpiredSessionCannotReadPersonalData() throws Exception {
+        csrf();
+        String login="expiry_"+UUID.randomUUID().toString().replace("-", "").substring(0,20);
+        String body=json.writeValueAsString(Map.of("login",login,"password","session expiry test password"));
+        assertThat(request("POST","/auth/register",body,true).statusCode()).isEqualTo(201);
+        var cookies=(CookieManager)client.cookieHandler().orElseThrow();
+        String before=cookies.getCookieStore().getCookies().stream().filter(c->c.getName().equals("FOOD_MANAGER_TEST_SESSION")).findFirst().orElseThrow().getValue();
+        var loggedIn=request("POST","/auth/login",body,true);assertThat(loggedIn.statusCode()).isEqualTo(200);
+        String user=json.readTree(loggedIn.body()).get("id").asText();
+        String after=cookies.getCookieStore().getCookies().stream().filter(c->c.getName().equals("FOOD_MANAGER_TEST_SESSION")).findFirst().orElseThrow().getValue();
+        assertThat(after).isNotEqualTo(before);
+        var oldSession=HttpClient.newHttpClient().send(HttpRequest.newBuilder(URI.create("http://localhost:"+port+"/api/v1/me"))
+                .header("Cookie","FOOD_MANAGER_TEST_SESSION="+before).GET().build(),HttpResponse.BodyHandlers.ofString());
+        assertThat(oldSession.statusCode()).isEqualTo(401);
+        assertThat(request("GET","/me",null,false).statusCode()).isEqualTo(200);
+        assertThat(jdbc.queryForObject("SELECT max_inactive_interval FROM spring_session WHERE principal_name=?",Integer.class,user)).isEqualTo(3600);
+        assertThat(jdbc.update("UPDATE spring_session SET last_access_time=0,expiry_time=0 WHERE principal_name=?",user)).isEqualTo(1);
+        assertThat(request("GET","/me",null,false).statusCode()).isEqualTo(401);
+    }
+    @Test void accountSessionProfileAndCsrfLifecycle() throws Exception {
+        assertThat(request("GET", "/me", null, false).statusCode()).isEqualTo(401);
+        csrf();
+        String login = "test_" + UUID.randomUUID().toString().replace("-", "").substring(0, 20);
+        String credentials = "{\"login\":\"" + login + "\",\"password\":\"a long password 123\"}";
+        assertThat(request("POST", "/auth/register", credentials, false).statusCode()).isEqualTo(403);
+        var registered = request("POST", "/auth/register", credentials, true);
+        assertThat(registered.statusCode()).as(registered.body()).isEqualTo(201);
+        var duplicate = request("POST", "/auth/register", credentials, true);
+        assertThat(duplicate.statusCode()).isEqualTo(409);
+        assertThat(json.readTree(duplicate.body()).get("code").asText()).isEqualTo("LOGIN_TAKEN");
+        var hash = jdbc.queryForObject("SELECT password_hash FROM users WHERE login=?", String.class, login);
+        assertThat(hash).startsWith("$argon2id$").doesNotContain("a long password");
+        assertThat(request("POST", "/auth/login", credentials, true).statusCode()).isEqualTo(200);
+        assertThat(request("GET", "/me", null, false).statusCode()).isEqualTo(200);
+        // Authentication rotates CSRF, so the old token must fail.
+        assertThat(request("PUT", "/me/profile", "{\"name\":\"Иван\"}", true).statusCode()).isEqualTo(403);
+        csrf();
+        var profile = request("PUT", "/me/profile", "{\"name\":\"Иван\",\"heightCm\":\"180.0\"}", true);
+        assertThat(profile.statusCode()).as(profile.body()).isEqualTo(200);
+        assertThat(json.readTree(profile.body()).get("heightCm").asText()).isEqualTo("180.0");
+        var settings = request("PUT", "/me/food-settings",
+                "{\"allergenIds\":[\"00000000-0000-0000-0000-000000000002\"],\"excludedIngredientIds\":[],\"preferenceTagIds\":[],\"onboardingCompleted\":true}", true);
+        assertThat(settings.statusCode()).as(settings.body()).isEqualTo(200);
+        assertThat(json.readTree(settings.body()).get("restrictionsRevision").asLong()).isEqualTo(2);
+        assertThat(json.readTree(request("GET", "/me", null, false).body()).get("onboardingCompleted").asBoolean()).isTrue();
+        assertThat(jdbc.queryForObject("SELECT count(*) FROM spring_session WHERE principal_name IS NOT NULL", Integer.class)).isPositive();
+        var loggedOut=request("POST", "/auth/logout", null, true);
+        assertThat(loggedOut.statusCode()).isEqualTo(204);
+        assertThat(loggedOut.headers().allValues("Set-Cookie")).anyMatch(value->value.startsWith("FOOD_MANAGER_TEST_SESSION="));
+        assertThat(loggedOut.headers().allValues("Set-Cookie")).noneMatch(value->value.startsWith("SESSION="));
+        assertThat(request("GET", "/me", null, false).statusCode()).isEqualTo(401);
+    }
+    @Test void cannotCompleteOnboardingWithoutNameAndUnknownReferencesRollback() throws Exception {
+        csrf();
+        String credentials = "{\"login\":\"test_" + UUID.randomUUID().toString().replace("-", "").substring(0,20) + "\",\"password\":\"a long password 123\"}";
+        assertThat(request("POST", "/auth/register", credentials, true).statusCode()).isEqualTo(201);
+        assertThat(request("POST", "/auth/login", credentials, true).statusCode()).isEqualTo(200);
+        csrf();
+        assertThat(request("PUT", "/me/food-settings", "{\"allergenIds\":[],\"excludedIngredientIds\":[],\"preferenceTagIds\":[],\"onboardingCompleted\":true}", true).statusCode()).isEqualTo(400);
+        assertThat(request("PUT", "/me/food-settings", "{\"allergenIds\":[\"ffffffff-ffff-ffff-ffff-ffffffffffff\"],\"excludedIngredientIds\":[],\"preferenceTagIds\":[],\"onboardingCompleted\":false}", true).statusCode()).isEqualTo(400);
+        var unchanged = json.readTree(request("GET", "/me", null, false).body());
+        assertThat(unchanged.get("restrictionsRevision").asLong()).isEqualTo(1);
+        assertThat(unchanged.get("allergenIds")).isEmpty();
+    }
+    @Test void deletingAccountInvalidatesAllBrowserSessions() throws Exception {
+        csrf();
+        String login = "test_" + UUID.randomUUID().toString().replace("-", "").substring(0,20);
+        String credentials = "{\"login\":\"" + login + "\",\"password\":\"a long password 123\"}";
+        assertThat(request("POST", "/auth/register", credentials, true).statusCode()).isEqualTo(201);
+        assertThat(request("POST", "/auth/login", credentials, true).statusCode()).isEqualTo(200);
+        var firstBrowser = client;
+        client = HttpClient.newBuilder().cookieHandler(new CookieManager(null, CookiePolicy.ACCEPT_ALL)).build();
+        csrf();
+        assertThat(request("POST", "/auth/login", credentials, true).statusCode()).isEqualTo(200);
+        csrf();
+        assertThat(request("DELETE", "/me", "{\"currentPassword\":\"wrong password 123\"}", true).statusCode()).isEqualTo(401);
+        assertThat(request("GET", "/me", null, false).statusCode()).isEqualTo(200);
+        assertThat(request("DELETE", "/me", "{\"currentPassword\":\"a long password 123\"}", true).statusCode()).isEqualTo(204);
+        assertThat(request("GET", "/me", null, false).statusCode()).isEqualTo(401);
+        client = firstBrowser;
+        assertThat(request("GET", "/me", null, false).statusCode()).isEqualTo(401);
+        assertThat(jdbc.queryForObject("SELECT count(*) FROM users WHERE login=?", Integer.class, login)).isZero();
+    }
+}

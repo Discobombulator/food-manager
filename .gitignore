@@ -37,3 +37,18 @@ build/
 
 ### Mac OS ###
 .DS_Store
+.env
+src/main/resources/application.yml
+*.log
+.cache/
+frontend/node_modules/
+src/main/resources/static/assets/
+src/main/resources/static/index.html
+frontend/test-results/
+frontend/playwright-report/
+frontend/test-results-reference/
+frontend/playwright-report-reference/
+frontend/test-results-docker/
+frontend/playwright-report-docker/
+frontend/playwright-report*/
+frontend/test-results*/
