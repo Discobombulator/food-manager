@@ -1,9 +1,9 @@
 {
-  "checkedAtUtc": "2026-11-12T16:30:46.056866+00:00",
+  "checkedAtUtc": "2026-11-12T17:00:32.365066+00:00",
   "releaseTag": "v0.1.0",
   "mavenVerify": "passed",
   "server": {
-    "tests": 43,
+    "tests": 44,
     "failures": 0,
     "errors": 0,
     "skipped": 0
@@ -28,5 +28,10 @@
     "ingredients": 30,
     "dishes": 100,
     "rowCountsUnchanged": true
+  },
+  "browserDurationSeconds": 37.4,
+  "localEvidence": {
+    "maven": ".cache/release-numeric-verify.log",
+    "browser": ".cache/release-ui-validated.log"
   }
 }

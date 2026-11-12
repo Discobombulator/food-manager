@@ -104,6 +104,24 @@ class HttpIntegrationTest {
         assertThat(preference.statusCode()).as(preference.body()).isEqualTo(200);
         assertThat(json.readTree(preference.body()).get("affectedSavedPlans").asLong()).isZero();
     }
+    @Test void fractionalIntegerFieldsAreRejectedWithoutChangingMenus() throws Exception {
+        account();likeOnePerMeal();
+        long before=jdbc.queryForObject("SELECT count(*) FROM meal_plans",Long.class);
+        var fractional=request("POST","/meal-plans/generate","{\"startDate\":\""+date()+"\",\"daysCount\":1.5}",true,Map.of("Idempotency-Key",UUID.randomUUID().toString()));
+        assertThat(fractional.statusCode()).as(fractional.body()).isEqualTo(400);
+        assertThat(jdbc.queryForObject("SELECT count(*) FROM meal_plans",Long.class)).isEqualTo(before);
+        var menu=json.readTree(generate(1,UUID.randomUUID().toString()).body());String plan=menu.at("/plan/id").asText();String item=menu.at("/items/0/id").asText();
+        var patch=request("PATCH","/meal-plans/"+plan+"/items/"+item,"{\"expectedRevision\":1.5,\"portionGrams\":\"250\"}",true);
+        assertThat(patch.statusCode()).as(patch.body()).isEqualTo(400);
+        assertThat(json.readTree(request("GET","/meal-plans/"+plan,null,false).body())).isEqualTo(menu);
+        var invalid=(com.fasterxml.jackson.databind.node.ObjectNode)json.readTree(getClass().getResourceAsStream("/catalog/demo.json"));
+        invalid.put("schemaVersion",1.5);
+        assertThat(importer.run(json.writeValueAsBytes(invalid),true,true).valid()).isFalse();
+        var decimals=json.readTree(json.writeValueAsString(Map.of("zero",new java.math.BigDecimal("0E-8"),"whole",new java.math.BigDecimal("1E+3"),"tiny",new java.math.BigDecimal("1E-8"))));
+        assertThat(decimals.get("zero").asText()).isEqualTo("0.00000000");
+        assertThat(decimals.get("whole").asText()).isEqualTo("1000");
+        assertThat(decimals.get("tiny").asText()).isEqualTo("0.00000001");
+    }
     @Test void internalLoopbackProbeReportsApplicationAndDatabaseReady() throws Exception {
         var response=client.send(HttpRequest.newBuilder(URI.create("http://localhost:"+port+"/internal/ready")).GET().build(),HttpResponse.BodyHandlers.ofString());
         assertThat(response.statusCode()).isEqualTo(200);
