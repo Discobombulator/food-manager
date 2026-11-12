@@ -77,6 +77,7 @@ test("100 recipes paginate, explain sources and build a week", async ({
   } while (cursor);
   expect(all).toHaveLength(100);
   expect(new Set(all.map((d) => d.id)).size).toBe(100);
+  expect(all.every(d => /^\/images\/photos\/food_[a-z_]+\.(jpg|png)$/.test(d.imagePath))).toBeTruthy();
   expect(
     all.every((d) => d.eligibility.eligible && d.cost100g !== null),
   ).toBeTruthy();
@@ -97,6 +98,17 @@ test("100 recipes paginate, explain sources and build a week", async ({
     page.getByText("Предварительный каталог · 100 блюд.", { exact: false }),
   ).toBeVisible();
   await expect(page.locator(".swipe-card")).toBeVisible();
+  await expect(page.locator(".swipe-card .photo-caption")).toHaveText("Фото похожего блюда");
+  await expect(page.locator(".swipe-card img")).toHaveJSProperty("complete", true);
+  expect(await page.locator(".swipe-card img").evaluate(img => img.naturalWidth)).toBeGreaterThan(0);
+  await page.route("**/images/photos/*", route => route.abort());
+  await page.reload();
+  await expect(page.locator(".swipe-card img")).toHaveAttribute("src", "/images/lunch.svg");
+  await expect(page.locator(".swipe-card .photo-caption")).toHaveCount(0);
+  await expect(page.locator(".swipe-card h2")).toBeVisible();
+  await page.unroute("**/images/photos/*");
+  await page.reload();
+  await expect(page.locator(".swipe-card .photo-caption")).toHaveText("Фото похожего блюда");
   await page.screenshot({
     path: info.outputPath("reference-feed.png"),
     fullPage: true,
@@ -125,6 +137,8 @@ test("100 recipes paginate, explain sources and build a week", async ({
   await expect(
     page.locator("dialog[open] .source-details").last(),
   ).toContainText("USDA");
+  await expect(page.locator("dialog[open] .source-details").last()).toContainText("Автор:");
+  await expect(page.locator("dialog[open] .source-details").last()).toContainText("Лицензия:");
   const sourceLinks = page
     .locator("dialog[open] .source-details")
     .last()

@@ -238,6 +238,18 @@ class HttpIntegrationTest {
         var bad=importer.run(json.writeValueAsBytes(tree),false,true);assertThat(bad.valid()).isFalse();assertThat(bad.errors().toString()).contains("difficulty");
         assertThat(jdbc.queryForObject("SELECT count(*) FROM dish_versions",Integer.class)).isEqualTo(before);
         assertThat(importer.run(bytes,true,false).valid()).isFalse();
+        var invalidCases=new LinkedHashMap<String,java.util.function.Consumer<com.fasterxml.jackson.databind.node.ObjectNode>>();
+        invalidCases.put("unreviewed composition",c->((com.fasterxml.jackson.databind.node.ObjectNode)c.withArray("ingredients").get(0)).put("allergenReviewed",false));
+        invalidCases.put("missing price",c->((com.fasterxml.jackson.databind.node.ObjectNode)c.withArray("ingredients").get(0)).putNull("price100g"));
+        invalidCases.put("unknown allergen",c->((com.fasterxml.jackson.databind.node.ObjectNode)c.withArray("ingredients").get(0)).set("allergens",json.createObjectNode().put("NOT_IN_REFERENCE","CONTAINS")));
+        invalidCases.put("unknown ingredient",c->((com.fasterxml.jackson.databind.node.ObjectNode)c.withArray("dishes").get(0).get("ingredients").get(0)).put("ingredient","not_in_reference"));
+        invalidCases.put("zero mass",c->((com.fasterxml.jackson.databind.node.ObjectNode)c.withArray("dishes").get(0).get("ingredients").get(0)).put("grams",0));
+        invalidCases.put("missing image",c->((com.fasterxml.jackson.databind.node.ObjectNode)c.withArray("dishes").get(0)).put("imagePath","/images/missing_test_photo.jpg"));
+        for(var invalid:invalidCases.entrySet()) {
+            var candidate=(com.fasterxml.jackson.databind.node.ObjectNode)json.readTree(bytes);invalid.getValue().accept(candidate);
+            assertThat(importer.run(json.writeValueAsBytes(candidate),true,true).valid()).as(invalid.getKey()).isFalse();
+        }
+        assertThat(jdbc.queryForObject("SELECT count(*) FROM dish_versions",Integer.class)).isEqualTo(before);
     }
     @Test void concurrentDuplicateGenerationCreatesOnePlan() throws Exception {
         account();likeOnePerMeal();String key=UUID.randomUUID().toString();
@@ -319,6 +331,12 @@ class HttpIntegrationTest {
         var result=importer.run(bytes,false,true);assertThat(result.valid()).as(result.errors().toString()).isTrue();
         assertThat(jdbc.queryForObject("SELECT count(*) FROM dishes WHERE active",Integer.class)).isEqualTo(100);
         var world=catalog.load(Instant.now());var active=world.current().values().stream().filter(r->r.active()).toList();assertThat(active).hasSize(100);
+        assertThat(active.stream().map(ru.foodmanager.catalog.CatalogRepository.Recipe::imagePath).distinct()).hasSize(14);
+        for(var recipe:active) {
+            assertThat(recipe.imagePath()).startsWith("/images/photos/");
+            assertThat(recipe.imageAlt()).startsWith("Фото похожего блюда");
+            assertThat(recipe.nutritionBasis()).contains("Автор:","Лицензия:","https://commons.wikimedia.org/");
+        }
         for(var meal:ru.foodmanager.planning.PlanGenerator.MealType.values())assertThat(active.stream().filter(r->r.mealTypes().contains(meal)).count()).isGreaterThanOrEqualTo(20);
         UUID user=accounts.register("test_"+UUID.randomUUID().toString().replace("-","").substring(0,20),"long password for tests");
         profiles.update(user,"Каталог 100",null,null);profiles.settings(user,Set.of(),Set.of(),Set.of(),true);

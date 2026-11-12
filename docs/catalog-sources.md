@@ -20,13 +20,13 @@
 
 Цены теперь основаны на открытом договоре 143/44 от 02.02.2026 и трёх датированных наблюдениях публичной витрины. Это исторические/категорийные ориентиры, не текущий прайс по адресу пользователя. Все формулы, нулевая стоимость воды, допущения плотности масла и массы яйца описаны в [основаниях цен](catalog-prices.md) и content/reference-prices.json. Отходы и фасовка не учтены. Источник цены не подтверждает состав конкретной марки.
 
-100 SVG-иллюстраций созданы для проекта, лицензия CC0-1.0. Это условные изображения, не фотографии результата приготовления.
+По согласованию с пользователем все 100 карточек используют 14 открытых фотографий похожих блюд. На изображениях есть явная подпись; автор, исходная страница и лицензия приведены в источниках рецепта. Это не фотографии, подтверждающие точный состав или порцию. Полная атрибуция и контрольные суммы: image-credits.md и content/reference-photos.json. Собственные SVG с CC0 сохранены для исторических версий и резервных изображений.
 
 ## Воспроизведение и проверка
 
 Готовый файл: src/main/resources/catalog/reference-100.json; ресурсы: static/images/catalog; происхождение и SHA-256 исходных архивов: content/provenance.json. Приложение не скачивает источники при запуске.
 
-Для пересборки данных скачать указанный USDA ZIP в .cache/catalog-sources/usda-sr.zip и распаковать в .cache/catalog-sources/usda; сохранить первичный PDF как recipes-official.pdf, HTML — recipes.html в том же каталоге. Установить beautifulsoup4 4.14.3 в .cache/catalog-python. Выполнить scripts/inspect-recipe-source.py, scripts/build-price-reference.py, затем scripts/build-reference-catalog.py из корня проекта. Полученные JSON и SVG включены в репозиторий, поэтому Python не нужен для обычного запуска.
+Для пересборки данных скачать указанный USDA ZIP в .cache/catalog-sources/usda-sr.zip и распаковать в .cache/catalog-sources/usda; сохранить первичный PDF как recipes-official.pdf, HTML — recipes.html в том же каталоге. Установить beautifulsoup4 4.14.3 в .cache/catalog-python. Выполнить scripts/inspect-recipe-source.py, scripts/build-price-reference.py, scripts/fetch-catalog-photos.py, затем scripts/build-reference-catalog.py из корня проекта. Полученные JSON и SVG включены в репозиторий, поэтому Python не нужен для обычного запуска.
 
 Автоматизированное получение точных исходников: python scripts/fetch-catalog-sources.py. Скрипт проверяет SHA-256 всех четырёх файлов, ограничивает размер и проверяет пути архива. При изменении сайта останавливается, не подменяя источник молча. TLS-проверка остаётся включённой. Зависимость парсера: python -m pip install --target .cache/catalog-python -r content/requirements-reference.txt. Для получения исходников и сборки нужен Python 3.9+.
 

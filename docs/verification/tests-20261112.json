@@ -1,0 +1,32 @@
+{
+  "checkedAtUtc": "2026-11-12T16:30:46.056866+00:00",
+  "releaseTag": "v0.1.0",
+  "mavenVerify": "passed",
+  "server": {
+    "tests": 43,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "browserTestsPassed": 8,
+  "browserProfiles": [
+    "desktop 1440x1000",
+    "mobile 375x812 with trusted touch input"
+  ],
+  "npmKnownVulnerabilities": 0,
+  "dockerRestartDataCountsPreserved": true,
+  "dockerSyntheticCounts": {
+    "users": 30,
+    "plans": 16,
+    "items": 448,
+    "snapshots": 2696
+  },
+  "remoteCiExecuted": false,
+  "catalogImportCli": {
+    "valid": true,
+    "dryRun": true,
+    "ingredients": 30,
+    "dishes": 100,
+    "rowCountsUnchanged": true
+  }
+}

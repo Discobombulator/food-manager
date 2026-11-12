@@ -142,18 +142,24 @@ function Empty({
 }
 function FoodImage({
   dish,
+  caption = true,
 }: {
   dish: { imagePath: string; name?: string; imageAlt?: string };
+  caption?: boolean;
 }) {
+  const [failedImage, setFailedImage] = useState<string | null>(null);
+  const failed = failedImage === dish.imagePath;
+  const photo = /\.(jpg|jpeg|png|webp)$/i.test(dish.imagePath);
   return (
+    <>
     <img
-      src={dish.imagePath}
-      alt={dish.imageAlt || dish.name || "Иллюстрация блюда"}
-      onError={(e) => {
-        if (!e.currentTarget.src.endsWith("/images/lunch.svg"))
-          e.currentTarget.src = "/images/lunch.svg";
-      }}
+      draggable={false}
+      src={failed ? "/images/lunch.svg" : dish.imagePath}
+      alt={failed ? "Резервная иллюстрация: " + (dish.name || "блюдо") : dish.imageAlt || (photo ? "Фото похожего блюда: " + dish.name : dish.name) || "Иллюстрация блюда"}
+      onError={() => { if (!failed) setFailedImage(dish.imagePath); }}
     />
+    {photo && !failed && caption && <span className="photo-caption">Фото похожего блюда</span>}
+    </>
   );
 }
 function App() {
@@ -896,7 +902,8 @@ function Discovery({
     [ready, setReady] = useState<Ready | null>(null),
     [filter, setFilter] = useState(""),
     [loading, setLoading] = useState(true);
-  const pointer = useRef<number | null>(null);
+  const pointer = useRef<{ x: number; y: number; id: number } | null>(null);
+  const suppressSwipeClick = useRef(false);
   const path =
     mode === "feed"
       ? "/dishes/feed"
@@ -1014,15 +1021,37 @@ function Discovery({
             <article
               className="swipe-card"
               onPointerDown={(e) => {
-                if (!(e.target as HTMLElement).closest("button"))
-                  pointer.current = e.clientX;
+                suppressSwipeClick.current = false;
+                if (busy || !e.isPrimary || e.button !== 0 || (e.target as HTMLElement).closest("[data-no-swipe]")) {
+                  pointer.current = null;
+                  return;
+                }
+                pointer.current = { x: e.clientX, y: e.clientY, id: e.pointerId };
+                // Capture on the original button so a tap still opens its recipe.
+                const target = (e.target as HTMLElement).closest("button") || e.currentTarget;
+                target.setPointerCapture(e.pointerId);
               }}
               onPointerUp={(e) => {
-                if (pointer.current !== null && !busy) {
-                  const delta = e.clientX - pointer.current;
-                  pointer.current = null;
-                  if (Math.abs(delta) > 90)
-                    decide(current, delta > 0 ? "LIKE" : "SKIP");
+                const start = pointer.current;
+                pointer.current = null;
+                if (start && start.id === e.pointerId && !busy) {
+                  const delta = e.clientX - start.x;
+                  const vertical = e.clientY - start.y;
+                  if (Math.abs(delta) > 12 || Math.abs(vertical) > 12) {
+                    suppressSwipeClick.current = true;
+                    e.preventDefault();
+                    if (Math.abs(delta) > 90 && Math.abs(delta) > Math.abs(vertical) * 1.25)
+                      decide(current, delta > 0 ? "LIKE" : "SKIP");
+                    window.setTimeout(() => { suppressSwipeClick.current = false; }, 0);
+                  }
+                }
+              }}
+              onPointerCancel={() => { pointer.current = null; }}
+              onClickCapture={(e) => {
+                if (suppressSwipeClick.current) {
+                  suppressSwipeClick.current = false;
+                  e.preventDefault();
+                  e.stopPropagation();
                 }
               }}
             >
@@ -1052,7 +1081,7 @@ function Discovery({
                 </div>
                 <Macro value={current.nutrition100g} />
               </div>
-              <div className="card-actions">
+              <div className="card-actions" data-no-swipe>
                 <button
                   className="skip"
                   disabled={busy}
@@ -1713,9 +1742,10 @@ function PlanScreen({
                 })
               }
             >
-              <FoodImage dish={d} />
+              <FoodImage dish={d} caption={false} />
               <span>
                 <strong>{d.name}</strong>
+                {/\.(jpg|jpeg|png|webp)$/i.test(d.imagePath) && <small>Фото похожего блюда</small>}
                 <small>
                   Порция {number(d.defaultPortionGrams, 1)} г ·{" "}
                   {money(d.cost100g)} / 100 г

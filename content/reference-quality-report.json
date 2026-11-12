@@ -1,0 +1,19 @@
+{
+  "checkedAtUtc": "2026-11-12T16:18:56.015780+00:00",
+  "scope": "Reference commodity definitions and arithmetic; not manufacturer-specific trace allergens or physical cooking yields",
+  "recipes": 100,
+  "ingredients": 30,
+  "sourceNutrientValuesChecked": 120,
+  "recipeNutrientValuesChecked": 400,
+  "allergenReferenceGroupsChecked": 30,
+  "mealTypeCounts": {
+    "BREAKFAST": 25,
+    "LUNCH": 50,
+    "SNACK": 25,
+    "DINNER": 50
+  },
+  "licensedPhotoFilesChecked": 14,
+  "supplierTraceAllergensVerified": false,
+  "cookingLossesModeled": false,
+  "errors": 0
+}

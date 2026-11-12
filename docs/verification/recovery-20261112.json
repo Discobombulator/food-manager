@@ -1,0 +1,23 @@
+{
+  "verifiedAtUtc": "2026-11-12T13:44:03.0838135Z",
+  "sourceDatabase": "food_manager_load_test",
+  "targetDatabase": "food_manager_full_volume_restore_test",
+  "archive": "food-manager-load-full-20261112.dump",
+  "bytes": 7760868,
+  "sha256": "fc8a58be428fc2862df76904273cfd39c3781c03ad9de786bdbe0d321042ecf6",
+  "restoreCommandSeconds": 8.95,
+  "restoreAndVerificationUpperBoundSeconds": 185.393,
+  "users": 1000,
+  "plans": 10318,
+  "items": 48904,
+  "ingredientSnapshots": 294492,
+  "publishedRecipes": 100,
+  "httpChecks": [
+    "login",
+    "completed profile",
+    "28 menu items",
+    "29 shopping items",
+    "matching totals"
+  ],
+  "notes": "Verification upper bound includes operator/tool time after the successful HTTP smoke. pg_stat_statements diagnostic extension excluded from dump."
+}

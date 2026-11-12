@@ -1,0 +1,53 @@
+{
+  "measuredAt": "2026-11-12T16:01:05.402Z",
+  "concurrentUsers": 20,
+  "readsPerUser": 100,
+  "fixture": {
+    "publishedDishes": 100,
+    "photographedDishes": 100,
+    "users": 1000,
+    "plansBeforeRun": 10358,
+    "itemsBeforeRun": 50024,
+    "ingredientSnapshotsBeforeRun": 301288
+  },
+  "expectedFeedItems": 20,
+  "read": {
+    "requests": 2000,
+    "p50Ms": 175.12,
+    "p95Ms": 352.23,
+    "maxMs": 617.72
+  },
+  "readByRoute": {
+    "feed": {
+      "requests": 500,
+      "p50Ms": 200.21,
+      "p95Ms": 384.02,
+      "maxMs": 519.2
+    },
+    "list": {
+      "requests": 500,
+      "p50Ms": 105.66,
+      "p95Ms": 240.47,
+      "maxMs": 443.99
+    },
+    "detail": {
+      "requests": 500,
+      "p50Ms": 206.2,
+      "p95Ms": 360.95,
+      "maxMs": 617.24
+    },
+    "shopping": {
+      "requests": 500,
+      "p50Ms": 175.43,
+      "p95Ms": 362.93,
+      "maxMs": 617.72
+    }
+  },
+  "generation": {
+    "requests": 20,
+    "p50Ms": 907.9,
+    "p95Ms": 1019.66,
+    "maxMs": 1029.18
+  },
+  "notes": "Synthetic diagnostic on developer machine. Container resource limits must be recorded separately; Windows/Docker Desktop overhead is not included. Login and initial menu listing are excluded; individual routes are not explicitly warmed up. Fixture counts are caller-supplied SQL preflight data, or null if not supplied."
+}
