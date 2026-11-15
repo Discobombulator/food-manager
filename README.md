@@ -64,7 +64,7 @@ psql -h localhost -U food_test -d food_manager_test -v ON_ERROR_STOP=1 -f src/to
 
 Использовать отдельную тестовую БД с именем, оканчивающимся на _test. Профиль test отклоняет другое имя до создания пула и запуска миграций. HTTP-тесты записывают тестовые аккаунты, рецепты и рационы; SQL-протокол откатывает свою фикстуру. Если общий кэш Maven недоступен, добавить `-Dmaven.repo.local=.cache/m2`.
 
-Браузерные тесты ожидают отдельный тестовый сервер на 18080. В src/main/resources/frontend выполнить `npx playwright test`. На Windows используется Edge, в CI Chromium. Проверяются desktop и 375 px, замены, порции, покупки, перезагрузка, повторный вход и отсутствие ошибок JS. Отчёты: src/main/resources/frontend/playwright-report и src/main/resources/frontend/test-results. CI собирает обе части и запускает серверные, SQL и браузерные проверки. Удалённый CI в этой сессии не запускался.
+Браузерные тесты ожидают отдельный тестовый сервер на 18080. В src/main/resources/frontend выполнить `npx playwright test`. На Windows используется Edge. Проверяются desktop и 375 px, замены, порции, покупки, перезагрузка, повторный вход и отсутствие ошибок JS. Отчёты: src/main/resources/frontend/playwright-report и src/main/resources/frontend/test-results.
 
 ## Данные и эксплуатация
 
