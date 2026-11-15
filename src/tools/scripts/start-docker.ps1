@@ -1,6 +1,6 @@
 param([ValidateRange(0,65535)][int]$Port=0)
 $ErrorActionPreference='Stop'
-$projectRoot=[IO.Path]::GetFullPath((Join-Path $PSScriptRoot '..'))
+$projectRoot=[IO.Path]::GetFullPath((Join-Path $PSScriptRoot '../../..'))
 function New-LocalDockerSecret {
     $bytes=New-Object byte[] 32
     $generator=[Security.Cryptography.RandomNumberGenerator]::Create()
@@ -15,7 +15,7 @@ try {
     if (-not (Test-Path -LiteralPath .env)) {
         $secret=New-LocalDockerSecret
         $adminSecret=New-LocalDockerSecret
-        @("DB_PASSWORD=$secret","DB_ADMIN_PASSWORD=$adminSecret",'APP_PORT=8081','CATALOG_DEMO_ENABLED=true','BACKUP_PATH=./.cache/docker-backups','BACKUP_INTERVAL_SECONDS=86400','BACKUP_RETENTION_DAYS=7') | Set-Content -LiteralPath .env -Encoding utf8
+        @("DB_PASSWORD=$secret","DB_ADMIN_PASSWORD=$adminSecret",'APP_PORT=8081','CATALOG_DEMO_ENABLED=true') | Set-Content -LiteralPath .env -Encoding utf8
         Write-Host 'Создан локальный .env с отдельным паролем Docker. Ручные настройки PostgreSQL не изменены.'
     }
     if ((Get-Content -LiteralPath .env -Raw) -notmatch '(?m)^DB_ADMIN_PASSWORD=') {

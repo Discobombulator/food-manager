@@ -5,7 +5,7 @@ import json
 import urllib.request
 import zipfile
 
-root = Path(__file__).resolve().parent.parent / '.cache/catalog-sources'
+root = Path(__file__).resolve().parents[3] / '.cache/catalog-sources'
 root.mkdir(parents=True, exist_ok=True)
 sources = [
     ('usda-sr.zip', 'https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_csv_2018-04.zip',
@@ -15,7 +15,7 @@ sources = [
     ('recipes.html', 'https://meganorm.ru/mega_doc/dop1/8/spravochnaya_informatsiya_sanitarno-epidemiologicheskoe/2/mr_2_4_0162-19_2_4_gigiena_detey_i_podrostkov_osobennosti.html',
      '6ab9ca3f080dbfbbdcfa1221aa56a1d05b7b3dec2858782bbc50e4ce9b4e071c'),
 ]
-price_references=Path(__file__).resolve().parent.parent/'content/reference-prices.json'
+price_references=Path(__file__).resolve().parents[3]/'src/tools/content/reference-prices.json'
 if price_references.exists():
     contract=json.loads(price_references.read_text(encoding='utf-8'))['contract']
     sources.append(('prices-contract.pdf',contract['url'],contract['sha256']))

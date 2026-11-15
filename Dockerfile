@@ -1,11 +1,11 @@
 # syntax=docker/dockerfile:1
 FROM node:22-alpine AS frontend-build
-WORKDIR /workspace/frontend
-COPY frontend/package.json frontend/package-lock.json ./
+WORKDIR /workspace/src/main/resources/frontend
+COPY src/main/resources/frontend/package.json src/main/resources/frontend/package-lock.json ./
 RUN --mount=type=cache,target=/root/.npm npm ci --no-audit --no-fund
-COPY frontend/index.html frontend/vite.config.js frontend/tsconfig.json ./
-COPY frontend/src ./src
-COPY frontend/scripts ./scripts
+COPY src/main/resources/frontend/index.html src/main/resources/frontend/vite.config.js src/main/resources/frontend/tsconfig.json ./
+COPY src/main/resources/frontend/src ./src
+COPY src/main/resources/frontend/scripts ./scripts
 RUN npm run build
 
 FROM maven:3.9.9-eclipse-temurin-21 AS backend-build

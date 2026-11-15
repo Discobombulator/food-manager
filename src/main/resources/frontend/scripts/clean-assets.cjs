@@ -1,7 +1,7 @@
 // Only generated flat asset files; preserve tracked recipe illustrations and all other resources.
 const fs = require("node:fs");
 const path = require("node:path");
-const root = path.resolve(__dirname, "../..");
+const root = path.resolve(__dirname, "../../../../..");
 for (const relative of [
   "src/main/resources/static/assets",
   "target/classes/static/assets",

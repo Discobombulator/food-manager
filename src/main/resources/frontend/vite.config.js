@@ -1,7 +1,7 @@
 import { defineConfig } from "vite";
 export default defineConfig({
   base: "/",
-  build: { outDir: "../src/main/resources/static", emptyOutDir: false },
+  build: { outDir: "../static", emptyOutDir: false },
   server: {
     proxy: {
       "/api": "http://localhost:8080",

@@ -3,8 +3,8 @@ import hashlib,json,re,urllib.request
 from pathlib import Path
 from urllib.parse import urlsplit
 
-ROOT=Path(__file__).resolve().parents[1]
-manifest=json.loads((ROOT/'content/reference-photos.json').read_text(encoding='utf-8'))
+ROOT=Path(__file__).resolve().parents[3]
+manifest=json.loads((ROOT/'src/tools/content/reference-photos.json').read_text(encoding='utf-8'))
 destination=ROOT/'src/main/resources/static/images/photos'
 destination.mkdir(parents=True,exist_ok=True)
 for key,asset in manifest['assets'].items():

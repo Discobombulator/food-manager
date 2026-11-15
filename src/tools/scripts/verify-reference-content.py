@@ -7,7 +7,7 @@ from datetime import datetime,timezone
 from decimal import Decimal,ROUND_HALF_UP
 from pathlib import Path
 
-ROOT=Path(__file__).resolve().parents[1]
+ROOT=Path(__file__).resolve().parents[3]
 document=json.loads((ROOT/'src/main/resources/catalog/reference-100.json').read_text(encoding='utf-8'),parse_float=Decimal)
 products={i['code']:i for i in document['ingredients']}
 assert len(products)==30
@@ -37,16 +37,17 @@ for recipe in recipes:
         assert Decimal(recipe[field])==value.quantize(Decimal('.0001'),rounding=ROUND_HALF_UP),(recipe['code'],field)
 counts={meal:sum(meal in r['mealTypes'] for r in recipes) for meal in ['BREAKFAST','LUNCH','SNACK','DINNER']}
 assert min(counts.values())>=20
-photos=json.loads((ROOT/'content/reference-photos.json').read_text(encoding='utf-8'))['assets']
+photos=json.loads((ROOT/'src/tools/content/reference-photos.json').read_text(encoding='utf-8'))['assets']
 assert {r['imagePath'] for r in recipes}=={a['path'] for a in photos.values()}
 for asset in photos.values():
     assert asset['author'] and asset['license'] and asset['sourcePage'].startswith('https://commons.wikimedia.org/')
     assert not asset['licenseUrl'] or asset['licenseUrl'].startswith('https://')
     assert hashlib.sha256((ROOT/'src/main/resources/static'/asset['path'].lstrip('/')).read_bytes()).hexdigest()==asset['sha256']
 report={'checkedAtUtc':datetime.now(timezone.utc).isoformat(),'scope':'Reference commodity definitions and arithmetic; not manufacturer-specific trace allergens or physical cooking yields','recipes':100,'ingredients':30,'sourceNutrientValuesChecked':120,'recipeNutrientValuesChecked':400,'allergenReferenceGroupsChecked':30,'mealTypeCounts':counts,'licensedPhotoFilesChecked':len(photos),'supplierTraceAllergensVerified':False,'cookingLossesModeled':False,'errors':0}
-(ROOT/'content/reference-quality-report.json').write_text(json.dumps(report,ensure_ascii=False,indent=2),encoding='utf-8')
-lines=['# Проверка справочного контента','','Проверены определения 30 справочных продуктов, 120 значений КБЖУ по исходному USDA CSV и 400 расчётных показателей 100 блюд. Нормативные массы и выходы 16 базовых карт отдельно сверены с первичным PDF: 94 строки, content/source-checks.json. Никакие КБЖУ не выводились по фотографии.','','Сфера проверки — справочные товарные определения. Марки и партии не заданы, производственные следы аллергенов и фактический выход при готовке не подтверждались. allergenReviewed=true относится к проверке перечисленной справочной группы, не к гарантии отсутствия любых аллергенов. Пустая группа не подтверждает отсутствие производственных следов. Это ограничение показано пользователю.','','| Код | Продукт | USDA FDC | Обязательная группа в справочном определении |','|---|---|---:|---|']
+(ROOT/'src/tools/content/reference-quality-report.json').write_text(json.dumps(report,ensure_ascii=False,indent=2),encoding='utf-8')
+lines=['# Проверка справочного контента','','Проверены определения 30 справочных продуктов, 120 значений КБЖУ по исходному USDA CSV и 400 расчётных показателей 100 блюд. Нормативные массы и выходы 16 базовых карт отдельно сверены с первичным PDF: 94 строки, src/tools/content/source-checks.json. Никакие КБЖУ не выводились по фотографии.','','Сфера проверки — справочные товарные определения. Марки и партии не заданы, производственные следы аллергенов и фактический выход при готовке не подтверждались. allergenReviewed=true относится к проверке перечисленной справочной группы, не к гарантии отсутствия любых аллергенов. Пустая группа не подтверждает отсутствие производственных следов. Это ограничение показано пользователю.','','| Код | Продукт | USDA FDC | Обязательная группа в справочном определении |','|---|---|---:|---|']
 for code,p in products.items():lines.append('| '+code+' | '+p['name']+' | '+str(ids[code])+' | '+(', '.join(expected[code]) or 'нет в выбранном определении')+' |')
-lines+=['','Исходные описания и URL находятся в source каждого ингредиента reference-100.json. Повтор проверки: python scripts/verify-reference-content.py после получения закреплённого USDA-архива. Результат: content/reference-quality-report.json. Цены имеют отдельные первичные основания и допущения в catalog-prices.md; изображения — image-credits.md.']
+lines+=['','Исходные описания и URL находятся в source каждого ингредиента reference-100.json. Повтор проверки: python src/tools/scripts/verify-reference-content.py после получения закреплённого USDA-архива. Результат: src/tools/content/reference-quality-report.json. Цены имеют отдельные первичные основания и допущения в catalog-prices.md; изображения — image-credits.md.']
+(ROOT/'docs').mkdir(exist_ok=True)
 (ROOT/'docs/content-review.md').write_text('\n'.join(lines)+'\n',encoding='utf-8')
 print(json.dumps(report,ensure_ascii=False))

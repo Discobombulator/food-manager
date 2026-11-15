@@ -9,7 +9,7 @@ from decimal import Decimal, ROUND_HALF_UP
 import csv, json, hashlib, itertools, re
 
 D=Decimal
-ROOT=Path(__file__).resolve().parent.parent
+ROOT=Path(__file__).resolve().parents[3]
 DATA=ROOT/'.cache/catalog-sources'
 USDA=next((DATA/'usda').glob('*/food.csv')).parent
 food={int(r['fdc_id']):r for r in csv.DictReader((USDA/'food.csv').open(encoding='utf-8'))}
@@ -55,7 +55,7 @@ DEFINITIONS=[
  ('pear',169118,'Груша свежая, съедобная часть',{}),
  ('grapes',174683,'Виноград свежий, без веточек',{}),
 ]
-PRICE_REFERENCES=json.loads((ROOT/'content/reference-prices.json').read_text(encoding='utf-8'))
+PRICE_REFERENCES=json.loads((ROOT/'src/tools/content/reference-prices.json').read_text(encoding='utf-8'))
 def price_source(record):
     if record['sourceKind']=='EXPLICIT_MODEL_ASSUMPTION':return record['conversion']
     if record['sourceKind']=='HISTORICAL_CATEGORY_REFERENCE':
@@ -145,7 +145,7 @@ def combine(parts,title):
     for p in parts:
         for k,v in p['ingredients'].items():amounts[k]=amounts.get(k,D(0))+v
     return {'title':title,'grams':sum(p['grams'] for p in parts),'ingredients':amounts,'minutes':max(p['minutes'] for p in parts)+5,'steps':[s for p in parts for s in p['steps']]+['Соедините или подайте компоненты рядом; новый обжиг после соединения не требуется.'],'sources':sorted(set(s for p in parts for s in p['sources']))}
-photos=json.loads((ROOT/'content/reference-photos.json').read_text(encoding='utf-8'))['assets']
+photos=json.loads((ROOT/'src/tools/content/reference-photos.json').read_text(encoding='utf-8'))['assets']
 def photo_key(code):
     if code.startswith('breakfast_egg_') or code.startswith(('meal_omelet_','meal_cheese_omelet_')):return 'omelet'
     for key in ['millet','milk_buckwheat','buckwheat','rice']:
@@ -169,7 +169,7 @@ def add(code,core,meals,tags,difficulty=2):
     if source_links:basis+='Адаптация техкарт '+', '.join(core['sources'])+'. Нормативные исходные массы и выход: '+PRIMARY+' ; таблицы: '+' ; '.join(source_links)+'. Молоко и масло адаптированы к явно указанным справочным продуктам USDA, поэтому исходные КБЖУ техкарт не копировались. '
     else:basis+='Авторская сборка без тепловой обработки: готовая масса равна сумме съедобных исходных масс. '
     basis+='Проверяйте фактический состав и возможные следы аллергенов на упаковке конкретных продуктов.'
-    # Import limit is 3000 chars; keep the complete source mapping in content/provenance.json.
+    # Import limit is 3000 chars; keep the complete source mapping in src/tools/content/provenance.json.
     basis=basis[:2100]+'\n'+credit+' Лицензия: '+license_text+'. Фотография не подтверждает точный состав или размер порции.'
     assert len(basis)<=3000
     recipes.append({'code':'ref_'+code,'name':core['title'],'description':'Справочный рецепт с понятным составом. КБЖУ рассчитаны по опубликованной пищевой ценности ингредиентов; стоимость ориентировочная. Массы относятся к съедобной части.','difficulty':difficulty,'cookMinutes':core['minutes'],'yieldGrams':float(mass),'portionGrams':float(mass),
@@ -222,7 +222,7 @@ for r in recipes:
     dots=''.join(f'<circle cx="{285+(i*37+h)%230}" cy="{180+(i*29+h//7)%175}" r="{8+i%5}" fill="{["#ca7755","#688a46","#efdaa0"][i%3]}"/>' for i in range(14))
     svg=f'<svg xmlns="http://www.w3.org/2000/svg" width="800" height="560" viewBox="0 0 800 560"><rect width="800" height="560" fill="{bg}"/><ellipse cx="400" cy="320" rx="220" ry="150" fill="#354535" opacity=".08"/><circle cx="400" cy="275" r="195" fill="#faf8ef"/><circle cx="400" cy="275" r="155" fill="{main}"/>{dots}<path d="M640 140v270M160 140v270m-13-270v70q13 20 26 0v-70" stroke="#faf8ef" stroke-width="9" stroke-linecap="round" fill="none"/></svg>'
     (assets/(r['code']+'.svg')).write_text(svg,encoding='utf-8')
-provenance={'status':'REFERENCE_REQUIRES_OPERATOR_REVIEW','recipeCount':100,'notLaboratoryMeasurements':True,'supplierTraceAllergensVerified':False,'pricesAreEditorialEstimates':False,'priceConversionsContainAssumptions':True,'priceReferenceFile':'content/reference-prices.json','images':'14 licensed photographs of similar dishes, explicitly labelled; original SVG assets retained for historical recipe versions','photoReferenceFile':'content/reference-photos.json','nutrientDataset':SOURCE,'nutrientArchiveSha256':hashlib.sha256((DATA/'usda-sr.zip').read_bytes()).hexdigest(),'recipePrimaryPdf':PRIMARY,'recipePrimaryPdfSha256':hashlib.sha256((DATA/'recipes-official.pdf').read_bytes()).hexdigest(),'recipeTableMirror':TECH,'components':{k:{'techCards':v['sources'],'readyYieldGrams':float(v['grams'])} for k,v in cores.items()},'fdcRecords':{code:{'id':fdc_id,'description':food[fdc_id]['description']} for code,fdc_id,*_ in DEFINITIONS},'publicationNote':'demonstration=true intentionally retained: supplier labels and final recipe review remain pending; prices use documented historical/category references with explicit conversion assumptions. Do not present the catalog as medically verified.'}
+provenance={'status':'REFERENCE_REQUIRES_OPERATOR_REVIEW','recipeCount':100,'notLaboratoryMeasurements':True,'supplierTraceAllergensVerified':False,'pricesAreEditorialEstimates':False,'priceConversionsContainAssumptions':True,'priceReferenceFile':'src/tools/content/reference-prices.json','images':'14 licensed photographs of similar dishes, explicitly labelled; original SVG assets retained for historical recipe versions','photoReferenceFile':'src/tools/content/reference-photos.json','nutrientDataset':SOURCE,'nutrientArchiveSha256':hashlib.sha256((DATA/'usda-sr.zip').read_bytes()).hexdigest(),'recipePrimaryPdf':PRIMARY,'recipePrimaryPdfSha256':hashlib.sha256((DATA/'recipes-official.pdf').read_bytes()).hexdigest(),'recipeTableMirror':TECH,'components':{k:{'techCards':v['sources'],'readyYieldGrams':float(v['grams'])} for k,v in cores.items()},'fdcRecords':{code:{'id':fdc_id,'description':food[fdc_id]['description']} for code,fdc_id,*_ in DEFINITIONS},'publicationNote':'demonstration=true intentionally retained: supplier labels and final recipe review remain pending; prices use documented historical/category references with explicit conversion assumptions. Do not present the catalog as medically verified.'}
 (ROOT/'content').mkdir(exist_ok=True)
-(ROOT/'content/provenance.json').write_text(json.dumps(provenance,ensure_ascii=False,indent=2),encoding='utf-8')
+(ROOT/'src/tools/content/provenance.json').write_text(json.dumps(provenance,ensure_ascii=False,indent=2),encoding='utf-8')
 print('Built',len(recipes),'recipes with',len(doc['ingredients']),'ingredients; sources and limitations recorded.')

@@ -1,4 +1,4 @@
-// Declarative API contract. Run `node scripts/export-openapi.cjs` after a contract change.
+// Declarative API contract. Run `node src/tools/scripts/export-openapi.cjs` after a contract change.
 const fs = require('node:fs');
 const str = { type: 'string' }, uuid = { ...str, format: 'uuid' }, decimal = { ...str, pattern: '^-?[0-9]+(\\.[0-9]+)?$' };
 const arr = items => ({ type: 'array', items });
@@ -78,5 +78,6 @@ endpoint('get', '/meal-plans/{id}/shopping-list', 'Ингредиенты, су�
 endpoint('get', '/meal-plans/{id}/items/{itemId}/recipe', 'Сохранённая версия рецепта с прежними ценами позиции', 'Dish');
 endpoint('delete', '/meal-plans/{id}', 'Удалить свой план', null, null, '204', [{ name: 'expectedRevision', in: 'query', required: true, schema: { type: 'integer', minimum: 1, format: 'int64' } }]);
 const doc = { openapi: '3.0.3', info: { title: 'По вкусу API', version: '0.1.0', description: 'Локальная рабочая версия. КБЖУ/цены/массы — decimal-строки. Ошибки: 400/401/403/404/409/413/422/429/500. При 429 учитывать Retry-After. Каталог редактируется только операторским импортом.' }, servers: [{ url: 'http://localhost:8080/api/v1' }], security: [{ session: [] }], paths, components: { securitySchemes: { session: { type: 'apiKey', in: 'cookie', name: 'SESSION' } }, schemas } };
+fs.mkdirSync('docs', { recursive: true });
 fs.writeFileSync('docs/openapi.json', JSON.stringify(doc, null, 2) + '\n');
 console.log('Exported OpenAPI:', Object.keys(paths).length, 'paths.');

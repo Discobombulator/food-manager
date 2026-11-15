@@ -25,9 +25,9 @@ jobs:
         with:
           node-version: '22'
           cache: npm
-          cache-dependency-path: frontend/package-lock.json
+          cache-dependency-path: src/main/resources/frontend/package-lock.json
       - run: npm ci && npm run build
-        working-directory: frontend
+        working-directory: src/main/resources/frontend
       - run: cp src/main/resources/application.example.yml src/main/resources/application.yml
       - uses: actions/setup-java@v4
         with:
@@ -35,7 +35,7 @@ jobs:
           java-version: '21'
           cache: maven
       - run: sh ./mvnw -B verify
-      - run: psql -h localhost -U food_test -d food_manager_test -f scripts/verify-schema.sql
+      - run: psql -h localhost -U food_test -d food_manager_test -f src/tools/scripts/verify-schema.sql
       - name: Start browser test server
         run: |
           java -jar target/food-manager-1.0-SNAPSHOT.jar --server.port=18080 --catalog.builtin-path=classpath:catalog/demo.json > browser-server.log 2>&1 &
@@ -49,7 +49,7 @@ jobs:
           SPRING_DATASOURCE_USERNAME: food_test
           SPRING_DATASOURCE_PASSWORD: test-only-password
       - run: npx playwright install --with-deps chromium && npx playwright test
-        working-directory: frontend
+        working-directory: src/main/resources/frontend
       - name: Start reference catalog server on an isolated database
         run: |
           createdb -h localhost -U food_test food_manager_reference
@@ -65,7 +65,7 @@ jobs:
           SPRING_DATASOURCE_PASSWORD: test-only-password
       - name: Verify 100-recipe catalog in desktop and mobile browsers
         run: npx playwright test reference.spec.cjs --output=test-results-reference
-        working-directory: frontend
+        working-directory: src/main/resources/frontend
         env:
           REFERENCE_CATALOG: '1'
           UI_BASE_URL: http://localhost:18083
@@ -75,7 +75,7 @@ jobs:
           name: verification-reports
           path: |
             target/surefire-reports
-            frontend/playwright-report
-            frontend/playwright-report-reference
+            src/main/resources/frontend/playwright-report
+            src/main/resources/frontend/playwright-report-reference
             browser-server.log
             reference-server.log

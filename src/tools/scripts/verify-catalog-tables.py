@@ -1,12 +1,12 @@
 """Cross-check HTML input rows against independently extracted primary PDF text."""
 from pathlib import Path
 import sys, json, re, hashlib
-root=Path(__file__).resolve().parent.parent
+root=Path(__file__).resolve().parents[3]
 sys.path.insert(0,str(root/'.cache/catalog-python'))
 from pypdf import PdfReader
 
 data=root/'.cache/catalog-sources'
-provenance=json.loads((root/'content/provenance.json').read_text(encoding='utf-8'))
+provenance=json.loads((root/'src/tools/content/provenance.json').read_text(encoding='utf-8'))
 pdf=data/'recipes-official.pdf'
 digest=hashlib.sha256(pdf.read_bytes()).hexdigest()
 if digest!=provenance['recipePrimaryPdfSha256']:
@@ -37,7 +37,7 @@ report={'status':'PRIMARY_TABLES_MATCH' if not issues else 'REVIEW_REQUIRED',
         'htmlSha256':hashlib.sha256((data/'recipes.html').read_bytes()).hexdigest(),
         'componentsChecked':len(provenance['components']),'rowsMatched':checked,'issues':issues,
         'scope':'Input product labels and all age-column quantities/yields; whitespace and yo/e normalized. Does not verify cooking results, manufacturer labels, prices or clinical suitability.'}
-(root/'content/source-checks.json').write_text(json.dumps(report,ensure_ascii=False,indent=2),encoding='utf-8')
+(root/'src/tools/content/source-checks.json').write_text(json.dumps(report,ensure_ascii=False,indent=2),encoding='utf-8')
 print(f'Primary PDF check: {checked} rows matched, {len(issues)} issues.')
 if issues:
     raise SystemExit(1)

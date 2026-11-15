@@ -4,7 +4,7 @@ from decimal import Decimal, ROUND_HALF_UP
 from pypdf import PdfReader
 import json, re, hashlib
 
-ROOT=Path(__file__).resolve().parent.parent
+ROOT=Path(__file__).resolve().parents[3]
 PDF=ROOT/'.cache/catalog-sources/prices-contract.pdf'
 EXPECTED='5254b55b177ffb41501268715d6f2db85e50c6693d903c7f6bf455f6952d9545'
 URL='https://mdoy.pro/pict/ds_121/%D0%9D%D0%BE%D0%B2%D0%B0%D1%8F%20%D0%BF%D0%B0%D0%BF%D0%BA%D0%B0%2025-26/%D0%BD%D0%BE%D0%B2%D0%B0%D1%8F%20%D0%BF%D0%B0%D0%BF%D0%BA%D0%B0/%D0%94%D0%A1%2093%20%D0%B4%D0%BE%D0%B3.%20143-44%20%281%29.pdf'
@@ -45,5 +45,5 @@ for code,title,value,url in [
     prices[code]={'sourceKind':'PUBLIC_RETAIL_REFERENCE','sourceProduct':title,'sourcePrice':value,'sourceUnit':'кг','sourceUrl':url,'observedDate':'2026-11-12','price100g':str((Decimal(value)/10).quantize(Decimal('.0001'))),'conversion':'RUB/кг ÷ 10; без поправки на очистку и отходы. Регион и адрес не выбраны, доступность не подтверждена. Для цветной капусты взята полная цена без скидки по карте.'}
 prices['water']={'sourceKind':'EXPLICIT_MODEL_ASSUMPTION','sourceProduct':'Вода для приготовления','sourcePrice':'0','sourceUnit':'модель','price100g':'0.0000','conversion':'Стоимость водопроводной воды намеренно исключена из бюджета; это не отсутствующая цена и не цена бутилированной воды.'}
 document={'schemaVersion':1,'effectiveAt':'2026-11-12T10:50:00Z','scope':'Исторические закупочные категории и три наблюдения публичной витрины. Не актуальный розничный прайс Екатеринбурга; стоимость ориентировочная, потери и фасовка не учтены.','contract':{'url':URL,'sha256':EXPECTED,'date':'2026-02-02','number':'143/44','priceTablePages':[12,13,14,15]},'contractRowsMatched':len(set(mapping.values())),'ingredientMappingsToContract':len(mapping),'prices':prices}
-(ROOT/'content/reference-prices.json').write_text(json.dumps(document,ensure_ascii=False,indent=2),encoding='utf-8')
+(ROOT/'src/tools/content/reference-prices.json').write_text(json.dumps(document,ensure_ascii=False,indent=2),encoding='utf-8')
 print('Normalized',len(prices),'price references;',len(set(mapping.values())),'distinct contract rows; conversion assumptions retained.')
