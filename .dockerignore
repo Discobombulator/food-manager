@@ -1,0 +1,16 @@
+.git
+.cache
+.env
+.env.*
+*.log
+target
+src/main/resources/frontend/node_modules
+src/main/resources/frontend/test-results*
+src/main/resources/frontend/playwright-report*
+src/main/resources/frontend/e2e
+src/test
+src/main/resources/application.yml
+src/main/resources/static/assets
+src/main/resources/static/index.html
+docs
+src/tools

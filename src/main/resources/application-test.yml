@@ -1,0 +1,14 @@
+# Only explicitly selected test databases; never inherits the local personal database.
+spring:
+  datasource:
+    url: ${TEST_DB_URL}
+    username: ${TEST_DB_USER:food_test}
+    password: ${TEST_DB_PASSWORD:}
+catalog:
+  demo-enabled: true
+  builtin-path: classpath:catalog/demo.json
+server:
+  servlet:
+    session:
+      cookie:
+        secure: false

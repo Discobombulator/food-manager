@@ -1,0 +1,747 @@
+{
+  "dishes": [
+    {
+      "code": "oat_banana",
+      "name": "Овсянка с бананом",
+      "description": "Демонстрационный рецепт для проверки сервиса. Состав и показатели требуют независимой проверки перед использованием.",
+      "difficulty": 1,
+      "cookMinutes": 15,
+      "yieldGrams": 350,
+      "portionGrams": 300,
+      "kcal": 118.5714,
+      "protein": 4.0857,
+      "fat": 2.7143,
+      "carbs": 19.8857,
+      "nutritionBasis": "ДЕМОНСТРАЦИЯ: расчёт по условным исходным данным",
+      "imagePath": "/images/breakfast.svg",
+      "imageAlt": "Иллюстрация: Овсянка с бананом",
+      "imageSource": "Собственная векторная иллюстрация проекта",
+      "imageLicense": "CC0",
+      "mealTypes": [
+        "BREAKFAST"
+      ],
+      "ingredients": [
+        {
+          "grams": 60,
+          "ingredient": "oats"
+        },
+        {
+          "grams": 200,
+          "ingredient": "milk"
+        },
+        {
+          "grams": 100,
+          "ingredient": "banana"
+        }
+      ],
+      "steps": [
+        "Сварите хлопья в молоке.",
+        "Добавьте нарезанный банан."
+      ],
+      "tags": [
+        "home",
+        "quick"
+      ]
+    },
+    {
+      "code": "omelet",
+      "name": "Омлет с томатами",
+      "description": "Демонстрационный рецепт для проверки сервиса. Состав и показатели требуют независимой проверки перед использованием.",
+      "difficulty": 1,
+      "cookMinutes": 12,
+      "yieldGrams": 250,
+      "portionGrams": 250,
+      "kcal": 108.44,
+      "protein": 8.56,
+      "fat": 6.98,
+      "carbs": 2.764,
+      "nutritionBasis": "ДЕМОНСТРАЦИЯ: расчёт по условным исходным данным",
+      "imagePath": "/images/breakfast.svg",
+      "imageAlt": "Иллюстрация: Омлет с томатами",
+      "imageSource": "Собственная векторная иллюстрация проекта",
+      "imageLicense": "CC0",
+      "mealTypes": [
+        "BREAKFAST"
+      ],
+      "ingredients": [
+        {
+          "grams": 150,
+          "ingredient": "egg"
+        },
+        {
+          "grams": 100,
+          "ingredient": "tomato"
+        },
+        {
+          "grams": 30,
+          "ingredient": "milk"
+        }
+      ],
+      "steps": [
+        "Смешайте яйца с молоком.",
+        "Добавьте томаты и готовьте до готовности."
+      ],
+      "tags": [
+        "home",
+        "quick"
+      ]
+    },
+    {
+      "code": "curd_apple",
+      "name": "Творог с яблоком",
+      "description": "Демонстрационный рецепт для проверки сервиса. Состав и показатели требуют независимой проверки перед использованием.",
+      "difficulty": 0,
+      "cookMinutes": 5,
+      "yieldGrams": 300,
+      "portionGrams": 300,
+      "kcal": 96.3333,
+      "protein": 11.4667,
+      "fat": 3.4667,
+      "carbs": 5.3333,
+      "nutritionBasis": "ДЕМОНСТРАЦИЯ: расчёт по условным исходным данным",
+      "imagePath": "/images/breakfast.svg",
+      "imageAlt": "Иллюстрация: Творог с яблоком",
+      "imageSource": "Собственная векторная иллюстрация проекта",
+      "imageLicense": "CC0",
+      "mealTypes": [
+        "BREAKFAST"
+      ],
+      "ingredients": [
+        {
+          "grams": 200,
+          "ingredient": "curd"
+        },
+        {
+          "grams": 100,
+          "ingredient": "apple"
+        }
+      ],
+      "steps": [
+        "Нарежьте яблоко.",
+        "Соедините с творогом."
+      ],
+      "tags": [
+        "home",
+        "quick"
+      ]
+    },
+    {
+      "code": "chicken_rice",
+      "name": "Курица с рисом",
+      "description": "Демонстрационный рецепт для проверки сервиса. Состав и показатели требуют независимой проверки перед использованием.",
+      "difficulty": 2,
+      "cookMinutes": 35,
+      "yieldGrams": 500,
+      "portionGrams": 350,
+      "kcal": 139.98,
+      "protein": 11.728,
+      "fat": 3.094,
+      "carbs": 16.12,
+      "nutritionBasis": "ДЕМОНСТРАЦИЯ: расчёт по условным исходным данным",
+      "imagePath": "/images/lunch.svg",
+      "imageAlt": "Иллюстрация: Курица с рисом",
+      "imageSource": "Собственная векторная иллюстрация проекта",
+      "imageLicense": "CC0",
+      "mealTypes": [
+        "LUNCH"
+      ],
+      "ingredients": [
+        {
+          "grams": 220,
+          "ingredient": "chicken"
+        },
+        {
+          "grams": 100,
+          "ingredient": "rice"
+        },
+        {
+          "grams": 80,
+          "ingredient": "carrot"
+        },
+        {
+          "grams": 10,
+          "ingredient": "oil"
+        }
+      ],
+      "steps": [
+        "Отварите рис.",
+        "Приготовьте курицу с морковью до полной готовности и подайте с рисом."
+      ],
+      "tags": [
+        "home"
+      ]
+    },
+    {
+      "code": "lentil_soup",
+      "name": "Чечевичный суп",
+      "description": "Демонстрационный рецепт для проверки сервиса. Состав и показатели требуют независимой проверки перед использованием.",
+      "difficulty": 2,
+      "cookMinutes": 35,
+      "yieldGrams": 800,
+      "portionGrams": 400,
+      "kcal": 77.4875,
+      "protein": 4.85,
+      "fat": 1.58,
+      "carbs": 10.25,
+      "nutritionBasis": "ДЕМОНСТРАЦИЯ: расчёт по условным исходным данным",
+      "imagePath": "/images/lunch.svg",
+      "imageAlt": "Иллюстрация: Чечевичный суп",
+      "imageSource": "Собственная векторная иллюстрация проекта",
+      "imageLicense": "CC0",
+      "mealTypes": [
+        "LUNCH"
+      ],
+      "ingredients": [
+        {
+          "grams": 150,
+          "ingredient": "lentil"
+        },
+        {
+          "grams": 100,
+          "ingredient": "carrot"
+        },
+        {
+          "grams": 150,
+          "ingredient": "tomato"
+        },
+        {
+          "grams": 10,
+          "ingredient": "oil"
+        }
+      ],
+      "steps": [
+        "Добавьте к чечевице воду и варите до мягкости.",
+        "Добавьте подготовленные овощи и доведите до готовности."
+      ],
+      "tags": [
+        "home",
+        "vegetable"
+      ]
+    },
+    {
+      "code": "buckwheat_chicken",
+      "name": "Гречка с курицей",
+      "description": "Демонстрационный рецепт для проверки сервиса. Состав и показатели требуют независимой проверки перед использованием.",
+      "difficulty": 2,
+      "cookMinutes": 30,
+      "yieldGrams": 550,
+      "portionGrams": 350,
+      "kcal": 121.0909,
+      "protein": 12.2255,
+      "fat": 1.4691,
+      "carbs": 14.5455,
+      "nutritionBasis": "ДЕМОНСТРАЦИЯ: расчёт по условным исходным данным",
+      "imagePath": "/images/lunch.svg",
+      "imageAlt": "Иллюстрация: Гречка с курицей",
+      "imageSource": "Собственная векторная иллюстрация проекта",
+      "imageLicense": "CC0",
+      "mealTypes": [
+        "LUNCH"
+      ],
+      "ingredients": [
+        {
+          "grams": 120,
+          "ingredient": "buckwheat"
+        },
+        {
+          "grams": 220,
+          "ingredient": "chicken"
+        },
+        {
+          "grams": 80,
+          "ingredient": "carrot"
+        }
+      ],
+      "steps": [
+        "Сварите гречку.",
+        "Приготовьте курицу с морковью до полной готовности."
+      ],
+      "tags": [
+        "home"
+      ]
+    },
+    {
+      "code": "apple_banana",
+      "name": "Фруктовая тарелка",
+      "description": "Демонстрационный рецепт для проверки сервиса. Состав и показатели требуют независимой проверки перед использованием.",
+      "difficulty": 0,
+      "cookMinutes": 5,
+      "yieldGrams": 300,
+      "portionGrams": 300,
+      "kcal": 68.0,
+      "protein": 0.75,
+      "fat": 0.35,
+      "carbs": 16.5,
+      "nutritionBasis": "ДЕМОНСТРАЦИЯ: расчёт по условным исходным данным",
+      "imagePath": "/images/snack.svg",
+      "imageAlt": "Иллюстрация: Фруктовая тарелка",
+      "imageSource": "Собственная векторная иллюстрация проекта",
+      "imageLicense": "CC0",
+      "mealTypes": [
+        "SNACK"
+      ],
+      "ingredients": [
+        {
+          "grams": 150,
+          "ingredient": "apple"
+        },
+        {
+          "grams": 150,
+          "ingredient": "banana"
+        }
+      ],
+      "steps": [
+        "Вымойте яблоко, очистите банан.",
+        "Нарежьте и подайте."
+      ],
+      "tags": [
+        "home",
+        "quick"
+      ]
+    },
+    {
+      "code": "curd_banana",
+      "name": "Творог с бананом",
+      "description": "Демонстрационный рецепт для проверки сервиса. Состав и показатели требуют независимой проверки перед использованием.",
+      "difficulty": 0,
+      "cookMinutes": 5,
+      "yieldGrams": 250,
+      "portionGrams": 250,
+      "kcal": 108.2,
+      "protein": 10.64,
+      "fat": 3.12,
+      "carbs": 11.0,
+      "nutritionBasis": "ДЕМОНСТРАЦИЯ: расчёт по условным исходным данным",
+      "imagePath": "/images/snack.svg",
+      "imageAlt": "Иллюстрация: Творог с бананом",
+      "imageSource": "Собственная векторная иллюстрация проекта",
+      "imageLicense": "CC0",
+      "mealTypes": [
+        "SNACK"
+      ],
+      "ingredients": [
+        {
+          "grams": 150,
+          "ingredient": "curd"
+        },
+        {
+          "grams": 100,
+          "ingredient": "banana"
+        }
+      ],
+      "steps": [
+        "Нарежьте банан.",
+        "Смешайте с творогом."
+      ],
+      "tags": [
+        "home",
+        "quick"
+      ]
+    },
+    {
+      "code": "vegetable_snack",
+      "name": "Овощные палочки",
+      "description": "Демонстрационный рецепт для проверки сервиса. Состав и показатели требуют независимой проверки перед использованием.",
+      "difficulty": 0,
+      "cookMinutes": 5,
+      "yieldGrams": 250,
+      "portionGrams": 250,
+      "kcal": 24.0,
+      "protein": 1.04,
+      "fat": 0.12,
+      "carbs": 4.8,
+      "nutritionBasis": "ДЕМОНСТРАЦИЯ: расчёт по условным исходным данным",
+      "imagePath": "/images/snack.svg",
+      "imageAlt": "Иллюстрация: Овощные палочки",
+      "imageSource": "Собственная векторная иллюстрация проекта",
+      "imageLicense": "CC0",
+      "mealTypes": [
+        "SNACK"
+      ],
+      "ingredients": [
+        {
+          "grams": 100,
+          "ingredient": "cucumber"
+        },
+        {
+          "grams": 100,
+          "ingredient": "carrot"
+        },
+        {
+          "grams": 50,
+          "ingredient": "tomato"
+        }
+      ],
+      "steps": [
+        "Вымойте и очистите овощи.",
+        "Нарежьте для подачи."
+      ],
+      "tags": [
+        "home",
+        "quick",
+        "vegetable"
+      ]
+    },
+    {
+      "code": "chicken_salad",
+      "name": "Тёплый салат с курицей",
+      "description": "Демонстрационный рецепт для проверки сервиса. Состав и показатели требуют независимой проверки перед использованием.",
+      "difficulty": 2,
+      "cookMinutes": 25,
+      "yieldGrams": 400,
+      "portionGrams": 350,
+      "kcal": 86.225,
+      "protein": 11.95,
+      "fat": 3.5725,
+      "carbs": 1.75,
+      "nutritionBasis": "ДЕМОНСТРАЦИЯ: расчёт по условным исходным данным",
+      "imagePath": "/images/dinner.svg",
+      "imageAlt": "Иллюстрация: Тёплый салат с курицей",
+      "imageSource": "Собственная векторная иллюстрация проекта",
+      "imageLicense": "CC0",
+      "mealTypes": [
+        "DINNER"
+      ],
+      "ingredients": [
+        {
+          "grams": 200,
+          "ingredient": "chicken"
+        },
+        {
+          "grams": 100,
+          "ingredient": "tomato"
+        },
+        {
+          "grams": 100,
+          "ingredient": "cucumber"
+        },
+        {
+          "grams": 10,
+          "ingredient": "oil"
+        }
+      ],
+      "steps": [
+        "Приготовьте курицу до полной готовности.",
+        "Нарежьте овощи и соедините с курицей."
+      ],
+      "tags": [
+        "home"
+      ]
+    },
+    {
+      "code": "lentil_bowl",
+      "name": "Боул с чечевицей",
+      "description": "Демонстрационный рецепт для проверки сервиса. Состав и показатели требуют независимой проверки перед использованием.",
+      "difficulty": 2,
+      "cookMinutes": 30,
+      "yieldGrams": 500,
+      "portionGrams": 350,
+      "kcal": 105.38,
+      "protein": 6.32,
+      "fat": 2.438,
+      "carbs": 13.64,
+      "nutritionBasis": "ДЕМОНСТРАЦИЯ: расчёт по условным исходным данным",
+      "imagePath": "/images/dinner.svg",
+      "imageAlt": "Иллюстрация: Боул с чечевицей",
+      "imageSource": "Собственная векторная иллюстрация проекта",
+      "imageLicense": "CC0",
+      "mealTypes": [
+        "DINNER"
+      ],
+      "ingredients": [
+        {
+          "grams": 120,
+          "ingredient": "lentil"
+        },
+        {
+          "grams": 150,
+          "ingredient": "tomato"
+        },
+        {
+          "grams": 100,
+          "ingredient": "carrot"
+        },
+        {
+          "grams": 10,
+          "ingredient": "oil"
+        }
+      ],
+      "steps": [
+        "Отварите чечевицу до готовности.",
+        "Подготовьте овощи и соберите боул."
+      ],
+      "tags": [
+        "home",
+        "vegetable"
+      ]
+    },
+    {
+      "code": "egg_salad",
+      "name": "Салат с яйцом",
+      "description": "Демонстрационный рецепт для проверки сервиса. Состав и показатели требуют независимой проверки перед использованием.",
+      "difficulty": 1,
+      "cookMinutes": 15,
+      "yieldGrams": 350,
+      "portionGrams": 300,
+      "kcal": 77.2857,
+      "protein": 6.0857,
+      "fat": 4.8,
+      "carbs": 2.4286,
+      "nutritionBasis": "ДЕМОНСТРАЦИЯ: расчёт по условным исходным данным",
+      "imagePath": "/images/dinner.svg",
+      "imageAlt": "Иллюстрация: Салат с яйцом",
+      "imageSource": "Собственная векторная иллюстрация проекта",
+      "imageLicense": "CC0",
+      "mealTypes": [
+        "DINNER"
+      ],
+      "ingredients": [
+        {
+          "grams": 150,
+          "ingredient": "egg"
+        },
+        {
+          "grams": 100,
+          "ingredient": "tomato"
+        },
+        {
+          "grams": 100,
+          "ingredient": "cucumber"
+        }
+      ],
+      "steps": [
+        "Сварите яйца вкрутую.",
+        "Нарежьте ингредиенты и соедините."
+      ],
+      "tags": [
+        "home",
+        "quick"
+      ]
+    }
+  ],
+  "ingredients": [
+    {
+      "code": "oats",
+      "name": "Овсяные хлопья",
+      "kcal": 370,
+      "protein": 12,
+      "fat": 7,
+      "carbs": 62,
+      "source": "ДЕМОНСТРАЦИЯ: условные значения для тестирования, не проверенный справочник",
+      "allergenReviewed": true,
+      "allergens": {
+        "GLUTEN": "CONTAINS"
+      },
+      "price100g": 18,
+      "priceEffectiveAt": "2026-01-01T00:00:00Z",
+      "priceSource": "ДЕМОНСТРАЦИЯ: условная цена"
+    },
+    {
+      "code": "milk",
+      "name": "Молоко 2,5%",
+      "kcal": 52,
+      "protein": 3,
+      "fat": 2.5,
+      "carbs": 4.7,
+      "source": "ДЕМОНСТРАЦИЯ: условные значения для тестирования, не проверенный справочник",
+      "allergenReviewed": true,
+      "allergens": {
+        "MILK": "CONTAINS"
+      },
+      "price100g": 9,
+      "priceEffectiveAt": "2026-01-01T00:00:00Z",
+      "priceSource": "ДЕМОНСТРАЦИЯ: условная цена"
+    },
+    {
+      "code": "banana",
+      "name": "Банан",
+      "kcal": 89,
+      "protein": 1.1,
+      "fat": 0.3,
+      "carbs": 23,
+      "source": "ДЕМОНСТРАЦИЯ: условные значения для тестирования, не проверенный справочник",
+      "allergenReviewed": true,
+      "allergens": {},
+      "price100g": 15,
+      "priceEffectiveAt": "2026-01-01T00:00:00Z",
+      "priceSource": "ДЕМОНСТРАЦИЯ: условная цена"
+    },
+    {
+      "code": "rice",
+      "name": "Рис сухой",
+      "kcal": 340,
+      "protein": 7,
+      "fat": 1,
+      "carbs": 75,
+      "source": "ДЕМОНСТРАЦИЯ: условные значения для тестирования, не проверенный справочник",
+      "allergenReviewed": true,
+      "allergens": {},
+      "price100g": 12,
+      "priceEffectiveAt": "2026-01-01T00:00:00Z",
+      "priceSource": "ДЕМОНСТРАЦИЯ: условная цена"
+    },
+    {
+      "code": "chicken",
+      "name": "Филе курицы сырое",
+      "kcal": 110,
+      "protein": 23,
+      "fat": 2,
+      "carbs": 0,
+      "source": "ДЕМОНСТРАЦИЯ: условные значения для тестирования, не проверенный справочник",
+      "allergenReviewed": true,
+      "allergens": {},
+      "price100g": 45,
+      "priceEffectiveAt": "2026-01-01T00:00:00Z",
+      "priceSource": "ДЕМОНСТРАЦИЯ: условная цена"
+    },
+    {
+      "code": "tomato",
+      "name": "Помидоры",
+      "kcal": 20,
+      "protein": 1,
+      "fat": 0.2,
+      "carbs": 4,
+      "source": "ДЕМОНСТРАЦИЯ: условные значения для тестирования, не проверенный справочник",
+      "allergenReviewed": true,
+      "allergens": {},
+      "price100g": 20,
+      "priceEffectiveAt": "2026-01-01T00:00:00Z",
+      "priceSource": "ДЕМОНСТРАЦИЯ: условная цена"
+    },
+    {
+      "code": "cucumber",
+      "name": "Огурцы",
+      "kcal": 15,
+      "protein": 0.8,
+      "fat": 0.1,
+      "carbs": 3,
+      "source": "ДЕМОНСТРАЦИЯ: условные значения для тестирования, не проверенный справочник",
+      "allergenReviewed": true,
+      "allergens": {},
+      "price100g": 18,
+      "priceEffectiveAt": "2026-01-01T00:00:00Z",
+      "priceSource": "ДЕМОНСТРАЦИЯ: условная цена"
+    },
+    {
+      "code": "egg",
+      "name": "Яйцо без скорлупы",
+      "kcal": 157,
+      "protein": 13,
+      "fat": 11,
+      "carbs": 1,
+      "source": "ДЕМОНСТРАЦИЯ: условные значения для тестирования, не проверенный справочник",
+      "allergenReviewed": true,
+      "allergens": {
+        "EGGS": "CONTAINS"
+      },
+      "price100g": 25,
+      "priceEffectiveAt": "2026-01-01T00:00:00Z",
+      "priceSource": "ДЕМОНСТРАЦИЯ: условная цена"
+    },
+    {
+      "code": "curd",
+      "name": "Творог 5%",
+      "kcal": 121,
+      "protein": 17,
+      "fat": 5,
+      "carbs": 3,
+      "source": "ДЕМОНСТРАЦИЯ: условные значения для тестирования, не проверенный справочник",
+      "allergenReviewed": true,
+      "allergens": {
+        "MILK": "CONTAINS"
+      },
+      "price100g": 65,
+      "priceEffectiveAt": "2026-01-01T00:00:00Z",
+      "priceSource": "ДЕМОНСТРАЦИЯ: условная цена"
+    },
+    {
+      "code": "apple",
+      "name": "Яблоко",
+      "kcal": 47,
+      "protein": 0.4,
+      "fat": 0.4,
+      "carbs": 10,
+      "source": "ДЕМОНСТРАЦИЯ: условные значения для тестирования, не проверенный справочник",
+      "allergenReviewed": true,
+      "allergens": {},
+      "price100g": 12,
+      "priceEffectiveAt": "2026-01-01T00:00:00Z",
+      "priceSource": "ДЕМОНСТРАЦИЯ: условная цена"
+    },
+    {
+      "code": "buckwheat",
+      "name": "Гречка сухая",
+      "kcal": 330,
+      "protein": 13,
+      "fat": 3,
+      "carbs": 62,
+      "source": "ДЕМОНСТРАЦИЯ: условные значения для тестирования, не проверенный справочник",
+      "allergenReviewed": true,
+      "allergens": {},
+      "price100g": 16,
+      "priceEffectiveAt": "2026-01-01T00:00:00Z",
+      "priceSource": "ДЕМОНСТРАЦИЯ: условная цена"
+    },
+    {
+      "code": "oil",
+      "name": "Масло растительное",
+      "kcal": 899,
+      "protein": 0,
+      "fat": 99.9,
+      "carbs": 0,
+      "source": "ДЕМОНСТРАЦИЯ: условные значения для тестирования, не проверенный справочник",
+      "allergenReviewed": true,
+      "allergens": {},
+      "price100g": 20,
+      "priceEffectiveAt": "2026-01-01T00:00:00Z",
+      "priceSource": "ДЕМОНСТРАЦИЯ: условная цена"
+    },
+    {
+      "code": "lentil",
+      "name": "Чечевица сухая",
+      "kcal": 310,
+      "protein": 24,
+      "fat": 1.5,
+      "carbs": 46,
+      "source": "ДЕМОНСТРАЦИЯ: условные значения для тестирования, не проверенный справочник",
+      "allergenReviewed": true,
+      "allergens": {},
+      "price100g": 24,
+      "priceEffectiveAt": "2026-01-01T00:00:00Z",
+      "priceSource": "ДЕМОНСТРАЦИЯ: условная цена"
+    },
+    {
+      "code": "carrot",
+      "name": "Морковь",
+      "kcal": 35,
+      "protein": 1.3,
+      "fat": 0.1,
+      "carbs": 7,
+      "source": "ДЕМОНСТРАЦИЯ: условные значения для тестирования, не проверенный справочник",
+      "allergenReviewed": true,
+      "allergens": {},
+      "price100g": 7,
+      "priceEffectiveAt": "2026-01-01T00:00:00Z",
+      "priceSource": "ДЕМОНСТРАЦИЯ: условная цена"
+    }
+  ],
+  "schemaVersion": 1,
+  "demonstration": true,
+  "tags": [
+    {
+      "category": "STYLE",
+      "code": "quick",
+      "name": "Быстро и просто"
+    },
+    {
+      "category": "STYLE",
+      "code": "home",
+      "name": "Домашняя кухня"
+    },
+    {
+      "category": "GROUP",
+      "code": "vegetable",
+      "name": "Овощные блюда"
+    }
+  ]
+}

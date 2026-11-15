@@ -1,0 +1,241 @@
+{
+  "status": "REFERENCE_REQUIRES_OPERATOR_REVIEW",
+  "recipeCount": 100,
+  "notLaboratoryMeasurements": true,
+  "supplierTraceAllergensVerified": false,
+  "pricesAreEditorialEstimates": false,
+  "priceConversionsContainAssumptions": true,
+  "priceReferenceFile": "src/tools/content/reference-prices.json",
+  "images": "14 licensed photographs of similar dishes, explicitly labelled; original SVG assets retained for historical recipe versions",
+  "photoReferenceFile": "src/tools/content/reference-photos.json",
+  "nutrientDataset": "https://fdc.nal.usda.gov/download-datasets/",
+  "nutrientArchiveSha256": "b80817294b8850530aaedf2e515c02593b1824f763a0ff356e5c2081643e6fd0",
+  "recipePrimaryPdf": "https://shkolagordino-r43.gosweb.gosuslugi.ru/netcat_files/47/2859/10._MR_2.4.0162_19.2.4._Gigiena_detej_i_misya_ogranicheniyami_v_pitanii.pdf",
+  "recipePrimaryPdfSha256": "84906db199c0b38309d5ce445d8036de7b7bd52a229a3ec1dfb943bd19257bb8",
+  "recipeTableMirror": "https://meganorm.ru/mega_doc/dop1/8/spravochnaya_informatsiya_sanitarno-epidemiologicheskoe/2/mr_2_4_0162-19_2_4_gigiena_detey_i_podrostkov_osobennosti.html",
+  "components": {
+    "millet": {
+      "techCards": [
+        "6.1"
+      ],
+      "readyYieldGrams": 150.0
+    },
+    "milk_buckwheat": {
+      "techCards": [
+        "6.4"
+      ],
+      "readyYieldGrams": 144.0
+    },
+    "buckwheat": {
+      "techCards": [
+        "6.5а"
+      ],
+      "readyYieldGrams": 120.0
+    },
+    "rice": {
+      "techCards": [
+        "6.6"
+      ],
+      "readyYieldGrams": 110.0
+    },
+    "omelet": {
+      "techCards": [
+        "4.2"
+      ],
+      "readyYieldGrams": 50.0
+    },
+    "cheese_omelet": {
+      "techCards": [
+        "4.3"
+      ],
+      "readyYieldGrams": 50.0
+    },
+    "meat": {
+      "techCards": [
+        "2.21"
+      ],
+      "readyYieldGrams": 70.0
+    },
+    "fish": {
+      "techCards": [
+        "3.3"
+      ],
+      "readyYieldGrams": 60.0
+    },
+    "vegetables": {
+      "techCards": [
+        "7.4"
+      ],
+      "readyYieldGrams": 150.0
+    },
+    "mash": {
+      "techCards": [
+        "7.1"
+      ],
+      "readyYieldGrams": 100.0
+    },
+    "cauliflower": {
+      "techCards": [
+        "7.21"
+      ],
+      "readyYieldGrams": 150.0
+    },
+    "carrot_apple": {
+      "techCards": [
+        "7.22"
+      ],
+      "readyYieldGrams": 150.0
+    },
+    "cucumber_salad": {
+      "techCards": [
+        "8.5а"
+      ],
+      "readyYieldGrams": 50.0
+    },
+    "beet_salad": {
+      "techCards": [
+        "8.7"
+      ],
+      "readyYieldGrams": 50.0
+    },
+    "beet_apple": {
+      "techCards": [
+        "8.8а"
+      ],
+      "readyYieldGrams": 55.0
+    },
+    "cabbage_salad": {
+      "techCards": [
+        "8.10а"
+      ],
+      "readyYieldGrams": 55.0
+    }
+  },
+  "fdcRecords": {
+    "water": {
+      "id": 174158,
+      "description": "Water, bottled, generic"
+    },
+    "salt": {
+      "id": 173468,
+      "description": "Salt, table"
+    },
+    "milk": {
+      "id": 172217,
+      "description": "Milk, whole, 3.25% milkfat, without added vitamin A and vitamin D"
+    },
+    "butter": {
+      "id": 173430,
+      "description": "Butter, without salt"
+    },
+    "sunflower": {
+      "id": 171025,
+      "description": "Oil, sunflower, linoleic, (approx. 65%)"
+    },
+    "cheese": {
+      "id": 171241,
+      "description": "Cheese, gouda"
+    },
+    "flour": {
+      "id": 168936,
+      "description": "Wheat flour, white, all-purpose, enriched, unbleached"
+    },
+    "egg": {
+      "id": 171287,
+      "description": "Egg, whole, raw, fresh"
+    },
+    "millet": {
+      "id": 169702,
+      "description": "Millet, raw"
+    },
+    "buckwheat": {
+      "id": 170685,
+      "description": "Buckwheat groats, roasted, dry"
+    },
+    "rice": {
+      "id": 169756,
+      "description": "Rice, white, long-grain, regular, raw, unenriched"
+    },
+    "cottage": {
+      "id": 172179,
+      "description": "Cheese, cottage, creamed, large or small curd"
+    },
+    "yogurt": {
+      "id": 171284,
+      "description": "Yogurt, plain, whole milk"
+    },
+    "sourcream": {
+      "id": 171257,
+      "description": "Cream, sour, cultured"
+    },
+    "beef": {
+      "id": 171796,
+      "description": "Beef, ground, 85% lean meat / 15% fat, raw (Includes foods for USDA's Food Distribution Program)"
+    },
+    "pollock": {
+      "id": 173725,
+      "description": "Fish, pollock, Alaska, raw"
+    },
+    "potato": {
+      "id": 170026,
+      "description": "Potatoes, flesh and skin, raw"
+    },
+    "carrot": {
+      "id": 170393,
+      "description": "Carrots, raw"
+    },
+    "cabbage": {
+      "id": 169975,
+      "description": "Cabbage, raw"
+    },
+    "tomato": {
+      "id": 170457,
+      "description": "Tomatoes, red, ripe, raw, year round average"
+    },
+    "cucumber": {
+      "id": 168409,
+      "description": "Cucumber, with peel, raw"
+    },
+    "onion": {
+      "id": 170000,
+      "description": "Onions, raw"
+    },
+    "beet": {
+      "id": 169145,
+      "description": "Beets, raw"
+    },
+    "cauliflower": {
+      "id": 169986,
+      "description": "Cauliflower, raw"
+    },
+    "peas": {
+      "id": 170104,
+      "description": "Peas, green, canned, no salt added, drained solids"
+    },
+    "apple": {
+      "id": 171688,
+      "description": "Apples, raw, with skin (Includes foods for USDA's Food Distribution Program)"
+    },
+    "apple_peeled": {
+      "id": 171689,
+      "description": "Apples, raw, without skin"
+    },
+    "banana": {
+      "id": 173944,
+      "description": "Bananas, raw"
+    },
+    "orange": {
+      "id": 169097,
+      "description": "Oranges, raw, all commercial varieties"
+    },
+    "pear": {
+      "id": 169118,
+      "description": "Pears, raw"
+    },
+    "grapes": {
+      "id": 174683,
+      "description": "Grapes, red or green (European type, such as Thompson seedless), raw"
+    }
+  },
+  "publicationNote": "demonstration=true intentionally retained: supplier labels and final recipe review remain pending; prices use documented historical/category references with explicit conversion assumptions. Do not present the catalog as medically verified."
+}

@@ -1,0 +1,9 @@
+{
+  "status": "PRIMARY_TABLES_MATCH",
+  "primaryPdfSha256": "84906db199c0b38309d5ce445d8036de7b7bd52a229a3ec1dfb943bd19257bb8",
+  "htmlSha256": "6ab9ca3f080dbfbbdcfa1221aa56a1d05b7b3dec2858782bbc50e4ce9b4e071c",
+  "componentsChecked": 16,
+  "rowsMatched": 94,
+  "issues": [],
+  "scope": "Input product labels and all age-column quantities/yields; whitespace and yo/e normalized. Does not verify cooking results, manufacturer labels, prices or clinical suitability."
+}
