@@ -1,33 +1,25 @@
 package ru.foodmanager.discovery;
 
 import org.springframework.stereotype.Service;
+
 import java.util.*;
 
-/** One policy for discovery, generation, replacements and historical conflicts. */
+/**
+ * One policy for discovery, generation, replacements and historical conflicts.
+ */
 @Service
 public class EligibilityService {
-    public enum Reason { INACTIVE_DISH, UNPUBLISHED, INACTIVE_INGREDIENT, UNREVIEWED_ALLERGENS,
-        MISSING_PRICE, EMPTY_COMPOSITION, EXCLUDED_INGREDIENT, ALLERGEN }
-    public record Restrictions(Set<UUID> allergens, Set<UUID> excludedIngredients) {
-        public Restrictions { allergens = Set.copyOf(allergens); excludedIngredients = Set.copyOf(excludedIngredients); }
-    }
-    // Both CONTAINS and MAY_CONTAIN must be included by the repository.
-    public record Ingredient(UUID id, boolean active, boolean allergenReviewed,
-                             boolean hasCurrentPrice, Set<UUID> allergens) {
-        public Ingredient { allergens = Set.copyOf(allergens); }
-    }
-    public record Dish(UUID id, boolean active, boolean published, List<Ingredient> ingredients) {
-        public Dish { ingredients = List.copyOf(ingredients); }
-    }
-    public record Result(boolean eligible, Set<Reason> reasons) {}
-
     public Result evaluate(Dish dish, Restrictions restrictions) {
         return evaluate(dish, restrictions, false);
     }
-    /** Historical recipes may be retired and use captured prices, but current restrictions always apply. */
+
+    /**
+     * Historical recipes may be retired and use captured prices, but current restrictions always apply.
+     */
     public Result evaluateHistorical(Dish dish, Restrictions restrictions) {
         return evaluate(dish, restrictions, true);
     }
+
     private Result evaluate(Dish dish, Restrictions restrictions, boolean historical) {
         var reasons = EnumSet.noneOf(Reason.class);
         if (!historical && !dish.active()) reasons.add(Reason.INACTIVE_DISH);
@@ -41,5 +33,34 @@ public class EligibilityService {
             if (!Collections.disjoint(ingredient.allergens(), restrictions.allergens())) reasons.add(Reason.ALLERGEN);
         }
         return new Result(reasons.isEmpty(), Collections.unmodifiableSet(reasons));
+    }
+
+    public enum Reason {
+        INACTIVE_DISH, UNPUBLISHED, INACTIVE_INGREDIENT, UNREVIEWED_ALLERGENS,
+        MISSING_PRICE, EMPTY_COMPOSITION, EXCLUDED_INGREDIENT, ALLERGEN
+    }
+
+    public record Restrictions(Set<UUID> allergens, Set<UUID> excludedIngredients) {
+        public Restrictions {
+            allergens = Set.copyOf(allergens);
+            excludedIngredients = Set.copyOf(excludedIngredients);
+        }
+    }
+
+    // Both CONTAINS and MAY_CONTAIN must be included by the repository.
+    public record Ingredient(UUID id, boolean active, boolean allergenReviewed,
+                             boolean hasCurrentPrice, Set<UUID> allergens) {
+        public Ingredient {
+            allergens = Set.copyOf(allergens);
+        }
+    }
+
+    public record Dish(UUID id, boolean active, boolean published, List<Ingredient> ingredients) {
+        public Dish {
+            ingredients = List.copyOf(ingredients);
+        }
+    }
+
+    public record Result(boolean eligible, Set<Reason> reasons) {
     }
 }

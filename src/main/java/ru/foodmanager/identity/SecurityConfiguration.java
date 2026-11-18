@@ -1,28 +1,51 @@
 package ru.foodmanager.identity;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
-import org.springframework.beans.factory.annotation.Value;
 import jakarta.servlet.http.HttpServletRequest;
-import org.springframework.context.annotation.*;
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Configuration;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.crypto.argon2.Argon2PasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.web.SecurityFilterChain;
-import org.springframework.security.web.context.*;
-import org.springframework.security.web.csrf.*;
+import org.springframework.security.web.context.HttpSessionSecurityContextRepository;
+import org.springframework.security.web.context.SecurityContextRepository;
+import org.springframework.security.web.csrf.CsrfException;
+import org.springframework.security.web.csrf.CsrfTokenRepository;
+import org.springframework.security.web.csrf.HttpSessionCsrfTokenRepository;
 import ru.foodmanager.api.ApiErrors;
 
 @Configuration
 public class SecurityConfiguration {
-    @Bean PasswordEncoder passwordEncoder() { return Argon2PasswordEncoder.defaultsForSpringSecurity_v5_8(); }
-    @Bean SecurityContextRepository securityContextRepository() { return new HttpSessionSecurityContextRepository(); }
-    @Bean CsrfTokenRepository csrfTokenRepository() { return new HttpSessionCsrfTokenRepository(); }
-    @Bean SecurityFilterChain security(HttpSecurity http, ObjectMapper json, SecurityContextRepository context,
-                                       CsrfTokenRepository csrf,@Value("${health.internal.probes:false}") boolean internalProbes,
-                                       @Value("${server.servlet.session.cookie.name:SESSION}") String cookieName) throws Exception {
+    static boolean internalReadinessRequest(HttpServletRequest request) {
+        String address = request.getRemoteAddr();
+        return "GET".equals(request.getMethod()) && "/internal/ready".equals(request.getRequestURI())
+                && ("127.0.0.1".equals(address) || "::1".equals(address) || "0:0:0:0:0:0:0:1".equals(address));
+    }
+
+    @Bean
+    PasswordEncoder passwordEncoder() {
+        return Argon2PasswordEncoder.defaultsForSpringSecurity_v5_8();
+    }
+
+    @Bean
+    SecurityContextRepository securityContextRepository() {
+        return new HttpSessionSecurityContextRepository();
+    }
+
+    @Bean
+    CsrfTokenRepository csrfTokenRepository() {
+        return new HttpSessionCsrfTokenRepository();
+    }
+
+    @Bean
+    SecurityFilterChain security(HttpSecurity http, ObjectMapper json, SecurityContextRepository context,
+                                 CsrfTokenRepository csrf, @Value("${health.internal.probes:false}") boolean internalProbes,
+                                 @Value("${server.servlet.session.cookie.name:SESSION}") String cookieName) throws Exception {
         return http
                 .authorizeHttpRequests(a -> a
-                        .requestMatchers(request->internalProbes && internalReadinessRequest(request)).permitAll()
+                        .requestMatchers(request -> internalProbes && internalReadinessRequest(request)).permitAll()
                         .requestMatchers("/internal/**").denyAll()
                         .requestMatchers("/api/v1/auth/csrf", "/api/v1/auth/register", "/api/v1/auth/login",
                                 "/actuator/health/liveness", "/", "/index.html", "/assets/**", "/images/**", "/favicon.ico").permitAll()
@@ -37,10 +60,5 @@ public class SecurityConfiguration {
                 .logout(l -> l.logoutUrl("/api/v1/auth/logout").invalidateHttpSession(true).clearAuthentication(true)
                         .deleteCookies(cookieName).logoutSuccessHandler((req, res, auth) -> res.setStatus(204)))
                 .build();
-    }
-    static boolean internalReadinessRequest(HttpServletRequest request) {
-        String address=request.getRemoteAddr();
-        return "GET".equals(request.getMethod()) && "/internal/ready".equals(request.getRequestURI())
-                && ("127.0.0.1".equals(address)||"::1".equals(address)||"0:0:0:0:0:0:0:1".equals(address));
     }
 }

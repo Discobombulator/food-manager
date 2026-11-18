@@ -5,46 +5,14 @@ import java.math.RoundingMode;
 import java.time.Instant;
 import java.util.*;
 
-/** Exact decimal calculations. API formatting is deliberately separate. */
+/**
+ * Exact decimal calculations. API formatting is deliberately separate.
+ */
 public final class MealCalculation {
     private static final BigDecimal HUNDRED = new BigDecimal("100");
-    private MealCalculation() {}
 
-    public record Nutrition(BigDecimal kcal, BigDecimal protein, BigDecimal fat, BigDecimal carbs) {
-        public Nutrition {
-            for (var value : List.of(kcal, protein, fat, carbs)) nonnegative(value);
-        }
-        public Nutrition forPortion(BigDecimal grams) {
-            positive(grams);
-            return new Nutrition(scale(kcal, grams), scale(protein, grams), scale(fat, grams), scale(carbs, grams));
-        }
-        public Nutrition plus(Nutrition other) {
-            return new Nutrition(kcal.add(other.kcal), protein.add(other.protein), fat.add(other.fat), carbs.add(other.carbs));
-        }
-        private static BigDecimal scale(BigDecimal value, BigDecimal grams) {
-            return value.multiply(grams).divide(HUNDRED);
-        }
+    private MealCalculation() {
     }
-
-    public record Ingredient(UUID id, String name, BigDecimal recipeGrams, BigDecimal price100g,
-                             Instant priceEffectiveAt, String priceSource) {
-        public Ingredient {
-            Objects.requireNonNull(id); Objects.requireNonNull(name);
-            Objects.requireNonNull(priceEffectiveAt); Objects.requireNonNull(priceSource);
-            positive(recipeGrams); nonnegative(price100g);
-        }
-    }
-    public record Snapshot(UUID ingredientId, String name, BigDecimal requiredGrams, BigDecimal price100g,
-                           Instant priceEffectiveAt, String priceSource) {
-        public Snapshot {
-            Objects.requireNonNull(ingredientId); Objects.requireNonNull(name);
-            Objects.requireNonNull(priceEffectiveAt); Objects.requireNonNull(priceSource);
-            positive(requiredGrams); nonnegative(price100g);
-        }
-        public BigDecimal cost() { return requiredGrams.multiply(price100g).divide(HUNDRED); }
-    }
-    public record ShoppingItem(UUID ingredientId, String name, BigDecimal grams, BigDecimal cost,
-                               Set<Instant> priceDates) {}
 
     public static List<Snapshot> snapshot(List<Ingredient> ingredients, BigDecimal yieldGrams, BigDecimal portionGrams) {
         positive(yieldGrams);
@@ -64,6 +32,7 @@ public final class MealCalculation {
     public static BigDecimal cost(List<Snapshot> snapshots) {
         return snapshots.stream().map(Snapshot::cost).reduce(BigDecimal.ZERO, BigDecimal::add);
     }
+
     public static List<ShoppingItem> shoppingList(List<Snapshot> snapshots) {
         var grouped = new LinkedHashMap<UUID, List<Snapshot>>();
         snapshots.forEach(s -> grouped.computeIfAbsent(s.ingredientId(), ignored -> new ArrayList<>()).add(s));
@@ -76,10 +45,63 @@ public final class MealCalculation {
                     cost(rows), Collections.unmodifiableSet(dates));
         }).toList();
     }
+
     private static void positive(BigDecimal v) {
         if (v == null || v.signum() <= 0) throw new IllegalArgumentException("Positive amount required");
     }
+
     private static void nonnegative(BigDecimal v) {
         if (v == null || v.signum() < 0) throw new IllegalArgumentException("Nonnegative amount required");
+    }
+
+    public record Nutrition(BigDecimal kcal, BigDecimal protein, BigDecimal fat, BigDecimal carbs) {
+        public Nutrition {
+            for (var value : List.of(kcal, protein, fat, carbs)) nonnegative(value);
+        }
+
+        private static BigDecimal scale(BigDecimal value, BigDecimal grams) {
+            return value.multiply(grams).divide(HUNDRED);
+        }
+
+        public Nutrition forPortion(BigDecimal grams) {
+            positive(grams);
+            return new Nutrition(scale(kcal, grams), scale(protein, grams), scale(fat, grams), scale(carbs, grams));
+        }
+
+        public Nutrition plus(Nutrition other) {
+            return new Nutrition(kcal.add(other.kcal), protein.add(other.protein), fat.add(other.fat), carbs.add(other.carbs));
+        }
+    }
+
+    public record Ingredient(UUID id, String name, BigDecimal recipeGrams, BigDecimal price100g,
+                             Instant priceEffectiveAt, String priceSource) {
+        public Ingredient {
+            Objects.requireNonNull(id);
+            Objects.requireNonNull(name);
+            Objects.requireNonNull(priceEffectiveAt);
+            Objects.requireNonNull(priceSource);
+            positive(recipeGrams);
+            nonnegative(price100g);
+        }
+    }
+
+    public record Snapshot(UUID ingredientId, String name, BigDecimal requiredGrams, BigDecimal price100g,
+                           Instant priceEffectiveAt, String priceSource) {
+        public Snapshot {
+            Objects.requireNonNull(ingredientId);
+            Objects.requireNonNull(name);
+            Objects.requireNonNull(priceEffectiveAt);
+            Objects.requireNonNull(priceSource);
+            positive(requiredGrams);
+            nonnegative(price100g);
+        }
+
+        public BigDecimal cost() {
+            return requiredGrams.multiply(price100g).divide(HUNDRED);
+        }
+    }
+
+    public record ShoppingItem(UUID ingredientId, String name, BigDecimal grams, BigDecimal cost,
+                               Set<Instant> priceDates) {
     }
 }
