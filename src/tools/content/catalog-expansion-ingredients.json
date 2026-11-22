@@ -1,0 +1,189 @@
+[
+  {
+    "code": "ref_cottage_nonfat",
+    "name": "Творог нежирный, справочный аналог без сливок",
+    "fdcId": 172181,
+    "fdcDescription": "Cheese, cottage, nonfat, uncreamed, dry, large or small curd",
+    "allergens": {
+      "MILK": "CONTAINS"
+    },
+    "priceReference": "ref_cottage"
+  },
+  {
+    "code": "ref_oats",
+    "name": "Овсяные хлопья, сухие",
+    "fdcId": 173904,
+    "fdcDescription": "Cereals, oats, regular and quick, not fortified, dry",
+    "allergens": {
+      "GLUTEN": "MAY_CONTAIN"
+    },
+    "contractPrice": {
+      "page": 15,
+      "row": 59,
+      "product": "Хлопья овсяные",
+      "rubPerKg": "51.01"
+    },
+    "allergenNote": "Для обычных овсяных хлопьев без подтверждения маркировки учтён возможный контакт со злаками, содержащими глютен."
+  },
+  {
+    "code": "ref_pasta_dry",
+    "name": "Пшеничные макаронные изделия, сухие",
+    "fdcId": 169736,
+    "fdcDescription": "Pasta, dry, enriched",
+    "allergens": {
+      "GLUTEN": "CONTAINS"
+    },
+    "contractPrice": {
+      "page": 12,
+      "row": 11,
+      "product": "Изделия макаронные (вермишель)",
+      "rubPerKg": "76.52"
+    }
+  },
+  {
+    "code": "ref_split_peas",
+    "name": "Горох лущёный, сухой",
+    "fdcId": 172428,
+    "fdcDescription": "Peas, green, split, mature seeds, raw",
+    "allergens": {},
+    "contractPrice": {
+      "page": 12,
+      "row": 6,
+      "product": "Горох шлифованный",
+      "rubPerKg": "51.01"
+    }
+  },
+  {
+    "code": "ref_tomato_puree",
+    "name": "Томатное пюре без добавленной соли",
+    "fdcId": 170460,
+    "fdcDescription": "Tomato products, canned, puree, without salt added",
+    "allergens": {},
+    "contractPrice": {
+      "page": 14,
+      "row": 39,
+      "product": "Паста томатная",
+      "rubPerKg": "229.56",
+      "note": "Цена томатной пасты использована как ориентир для томатного пюре."
+    }
+  },
+  {
+    "code": "ref_sugar",
+    "name": "Сахар-песок",
+    "fdcId": 169655,
+    "fdcDescription": "Sugars, granulated",
+    "allergens": {},
+    "contractPrice": {
+      "page": 14,
+      "row": 45,
+      "product": "Сахар",
+      "rubPerKg": "90.43"
+    }
+  },
+  {
+    "code": "ref_sour_cream",
+    "name": "Сметана, справочная жирность около 20%",
+    "fdcId": 171257,
+    "fdcDescription": "Cream, sour, cultured",
+    "allergens": {
+      "MILK": "CONTAINS"
+    },
+    "contractPrice": {
+      "page": 14,
+      "row": 48,
+      "product": "Сметана",
+      "rubPerKg": "246.21"
+    }
+  },
+  {
+    "code": "ref_wheat_bread",
+    "name": "Хлеб пшеничный белый",
+    "fdcId": 174924,
+    "fdcDescription": "Bread, white, commercially prepared (includes soft bread crumbs)",
+    "allergens": {
+      "GLUTEN": "CONTAINS"
+    },
+    "contractPrice": {
+      "page": 12,
+      "row": 2,
+      "product": "Батон",
+      "rubPerKg": "98.20"
+    }
+  },
+  {
+    "code": "ref_cod",
+    "name": "Филе трески без кожи и костей",
+    "fdcId": 174191,
+    "fdcDescription": "Fish, cod, Pacific, raw (may have been previously frozen)",
+    "allergens": {
+      "FISH": "CONTAINS"
+    },
+    "contractPrice": {
+      "page": 15,
+      "row": 57,
+      "product": "Филе тресковых рыб мороженое",
+      "rubPerKg": "649.26"
+    }
+  },
+  {
+    "code": "ref_pickled_cucumber",
+    "name": "Огурцы консервированные без заливки",
+    "fdcId": 168558,
+    "fdcDescription": "Pickles, cucumber, dill or kosher dill",
+    "allergens": {},
+    "contractPrice": {
+      "page": 14,
+      "row": 38,
+      "product": "Огурцы консервированные с лимонной кислотой",
+      "rubPerKg": "91.19"
+    }
+  },
+  {
+    "code": "ref_egg_boiled",
+    "name": "Яйцо, сваренное вкрутую, без скорлупы",
+    "fdcId": 173424,
+    "fdcDescription": "Egg, whole, cooked, hard-boiled",
+    "allergens": {
+      "EGGS": "CONTAINS"
+    },
+    "priceReference": "egg"
+  },
+  {
+    "code": "ref_fruit_jam",
+    "name": "Фруктовый джем, справочное среднее",
+    "fdcId": 169641,
+    "fdcDescription": "Jams and preserves",
+    "allergens": {},
+    "contractPrice": {
+      "page": 12,
+      "row": 9,
+      "product": "Джем",
+      "rubPerKg": "196.40"
+    }
+  },
+  {
+    "code": "ref_semolina",
+    "name": "Крупа манная, сухая",
+    "fdcId": 168933,
+    "fdcDescription": "Semolina, unenriched",
+    "allergens": {
+      "GLUTEN": "CONTAINS"
+    },
+    "contractPrice": {
+      "page": 13,
+      "row": 24,
+      "product": "Крупа манная",
+      "rubPerKg": "48.46"
+    }
+  },
+  {
+    "code": "ref_plain_breadcrumbs",
+    "name": "Сухари панировочные пшеничные без добавок",
+    "fdcId": 174928,
+    "fdcDescription": "Bread, crumbs, dry, grated, plain",
+    "allergens": {
+      "GLUTEN": "CONTAINS"
+    },
+    "priceReference": "ref_wheat_bread"
+  }
+]

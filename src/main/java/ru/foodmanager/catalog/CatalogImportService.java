@@ -15,18 +15,22 @@ import java.time.Instant;
 import java.util.*;
 
 /**
- * Operator-only file import. No HTTP editing endpoint. Same validation for dry-run and commit.
+ * Catalog import with shared validation for preview and publication.
  */
 @Service
 public class CatalogImportService {
+    static final int MAX_FILE_BYTES = 5_000_000;
+    static final String CATALOG_GROUP = "CATALOG_GROUP";
     private final ObjectMapper json;
     private final JdbcClient jdbc;
     private final ResourceLoader resources;
+    private final CatalogRepository catalog;
 
-    public CatalogImportService(ObjectMapper json, JdbcClient jdbc, ResourceLoader resources) {
+    public CatalogImportService(ObjectMapper json, JdbcClient jdbc, ResourceLoader resources, CatalogRepository catalog) {
         this.json = json;
         this.jdbc = jdbc;
         this.resources = resources;
+        this.catalog = catalog;
     }
 
     private static UUID id(String type, String code) {
@@ -53,9 +57,23 @@ public class CatalogImportService {
         number(c, BigDecimal.ZERO, new BigDecimal("100"), 4, path + ".carbs", e);
     }
 
-    @Transactional
+    @Transactional(rollbackFor = Exception.class)
     public Report run(byte[] bytes, boolean dryRun, boolean allowDemo) throws Exception {
-        if (bytes.length > 5_000_000) throw new IllegalArgumentException("Catalog file exceeds 5 MB");
+        if (!dryRun) catalog.lockForPublication();
+        return importCatalog(bytes, dryRun, allowDemo);
+    }
+
+    @Transactional(rollbackFor = Exception.class)
+    public Optional<Report> seedIfEmpty(byte[] bytes) throws Exception {
+        catalog.lockForPublication();
+        boolean initialized = jdbc.sql("""
+                SELECT EXISTS(SELECT 1 FROM dishes) OR EXISTS(SELECT 1 FROM catalog_imports)
+                """).query(Boolean.class).single();
+        return initialized ? Optional.empty() : Optional.of(importCatalog(bytes, false, true));
+    }
+
+    private Report importCatalog(byte[] bytes, boolean dryRun, boolean allowDemo) throws Exception {
+        if (bytes.length > MAX_FILE_BYTES) throw new IllegalArgumentException("Catalog file exceeds 5 MB");
         Document doc;
         try {
             doc = json.readValue(bytes, Document.class);
@@ -64,12 +82,21 @@ public class CatalogImportService {
         }
         if (doc == null) return new Report(false, dryRun, false, 0, 0, List.of("JSON: требуется объект каталога"));
         var errors = new ArrayList<String>();
-        if (doc.schemaVersion() != 1) errors.add("schemaVersion: ожидается 1");
+        if (doc.schemaVersion() != 1 && doc.schemaVersion() != 2)
+            errors.add("schemaVersion: ожидается 1 или 2");
         if (doc.demonstration() && !allowDemo) errors.add("demonstration: тестовый каталог разрешён только явно");
+        var currentTypes = new HashMap<String, MealType>();
+        jdbc.sql("SELECT code,primary_feed_type FROM dishes WHERE primary_feed_type IS NOT NULL")
+                .query((rs, row) -> Map.entry(rs.getString(1), MealType.valueOf(rs.getString(2))))
+                .list().forEach(entry -> currentTypes.put(entry.getKey(), entry.getValue()));
         var knownAllergens = new HashSet<>(jdbc.sql("SELECT code FROM allergens").query(String.class).list());
         var products = new HashMap<String, Product>();
         var codes = new HashSet<String>();
         var tagCodes = new HashSet<String>();
+        var catalogGroups = new HashSet<String>();
+        var existingTagCategories = jdbc.sql("SELECT code, category FROM tags")
+                .query((rs, row) -> Map.entry(rs.getString(1), rs.getString(2)))
+                .list().stream().collect(java.util.stream.Collectors.toMap(Map.Entry::getKey, Map.Entry::getValue));
         if (doc.tags() != null) for (int n = 0; n < doc.tags().size(); n++) {
             var tag = doc.tags().get(n);
             String p = "tags[" + n + "]";
@@ -81,6 +108,10 @@ public class CatalogImportService {
             text(tag.name(), 120, p + ".name", errors);
             text(tag.category(), 32, p + ".category", errors);
             if (!tagCodes.add(tag.code())) errors.add(p + ".code: дубликат");
+            if (CATALOG_GROUP.equals(tag.category())) catalogGroups.add(tag.code());
+            String existingCategory = existingTagCategories.get(tag.code());
+            if (existingCategory != null && CATALOG_GROUP.equals(existingCategory) != CATALOG_GROUP.equals(tag.category()))
+                errors.add(p + ".category: нельзя менять принадлежность существующего тега к CATALOG_GROUP");
         }
         if (doc.ingredients() == null || doc.ingredients().isEmpty())
             errors.add("ingredients: необходим непустой список");
@@ -135,11 +166,22 @@ public class CatalogImportService {
             text(d.imageAlt(), 500, p + ".imageAlt", errors);
             text(d.imageSource(), 2000, p + ".imageSource", errors);
             text(d.imageLicense(), 1000, p + ".imageLicense", errors);
-            if (d.imagePath() == null || !d.imagePath().matches("/images/[a-zA-Z0-9_/-]+\\.(svg|png|jpg|webp)") || d.imagePath().contains("..")
-                    || !resources.getResource("classpath:static" + d.imagePath()).exists())
+            if (!validRecipeImage(resources, d.imagePath()))
                 errors.add(p + ".imagePath: отсутствующий локальный ресурс");
             if (d.mealTypes() == null || d.mealTypes().isEmpty()) errors.add(p + ".mealTypes: нужен хотя бы один тип");
+            if (doc.schemaVersion() == 2 && d.primaryFeedType() == null)
+                errors.add(p + ".primaryFeedType: обязательная основная категория");
+            if (d.primaryFeedType() != null && (d.mealTypes() == null || !d.mealTypes().contains(d.primaryFeedType())))
+                errors.add(p + ".primaryFeedType: основной тип должен входить в mealTypes");
+            if (d.primaryFeedType() == null && d.mealTypes() != null && d.mealTypes().size() > 1) {
+                var previous = currentTypes.get(d.code());
+                if (previous == null || !d.mealTypes().contains(previous))
+                    errors.add(p + ".primaryFeedType: выберите основной тип для блюда с несколькими типами");
+            }
             if (d.tags() != null && !tagCodes.containsAll(d.tags())) errors.add(p + ".tags: неизвестный тег");
+            long groupCount = d.tags() == null ? 0 : d.tags().stream().filter(catalogGroups::contains).count();
+            if (groupCount > 1 || (doc.schemaVersion() == 2 && groupCount != 1))
+                errors.add(p + ".tags: нужна ровно одна основная группа CATALOG_GROUP");
             if (d.steps() == null || d.steps().isEmpty() || d.steps().stream().anyMatch(s -> s == null || s.isBlank()))
                 errors.add(p + ".steps: нужны непустые шаги");
             if (d.ingredients() == null || d.ingredients().isEmpty()) errors.add(p + ".ingredients: нужен состав");
@@ -161,8 +203,6 @@ public class CatalogImportService {
             }
         }
         String hash = HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(bytes));
-        // Serialize all imports (including first import) without relying on process-local locks.
-        if (!dryRun) jdbc.sql("SELECT pg_advisory_xact_lock(7264319)").query((rs, row) -> 0).list();
         boolean exists = jdbc.sql("SELECT EXISTS(SELECT 1 FROM catalog_imports WHERE content_hash=:hash)").param("hash", hash).query(Boolean.class).single();
         int ic = doc.ingredients() == null ? 0 : doc.ingredients().size(), dc = doc.dishes() == null ? 0 : doc.dishes().size();
         if (!errors.isEmpty() || dryRun || exists)
@@ -175,7 +215,13 @@ public class CatalogImportService {
         if (Boolean.TRUE.equals(doc.replaceActive()))
             jdbc.sql("UPDATE dishes SET active=false WHERE code NOT IN (:codes)").param("codes", doc.dishes().stream().map(Dish::code).toList()).update();
         jdbc.sql("INSERT INTO catalog_imports(content_hash,demonstration) VALUES (:h,:d)").param("h", hash).param("d", doc.demonstration()).update();
+        catalog.incrementRevision();
         return new Report(true, false, false, ic, dc, List.of());
+    }
+
+    static boolean validRecipeImage(ResourceLoader resources, String path) {
+        return path != null && path.matches("/images/[a-zA-Z0-9_/-]+\\.(svg|png|jpg|webp)")
+                && resources.getResource("classpath:static" + path).exists();
     }
 
     private void writeIngredient(Product i) {
@@ -202,8 +248,21 @@ public class CatalogImportService {
 
     private void writeDish(Dish d) throws Exception {
         jdbc.sql("INSERT INTO dishes(id,code) VALUES (:id,:code) ON CONFLICT(code) DO NOTHING").param("id", id("dish", d.code())).param("code", d.code()).update();
-        UUID dish = jdbc.sql("SELECT id FROM dishes WHERE code=:code FOR UPDATE").param("code", d.code()).query(UUID.class).single();
-        jdbc.sql("UPDATE dishes SET active=true WHERE id=:id").param("id", dish).update();
+        var existing = jdbc.sql("SELECT id,primary_feed_type FROM dishes WHERE code=:code FOR UPDATE")
+                .param("code", d.code())
+                .query((rs, row) -> {
+                    String type = rs.getString("primary_feed_type");
+                    return new DishIdentity(rs.getObject("id", UUID.class), type == null ? null : MealType.valueOf(type));
+                }).single();
+        UUID dish = existing.id();
+        MealType primary = d.primaryFeedType();
+        if (primary == null && existing.primaryFeedType() != null && d.mealTypes().contains(existing.primaryFeedType()))
+            primary = existing.primaryFeedType();
+        if (primary == null && d.mealTypes().size() == 1) primary = d.mealTypes().iterator().next();
+        if (primary == null)
+            throw new IllegalArgumentException("Основная категория изменилась. Проверьте primaryFeedType: " + d.code());
+        jdbc.sql("UPDATE dishes SET active=true, primary_feed_type=:type WHERE id=:id")
+                .param("id", dish).param("type", primary.name()).update();
         // Per-dish canonical hash avoids spurious versions when only a price or another recipe changes.
         String basis = d.nutritionBasis() + "\n[import:" + HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(json.writeValueAsBytes(d))) + "]";
         if (jdbc.sql("SELECT EXISTS(SELECT 1 FROM dish_versions WHERE dish_id=:id AND state='PUBLISHED' AND nutrition_basis=:basis)")
@@ -231,6 +290,8 @@ public class CatalogImportService {
         jdbc.sql("UPDATE dish_versions SET state='PUBLISHED',published_at=now() WHERE id=:id").param("id", version).update();
     }
 
+    private record DishIdentity(UUID id, MealType primaryFeedType) {}
+
     public record Product(String code, String name, BigDecimal kcal, BigDecimal protein, BigDecimal fat,
                           BigDecimal carbs,
                           String source, Boolean allergenReviewed, Map<String, String> allergens, BigDecimal price100g,
@@ -248,7 +309,9 @@ public class CatalogImportService {
                        BigDecimal portionGrams, BigDecimal kcal, BigDecimal protein, BigDecimal fat, BigDecimal carbs,
                        String nutritionBasis, String imagePath, String imageAlt, String imageSource,
                        String imageLicense,
-                       Set<MealType> mealTypes, List<Amount> ingredients, List<String> steps, Set<String> tags) {
+                       Set<MealType> mealTypes, List<Amount> ingredients, List<String> steps, Set<String> tags,
+                       @com.fasterxml.jackson.annotation.JsonProperty(access = com.fasterxml.jackson.annotation.JsonProperty.Access.WRITE_ONLY)
+                       MealType primaryFeedType) {
     }
 
     public record Document(int schemaVersion, boolean demonstration, List<Product> ingredients, List<Dish> dishes,

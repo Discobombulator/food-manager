@@ -15,7 +15,9 @@ services:
       APP_DB_PASSWORD: ${DB_PASSWORD:?Set DB_PASSWORD in .env}
     volumes:
       - postgres_data:/var/lib/postgresql/data
-      - ./src/tools/docker/init-app-role.sh:/docker-entrypoint-initdb.d/10-app-role.sh:ro
+    configs:
+      - source: postgres_init
+        target: /docker-entrypoint-initdb.d/10-app-role.sh
     healthcheck:
       test: [ "CMD-SHELL", "pg_isready -U postgres -d food_manager" ]
       interval: 5s
@@ -42,6 +44,8 @@ services:
       SERVER_FORWARD_HEADERS_STRATEGY: none
       HEALTH_INTERNAL_PROBES: "true"
       CATALOG_DEMO_ENABLED: ${CATALOG_DEMO_ENABLED:-true}
+      DISCOVERY_GUEST_DISCOVERY_ENABLED: ${DISCOVERY_GUEST_DISCOVERY_ENABLED:-true}
+      DISCOVERY_MIXED_FEED_ENABLED: ${DISCOVERY_MIXED_FEED_ENABLED:-true}
       JAVA_TOOL_OPTIONS: -XX:MaxRAMPercentage=70.0 -XX:+ExitOnOutOfMemoryError -Dfile.encoding=UTF-8
     depends_on:
       db:
@@ -83,3 +87,11 @@ services:
     logging: *logging
 volumes:
   postgres_data:
+configs:
+  postgres_init:
+    content: |
+      #!/bin/sh
+      psql -v ON_ERROR_STOP=1 --username "$$POSTGRES_USER" --dbname postgres --set=app_password="$$APP_DB_PASSWORD" <<'SQL'
+      CREATE ROLE food_manager LOGIN NOSUPERUSER NOCREATEDB NOCREATEROLE PASSWORD :'app_password';
+      ALTER DATABASE food_manager OWNER TO food_manager;
+      SQL

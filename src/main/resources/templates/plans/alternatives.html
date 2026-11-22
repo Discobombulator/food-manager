@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Замена блюда · По вкусу</title>
+    <link rel="stylesheet" href="/page-assets/account.css">
+</head>
+<body>
+<main class="collection-page">
+    <a th:href="@{/plans/{id}(id=${plan.id})}">Вернуться к рациону</a>
+    <h1>Заменить блюдо</h1>
+    <p th:if="${page.items.isEmpty()}">Подходящих замен пока нет.</p>
+    <article th:each="dish : ${page.items}">
+        <h2 th:text="${dish.name}">Блюдо</h2>
+        <form method="post" th:action="@{/plans/{id}/items/{item}(id=${plan.id},item=${itemId})}">
+            <input type="hidden" name="expectedRevision" th:value="${plan.revision}">
+            <input type="hidden" name="dishId" th:value="${dish.id}">
+            <button type="submit">Выбрать блюдо</button>
+        </form>
+    </article>
+    <a th:if="${page.nextCursor != null}"
+       th:href="@{/plans/{id}/items/{item}/alternatives(id=${plan.id},item=${itemId},cursor=${page.nextCursor})}">Следующая страница</a>
+</main>
+</body>
+</html>

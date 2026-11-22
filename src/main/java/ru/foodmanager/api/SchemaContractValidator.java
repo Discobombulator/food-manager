@@ -14,7 +14,7 @@ import java.util.Map;
 import java.util.TreeMap;
 
 /**
- * JDBC equivalent of entity schema validation; runs after Flyway, before accepting traffic.
+ * JDBC equivalent of entity schema validation; runs after Liquibase, before accepting traffic.
  */
 @Component
 @DependsOnDatabaseInitialization

@@ -14,8 +14,11 @@ import java.util.*;
 public class ProfileService {
     private final JdbcClient jdbc;
 
-    public ProfileService(JdbcClient jdbc) {
+    private final UserProfileRepository profiles;
+
+    public ProfileService(JdbcClient jdbc, UserProfileRepository profiles) {
         this.jdbc = jdbc;
+        this.profiles = profiles;
     }
 
     private static Set<UUID> changedIds(List<UUID> previous, Set<UUID> next) {
@@ -24,50 +27,42 @@ public class ProfileService {
         return changes;
     }
 
-    private static List<UUID> ids(java.sql.ResultSet rs, String column) throws java.sql.SQLException {
-        return Arrays.stream((Object[]) rs.getArray(column).getArray()).map(value -> UUID.fromString(value.toString())).toList();
-    }
-
-    private static String decimal(BigDecimal value) {
-        return value == null ? null : value.toPlainString();
+    @Transactional
+    public void initialize(UUID user) {
+        profiles.save(new UserProfileEntity(user));
     }
 
     @Transactional(readOnly = true, isolation = Isolation.REPEATABLE_READ)
     public Profile get(UUID user) {
-        return jdbc.sql("""
-                        SELECT p.*,
-                          ARRAY(SELECT allergen_id FROM user_allergens WHERE user_id=p.user_id ORDER BY allergen_id) AS allergen_ids,
-                          ARRAY(SELECT ingredient_id FROM user_excluded_ingredients WHERE user_id=p.user_id ORDER BY ingredient_id) AS excluded_ids,
-                          ARRAY(SELECT tag_id FROM user_preferences WHERE user_id=p.user_id ORDER BY tag_id) AS preference_ids
-                        FROM user_profiles p WHERE p.user_id=:id
-                        """).param("id", user)
-                .query((rs, row) -> new Profile(user, rs.getString("name"), decimal(rs.getBigDecimal("height_cm")),
-                        decimal(rs.getBigDecimal("weight_kg")), rs.getBoolean("onboarding_completed"), rs.getLong("restrictions_revision"),
-                        ids(rs, "allergen_ids"), ids(rs, "excluded_ids"), ids(rs, "preference_ids"))).optional()
+        return profile(user).view();
+    }
+
+    private UserProfileEntity profile(UUID user) {
+        return profiles.findById(user)
                 .orElseThrow(() -> new ApiException(HttpStatus.UNAUTHORIZED, "AUTH_REQUIRED", "Войдите в аккаунт"));
     }
 
     @Transactional
     public Profile update(UUID user, String name, BigDecimal height, BigDecimal weight) {
         lock(user);
-        jdbc.sql("UPDATE user_profiles SET name=:name,height_cm=:height,weight_kg=:weight,updated_at=now() WHERE user_id=:id")
-                .param("name", name.strip()).param("height", height, java.sql.Types.NUMERIC)
-                .param("weight", weight, java.sql.Types.NUMERIC).param("id", user).update();
-        return get(user);
+        var profile = profile(user);
+        profile.updateDetails(name, height, weight);
+        return profile.view();
     }
 
     @Transactional
     public SettingsResult settings(UUID user, Set<UUID> allergens, Set<UUID> excluded, Set<UUID> preferences, boolean completed) {
         lock(user);
-        var old = get(user);
+        return applySettings(user, get(user), allergens, excluded, preferences, completed);
+    }
+
+    private SettingsResult applySettings(UUID user, Profile old, Set<UUID> allergens, Set<UUID> excluded,
+                                         Set<UUID> preferences, boolean completed) {
         if (completed && old.name().isBlank())
             throw new ApiException(HttpStatus.BAD_REQUEST, "VALIDATION_ERROR", "Укажите имя перед завершением анкеты");
         validate("allergens", allergens);
         validate("ingredients", excluded);
         validate("tags", preferences);
-        boolean changed = !new HashSet<>(old.allergenIds()).equals(allergens)
-                || !new HashSet<>(old.excludedIngredientIds()).equals(excluded)
-                || !new HashSet<>(old.preferenceTagIds()).equals(preferences);
         var allergenChanges = changedIds(old.allergenIds(), allergens);
         var ingredientChanges = changedIds(old.excludedIngredientIds(), excluded);
         long affected = allergenChanges.isEmpty() && ingredientChanges.isEmpty() ? 0 : jdbc.sql("""
@@ -81,12 +76,9 @@ public class ProfileService {
                           ))
                         """).param("user", user).param("ingredients", ingredientChanges.toArray(UUID[]::new))
                 .param("allergens", allergenChanges.toArray(UUID[]::new)).query(Long.class).single();
-        replace(user, "user_allergens", "allergen_id", allergens);
-        replace(user, "user_excluded_ingredients", "ingredient_id", excluded);
-        replace(user, "user_preferences", "tag_id", preferences);
-        jdbc.sql("UPDATE user_profiles SET onboarding_completed=:completed, restrictions_revision=restrictions_revision+:increment, updated_at=now() WHERE user_id=:id")
-                .param("completed", completed).param("increment", changed ? 1 : 0).param("id", user).update();
-        return new SettingsResult(get(user), affected);
+        var profile = profile(user);
+        profile.updateSettings(allergens, excluded, preferences, completed);
+        return new SettingsResult(profile.view(), affected);
     }
 
     private void lock(UUID user) {
@@ -100,13 +92,6 @@ public class ProfileService {
             throw new ApiException(HttpStatus.BAD_REQUEST, "VALIDATION_ERROR", "Неизвестное значение справочника");
     }
 
-    private void replace(UUID user, String table, String column, Set<UUID> values) {
-        jdbc.sql("DELETE FROM " + table + " WHERE user_id=:id").param("id", user).update();
-        for (var value : values)
-            jdbc.sql("INSERT INTO " + table + "(user_id," + column + ") VALUES (:id,:value)")
-                    .param("id", user).param("value", value).update();
-    }
-
     public record Profile(UUID id, String name, String heightCm, String weightKg, boolean onboardingCompleted,
                           long restrictionsRevision, List<UUID> allergenIds, List<UUID> excludedIngredientIds,
                           List<UUID> preferenceTagIds) {
@@ -115,4 +100,43 @@ public class ProfileService {
     public record SettingsResult(@com.fasterxml.jackson.annotation.JsonUnwrapped Profile profile,
                                  long affectedSavedPlans) {
     }
+
+    @Transactional(readOnly = true)
+    public Map<String, List<Option>> settingsOptions(UUID user) {
+        return Map.of(
+                "allergenIds", jdbc.sql("SELECT id, name FROM allergens ORDER BY name, id").query(Option.class).list(),
+                "preferenceTagIds", jdbc.sql("SELECT id, name FROM tags ORDER BY name, id").query(Option.class).list(),
+                "excludedIngredientIds", jdbc.sql("""
+                        SELECT id, name FROM ingredients
+                        WHERE active OR id IN (SELECT ingredient_id FROM user_excluded_ingredients WHERE user_id=:id)
+                        ORDER BY name, id
+                        """).param("id", user).query(Option.class).list());
+    }
+
+    @Transactional
+    public SettingsResult saveFormSettings(UUID user, Set<UUID> allergens, Set<UUID> excluded, Set<UUID> preferences) {
+        validateFormSize(allergens, excluded, preferences);
+        lock(user);
+        var old = get(user);
+        return applySettings(user, old, allergens, excluded, preferences, old.onboardingCompleted());
+    }
+
+    @Transactional
+    public SettingsResult completeOnboarding(UUID user, String name, BigDecimal height, BigDecimal weight,
+                                             Set<UUID> allergens, Set<UUID> excluded, Set<UUID> preferences) {
+        validateFormSize(allergens, excluded, preferences);
+        lock(user);
+        var old = get(user);
+        if (old.onboardingCompleted())
+            throw new ApiException(HttpStatus.CONFLICT, "ONBOARDING_COMPLETED", "Анкета уже заполнена.");
+        profile(user).updateDetails(name, height, weight);
+        return applySettings(user, get(user), allergens, excluded, preferences, true);
+    }
+
+    private static void validateFormSize(Set<UUID> allergens, Set<UUID> excluded, Set<UUID> preferences) {
+        if (allergens.size() > 100 || excluded.size() > 500 || preferences.size() > 100)
+            throw new ApiException(HttpStatus.BAD_REQUEST, "VALIDATION_ERROR", "Слишком много выбранных значений");
+    }
+
+    public record Option(UUID id, String name) {}
 }

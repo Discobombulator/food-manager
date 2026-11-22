@@ -13,7 +13,7 @@ FROM (SELECT c.relname                                   AS table_name,
                JOIN pg_attribute a ON a.attrelid = c.oid
       WHERE n.nspname = current_schema()
         AND c.relkind = 'r'
-        AND c.relname <> 'flyway_schema_history'
+        AND c.relname NOT IN ('flyway_schema_history', 'databasechangelog', 'databasechangeloglock')
         AND a.attnum > 0
         AND NOT a.attisdropped
       GROUP BY c.relname) contract;

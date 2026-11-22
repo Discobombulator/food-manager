@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title th:text="${mode == 'favorites' ? 'Избранное · По вкусу' : 'История · По вкусу'}">По вкусу</title>
+    <link rel="stylesheet" href="/page-assets/account.css">
+</head>
+<body>
+<main class="collection-page">
+    <nav aria-label="Разделы">
+        <a href="/discover">Подбор</a>
+        <a href="/favorites">Избранное</a>
+        <a href="/history">История</a>
+        <a href="/plans">Рационы</a>
+        <a href="/profile">Профиль</a>
+    </nav>
+    <h1 th:text="${mode == 'favorites' ? 'Избранное' : 'История'}">История</h1>
+    <nav th:if="${mode == 'history'}" aria-label="Фильтр истории">
+        <a href="/history">Все решения</a>
+        <a href="/history?reaction=LIKE">Понравились</a>
+        <a href="/history?reaction=SKIP">Пропущены</a>
+    </nav>
+    <p th:if="${stale}">Список изменился. <a th:href="@{/{mode}(mode=${mode},reaction=${reaction})}">Открыть первую страницу</a></p>
+    <th:block th:if="${page != null}">
+        <p th:if="${page.items.isEmpty()}">Здесь пока нет блюд.</p>
+        <article class="collection-card" th:each="dish : ${page.items}">
+            <img th:src="${dish.imagePath}" th:alt="${dish.imageAlt}" loading="lazy">
+            <div>
+                <h2><a th:href="@{/dishes/{id}(id=${dish.id})}" th:text="${dish.name}">Рецепт</a></h2>
+                <p th:if="${#strings.startsWith(dish.imagePath, '/images/photos/')}" class="photo-caption">Фото похожего блюда</p>
+                <p th:if="${mode == 'history'}" th:text="${dish.reaction == 'LIKE' ? 'Понравилось' : 'Пропущено'}"></p>
+                <p th:unless="${dish.eligibility.eligible}">Блюдо не подходит к текущим ограничениям.</p>
+                <form th:if="${mode == 'favorites'}" method="post" th:action="@{/favorites/{id}/remove(id=${dish.id})}">
+                    <button type="submit">Убрать из избранного</button>
+                </form>
+                <form th:if="${mode == 'history'}" method="post" th:action="@{/history/{id}/undo(id=${dish.id})}">
+                    <button type="submit">Отменить решение</button>
+                </form>
+            </div>
+        </article>
+        <p th:if="${page.nextCursor != null}">
+            <a th:href="@{/{mode}(mode=${mode},cursor=${page.nextCursor},reaction=${reaction})}">Следующая страница</a>
+        </p>
+    </th:block>
+</main>
+</body>
+</html>

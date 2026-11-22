@@ -18,6 +18,23 @@ import java.util.*;
  */
 @Repository
 public class CatalogRepository {
+    void lockForPublication() {
+        jdbc.sql("SELECT pg_advisory_xact_lock(7264319)").query((rs, row) -> 0).single();
+    }
+
+    void incrementRevision() {
+        jdbc.sql("UPDATE catalog_state SET catalog_revision=catalog_revision+1 WHERE id=1").update();
+    }
+
+    public Summary summary() {
+        return jdbc.sql("""
+                SELECT EXISTS(SELECT 1 FROM catalog_imports WHERE demonstration) AS demonstration,
+                       (SELECT count(*) FROM dishes d JOIN dish_versions v ON v.dish_id=d.id
+                        WHERE d.active AND v.state='PUBLISHED') AS size
+                """).query(Summary.class).single();
+    }
+
+    public record Summary(boolean demonstration, int size) {}
     // V2 forbids changes to published/retired recipe content. Mutable publication status,
     // dish activity, prices and ingredient/allergen metadata are never stored here.
     private final Map<UUID, Header> headers = new LinkedHashMap<>();

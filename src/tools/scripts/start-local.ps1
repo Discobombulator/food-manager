@@ -12,14 +12,7 @@ Push-Location $projectRoot
 try {
     $jar=Join-Path $projectRoot 'target/food-manager-1.0-SNAPSHOT.jar'
     if ($Build -or -not (Test-Path -LiteralPath $jar)) {
-        Push-Location (Join-Path $projectRoot 'src/main/resources/frontend')
-        try {
-            & npm ci --no-audit --no-fund
-            if ($LASTEXITCODE -ne 0) { throw 'Не удалось установить зависимости интерфейса.' }
-            & npm run build
-            if ($LASTEXITCODE -ne 0) { throw 'Не прошла сборка интерфейса.' }
-        } finally { Pop-Location }
-        & (Join-Path $projectRoot 'mvnw.cmd') package -DskipTests
+        & (Join-Path $projectRoot 'mvnw.cmd') clean package -DskipTests
         if ($LASTEXITCODE -ne 0) { throw 'Не прошла сборка приложения.' }
     }
     Write-Host ('Приложение: http://localhost:'+$Port+'/; остановка — Ctrl+C.')

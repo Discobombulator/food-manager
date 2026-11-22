@@ -1,7 +1,7 @@
 package ru.foodmanager.planning;
 
+import jakarta.persistence.EntityManager;
 import org.springframework.http.HttpStatus;
-import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.jdbc.core.simple.JdbcClient;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Isolation;
@@ -25,7 +25,6 @@ import java.nio.charset.StandardCharsets;
 import java.security.MessageDigest;
 import java.security.NoSuchAlgorithmException;
 import java.security.SecureRandom;
-import java.sql.Timestamp;
 import java.time.Clock;
 import java.time.LocalDate;
 import java.util.*;
@@ -34,7 +33,7 @@ import static ru.foodmanager.planning.PlanGenerator.*;
 
 @Service
 public class PlanningService {
-    private final JdbcTemplate batchJdbc;
+    private final PlanSnapshotRepository priceSnapshots;
     private final JdbcClient jdbc;
     private final CatalogRepository catalog;
     private final ProfileService profiles;
@@ -42,10 +41,14 @@ public class PlanningService {
     private final EligibilityService eligibility;
     private final PlanGenerator generator;
     private final Clock clock;
+    private final MealPlanRepository plans;
+    private final MealPlanItemRepository planItems;
+    private final EntityManager entityManager;
 
-    public PlanningService(JdbcClient jdbc, JdbcTemplate batchJdbc, CatalogRepository catalog, ProfileService profiles, DiscoveryService discovery,
-                           EligibilityService eligibility, PlanGenerator generator, Clock clock) {
-        this.batchJdbc = batchJdbc;
+    public PlanningService(JdbcClient jdbc, PlanSnapshotRepository priceSnapshots, CatalogRepository catalog, ProfileService profiles, DiscoveryService discovery,
+                           EligibilityService eligibility, PlanGenerator generator, Clock clock, MealPlanRepository plans,
+                           MealPlanItemRepository planItems, EntityManager entityManager) {
+        this.priceSnapshots = priceSnapshots;
         this.jdbc = jdbc;
         this.catalog = catalog;
         this.profiles = profiles;
@@ -53,6 +56,9 @@ public class PlanningService {
         this.eligibility = eligibility;
         this.generator = generator;
         this.clock = clock;
+        this.plans = plans;
+        this.planItems = planItems;
+        this.entityManager = entityManager;
     }
 
     private static void revision(Plan plan, long expected) {
@@ -102,12 +108,11 @@ public class PlanningService {
         lockUser(user);
         if (start == null || days < 1 || days > 7 || requestKey == null) throw new IllegalArgumentException();
         String hash = hash(start + "|" + days);
-        var existing = jdbc.sql("SELECT id,request_hash FROM meal_plans WHERE user_id=:user AND request_key=:key")
-                .param("user", user).param("key", requestKey).query((rs, row) -> Map.entry(rs.getObject("id", UUID.class), rs.getString("request_hash"))).optional();
+        var existing = plans.findByUserIdAndRequestKey(user, requestKey);
         if (existing.isPresent()) {
-            if (!hash.equals(existing.get().getValue()))
+            if (!hash.equals(existing.get().requestHash()))
                 throw new ApiException(HttpStatus.CONFLICT, "IDEMPOTENCY_CONFLICT", "Этот ключ использован для другого запроса");
-            return new Generated(read(user, existing.get().getKey()), true);
+            return new Generated(read(user, existing.get().id()), true);
         }
         var today = LocalDate.now(clock);
         if (start.isBefore(today) || start.isAfter(today.plusDays(365)))
@@ -126,19 +131,18 @@ public class PlanningService {
                     Map.of("missingMealTypes", e.missingMealTypes(), "candidateCounts", e.counts()));
         }
         UUID plan = UUID.randomUUID();
-        jdbc.sql("""
-                        INSERT INTO meal_plans(id,user_id,start_date,days_count,restrictions_revision,algorithm_version,seed,request_key,request_hash)
-                        VALUES (:id,:user,:start,:days,:restrictions,:algorithm,:seed,:key,:hash)
-                        """).param("id", plan).param("user", user).param("start", start).param("days", days).param("restrictions", profile.restrictionsRevision())
-                .param("algorithm", ALGORITHM_VERSION).param("seed", seed).param("key", requestKey).param("hash", hash).update();
+        plans.saveAndFlush(new MealPlanEntity(plan, user, start, days, profile.restrictionsRevision(),
+                ALGORITHM_VERSION, seed, requestKey, hash));
+        var captured = new LinkedHashMap<UUID, List<Snapshot>>();
         for (var selection : generated.items()) {
             var recipe = world.versions().get(selection.candidate().versionId());
             UUID item = UUID.randomUUID();
-            jdbc.sql("INSERT INTO meal_plan_items(id,plan_id,day_index,meal_type,dish_version_id,portion_grams) VALUES (:id,:plan,:day,:meal,:version,:portion)")
-                    .param("id", item).param("plan", plan).param("day", selection.dayIndex()).param("meal", selection.mealType().name())
-                    .param("version", recipe.id()).param("portion", recipe.defaultPortionGrams()).update();
-            writeSnapshots(item, MealCalculation.snapshot(recipe.pricedIngredients(), recipe.yieldGrams(), recipe.defaultPortionGrams()));
+            entityManager.persist(new MealPlanItemEntity(item, plan, selection.dayIndex(), selection.mealType(),
+                    recipe.id(), recipe.defaultPortionGrams()));
+            captured.put(item, MealCalculation.snapshot(recipe.pricedIngredients(), recipe.yieldGrams(), recipe.defaultPortionGrams()));
         }
+        entityManager.flush();
+        captured.forEach(priceSnapshots::insert);
         return new Generated(read(user, plan), false);
     }
 
@@ -148,7 +152,7 @@ public class PlanningService {
         var items = items(id);
         var world = catalog.loadHistorical(clock.instant(), items.stream().map(Item::versionId).collect(java.util.stream.Collectors.toSet()));
         var profile = profiles.get(user);
-        var snapshots = snapshots(id);
+        var snapshots = priceSnapshots.forPlan(id);
         var seen = new HashSet<UUID>();
         var views = new ArrayList<ItemView>();
         var dayTotals = new LinkedHashMap<Integer, Totals>();
@@ -177,7 +181,7 @@ public class PlanningService {
     @Transactional(readOnly = true)
     public DiscoveryService.Page<Plan> list(UUID user, String cursor, int limit) {
         if (limit < 1 || limit > 50) throw new IllegalArgumentException();
-        var plans = jdbc.sql("SELECT * FROM meal_plans WHERE user_id=:user ORDER BY created_at DESC,id DESC").param("user", user).query((rs, row) -> mapPlan(rs)).list();
+        var plans = this.plans.findAllByUserIdOrderByCreatedAtDescIdDesc(user).stream().map(MealPlanEntity::view).toList();
         int start = 0;
         if (cursor != null) {
             UUID after = UUID.fromString(cursor);
@@ -203,10 +207,8 @@ public class PlanningService {
             if (view.items().stream().filter(i -> i.dayIndex() == d).map(ItemView::mealType).distinct().count() != 4)
                 throw new IllegalStateException("Incomplete day");
         }
-        if (!plan.state().equals("SAVED")) {
-            jdbc.sql("UPDATE meal_plans SET state='SAVED' WHERE id=:id").param("id", id).update();
-            bump(id, profiles.get(user).restrictionsRevision());
-        }
+        if (!plan.state().equals("SAVED"))
+            plans.findById(id).orElseThrow(DiscoveryService::notFound).save(profiles.get(user).restrictionsRevision());
         return read(user, id);
     }
 
@@ -232,7 +234,8 @@ public class PlanningService {
         lockUser(user);
         var plan = plan(user, id, true);
         revision(plan, expected);
-        var item = item(id, itemId);
+        var entity = planItems.findByIdAndPlanId(itemId, id).orElseThrow(DiscoveryService::notFound);
+        var item = entity.view();
         if ((portion == null) == (dish == null)) throw new IllegalArgumentException();
         var profile = profiles.get(user);
         var world = catalog.load(clock.instant(), Set.of(item.versionId()));
@@ -246,7 +249,7 @@ public class PlanningService {
             recipe = world.versions().get(item.versionId());
             if (!eligibility.evaluateHistorical(recipe.eligibility(), DiscoveryService.restrictions(profile)).eligible())
                 throw conflict();
-            var prices = snapshots(id).get(itemId);
+            var prices = priceSnapshots.forItem(itemId);
             var byId = new HashMap<UUID, Snapshot>();
             prices.forEach(s -> byId.put(s.ingredientId(), s));
             ingredients = recipe.ingredients().stream().map(i -> {
@@ -255,10 +258,8 @@ public class PlanningService {
             }).toList();
         }
         var calculated = MealCalculation.snapshot(ingredients, recipe.yieldGrams(), portion);
-        jdbc.sql("UPDATE meal_plan_items SET dish_version_id=:version,portion_grams=:portion WHERE id=:id")
-                .param("version", recipe.id()).param("portion", portion).param("id", itemId).update();
-        jdbc.sql("DELETE FROM plan_item_ingredients WHERE item_id=:id").param("id", itemId).update();
-        writeSnapshots(itemId, calculated);
+        entity.replace(recipe.id(), portion);
+        priceSnapshots.replace(itemId, calculated);
         bump(id, profile.restrictionsRevision());
         return read(user, id);
     }
@@ -276,7 +277,7 @@ public class PlanningService {
         var item = item(id, itemId);
         var original = catalog.loadHistorical(clock.instant(), Set.of(item.versionId())).versions().get(item.versionId());
         var captured = new HashMap<UUID, Snapshot>();
-        snapshots(id).get(itemId).forEach(s -> captured.put(s.ingredientId(), s));
+        priceSnapshots.forItem(itemId).forEach(s -> captured.put(s.ingredientId(), s));
         var components = original.ingredients().stream().map(i -> {
             var s = captured.get(i.id());
             return new Component(i.id(), s.name(), i.grams(), s.price100g(), s.priceEffectiveAt(), s.priceSource(), i.active(), i.reviewed(), i.allergens());
@@ -291,7 +292,7 @@ public class PlanningService {
         lockUser(user);
         var plan = plan(user, id, true);
         revision(plan, expected);
-        jdbc.sql("DELETE FROM meal_plans WHERE id=:id").param("id", id).update();
+        plans.deleteById(id);
     }
 
     private void lockUser(UUID user) {
@@ -299,67 +300,27 @@ public class PlanningService {
     }
 
     private Plan plan(UUID user, UUID id, boolean lock) {
-        return jdbc.sql("SELECT * FROM meal_plans WHERE id=:id AND user_id=:user" + (lock ? " FOR UPDATE" : ""))
-                .param("id", id).param("user", user).query((rs, row) -> mapPlan(rs)).optional().orElseThrow(DiscoveryService::notFound);
-    }
-
-    private Plan mapPlan(java.sql.ResultSet rs) throws java.sql.SQLException {
-        return new Plan(rs.getObject("id", UUID.class), rs.getObject("start_date", LocalDate.class), rs.getInt("days_count"), rs.getString("state"), rs.getLong("revision"), rs.getLong("restrictions_revision"), rs.getString("algorithm_version"), rs.getLong("seed"));
+        return (lock ? plans.findOwnedForUpdate(id, user) : plans.findByIdAndUserId(id, user))
+                .orElseThrow(DiscoveryService::notFound).view();
     }
 
     private List<Item> items(UUID id) {
-        return jdbc.sql("SELECT i.* FROM meal_plan_items i JOIN meal_types m ON m.code=i.meal_type WHERE plan_id=:id ORDER BY day_index,m.sort_order")
-                .param("id", id).query((rs, row) -> new Item(rs.getObject("id", UUID.class), rs.getInt("day_index"), MealType.valueOf(rs.getString("meal_type")), rs.getObject("dish_version_id", UUID.class), rs.getBigDecimal("portion_grams"))).list();
+        return planItems.findOrdered(id).stream().map(MealPlanItemEntity::view).toList();
     }
 
     private Item item(UUID plan, UUID item) {
-        return items(plan).stream().filter(i -> i.id().equals(item)).findFirst().orElseThrow(DiscoveryService::notFound);
-    }
-
-    private Map<UUID, List<Snapshot>> snapshots(UUID plan) {
-        // A source may differ between snapshots of the same ingredient after replacement.
-        // Rank exact source text, not ingredient IDs or price timestamps, to preserve every captured value.
-        var sources = new HashMap<Long, String>();
-        var rows = jdbc.sql("""
-                SELECT s.*,dense_rank() OVER (ORDER BY s.price_source COLLATE "C") AS source_key
-                FROM plan_item_ingredients s JOIN meal_plan_items i ON i.id=s.item_id
-                WHERE i.plan_id=:id ORDER BY s.ingredient_id
-                """).param("id", plan).query((rs, row) -> {
-            long key = rs.getLong("source_key");
-            var source = sources.get(key);
-            if (source == null) {
-                source = rs.getString("price_source");
-                sources.put(key, source);
-            }
-            return Map.entry(rs.getObject("item_id", UUID.class), new Snapshot(rs.getObject("ingredient_id", UUID.class), rs.getString("ingredient_name"),
-                    rs.getBigDecimal("required_grams"), rs.getBigDecimal("price_100g"), rs.getTimestamp("price_effective_at").toInstant(), source));
-        }).list();
-        var grouped = new HashMap<UUID, List<Snapshot>>();
-        rows.forEach(e -> grouped.computeIfAbsent(e.getKey(), ignored -> new ArrayList<>()).add(e.getValue()));
-        return grouped;
-    }
-
-    private void writeSnapshots(UUID item, List<Snapshot> rows) {
-        batchJdbc.batchUpdate("INSERT INTO plan_item_ingredients VALUES (?,?,?,?,?,?,?)", rows, 64, (ps, s) -> {
-            ps.setObject(1, item);
-            ps.setObject(2, s.ingredientId());
-            ps.setString(3, s.name());
-            ps.setBigDecimal(4, s.requiredGrams());
-            ps.setBigDecimal(5, s.price100g());
-            ps.setTimestamp(6, Timestamp.from(s.priceEffectiveAt()));
-            ps.setString(7, s.priceSource());
-        });
+        return planItems.findByIdAndPlanId(item, plan).orElseThrow(DiscoveryService::notFound).view();
     }
 
     private void bump(UUID plan, long restrictions) {
-        jdbc.sql("UPDATE meal_plans SET revision=revision+1,restrictions_revision=:restrictions,updated_at=now() WHERE id=:id").param("restrictions", restrictions).param("id", plan).update();
+        plans.findById(plan).orElseThrow(DiscoveryService::notFound).revise(restrictions);
     }
 
     public record Plan(UUID id, LocalDate startDate, int daysCount, String state, long revision,
                        long restrictionsRevision, String algorithmVersion, long seed) {
     }
 
-    private record Item(UUID id, int dayIndex, MealType mealType, UUID versionId, BigDecimal portionGrams) {
+    record Item(UUID id, int dayIndex, MealType mealType, UUID versionId, BigDecimal portionGrams) {
     }
 
     public record ItemView(UUID id, int dayIndex, MealType mealType, UUID dishId, UUID versionId, String name,

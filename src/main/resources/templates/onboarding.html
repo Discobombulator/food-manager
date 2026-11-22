@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Анкета · По вкусу</title>
+    <link rel="stylesheet" href="/page-assets/account.css">
+</head>
+<body>
+<main class="collection-page">
+    <h1>Давайте подберём ваш вкус</h1>
+    <p>Укажите ограничения, которые нужно учитывать при подборе блюд. Если есть гостевой выбор, перенести его можно после анкеты.</p>
+    <p role="alert" th:if="${problem != null}" th:text="${problem}"></p>
+    <form method="post" th:action="@{/onboarding}">
+        <label for="name">Имя</label>
+        <input id="name" name="name" th:value="${details != null ? details.name : profile.name}" maxlength="80" required>
+        <label for="heightCm">Рост, см</label>
+        <input id="heightCm" name="heightCm" type="number" min="50" max="260" step="0.1"
+               th:value="${details != null ? details.heightCm : profile.heightCm}">
+        <label for="weightKg">Вес, кг</label>
+        <input id="weightKg" name="weightKg" type="number" min="10" max="500" step="0.01"
+               th:value="${details != null ? details.weightKg : profile.weightKg}">
+        <th:block th:replace="~{profile :: food-settings(
+            ${selectedAllergens != null ? selectedAllergens : profile.allergenIds},
+            ${selectedIngredients != null ? selectedIngredients : profile.excludedIngredientIds},
+            ${selectedPreferences != null ? selectedPreferences : profile.preferenceTagIds})}"></th:block>
+        <button type="submit">Подтвердить и выбрать блюда →</button>
+    </form>
+</main>
+</body>
+</html>

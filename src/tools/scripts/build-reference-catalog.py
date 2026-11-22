@@ -210,6 +210,15 @@ for main in ['meat','fish','omelet','cheese_omelet','vegetables']:
 assert len(recipes)==100,len(recipes)
 assert len({r['code'] for r in recipes})==100
 assert len({r['name'] for r in recipes})==100
+dual_meal_index = 0
+for recipe in recipes:
+    meal_types = recipe['mealTypes']
+    if len(meal_types) == 1:
+        recipe['primaryFeedType'] = meal_types[0]
+    else:
+        assert set(meal_types) == {'LUNCH', 'DINNER'}, recipe['code']
+        recipe['primaryFeedType'] = ('LUNCH', 'DINNER')[dual_meal_index % 2]
+        dual_meal_index += 1
 used={a['ingredient'] for r in recipes for a in r['ingredients']}
 doc={'schemaVersion':1,'demonstration':True,'replaceActive':True,'ingredients':[p for p in products.values() if p['code'] in used],'dishes':recipes,
      'tags':[{'code':c,'name':n,'category':'GROUP'} for c,n in [('home','Домашняя кухня'),('quick','Быстро и просто'),('grain','Крупы'),('protein','Блюда с белковыми продуктами'),('dairy','Молочные блюда'),('fruit','Фрукты'),('vegetable','Овощи')]]}

@@ -21,7 +21,23 @@
       "generated": ""
     }
   },
+  "user_import_requests": {
+    "user_id": {"type": "uuid", "required": true, "generated": ""},
+    "request_key": {"type": "uuid", "required": true, "generated": ""},
+    "request_hash": {"type": "character varying(64)", "required": true, "generated": ""},
+    "report": {"type": "jsonb", "required": true, "generated": ""},
+    "created_at": {"type": "timestamp with time zone", "required": true, "generated": ""}
+  },
+  "catalog_state": {
+    "id": {"type": "bigint", "required": true, "generated": ""},
+    "catalog_revision": {"type": "bigint", "required": true, "generated": ""}
+  },
   "users": {
+    "discovery_revision": {
+      "type": "bigint",
+      "required": true,
+      "generated": ""
+    },
     "id": {
       "type": "uuid",
       "required": true,
@@ -49,6 +65,16 @@
     }
   },
   "dishes": {
+    "primary_feed_type": {
+      "type": "character varying(16)",
+      "required": false,
+      "generated": ""
+    },
+    "discovery_key": {
+      "type": "bigint",
+      "required": true,
+      "generated": ""
+    },
     "id": {
       "type": "uuid",
       "required": true,
@@ -275,6 +301,8 @@
     }
   },
   "dish_versions": {
+    "lock_version": {"type": "bigint", "required": true, "generated": ""},
+    "draft_primary_feed_type": {"type": "character varying(16)", "required": false, "generated": ""},
     "id": {
       "type": "uuid",
       "required": true,

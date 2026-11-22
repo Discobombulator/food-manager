@@ -53,7 +53,7 @@ test("failed load can retry; 429 waits; failed reaction retains the card", async
                                                                                   }) => {
     await signedIn(page);
     let requests = 0;
-    await page.route("**/api/v1/dishes/feed**", async (route) => {
+    await page.route("**/api/v1/discovery/feed", async (route) => {
         requests++;
         if (requests === 1)
             return route.fulfill({
@@ -84,7 +84,7 @@ test("failed load can retry; 429 waits; failed reaction retains the card", async
     });
     await page.goto("/");
     await expect(
-        page.getByRole("heading", {name: "Не удалось загрузить блюда"}),
+        page.getByText("Не удалось загрузить блюда.", {exact: true}),
     ).toBeVisible();
     await expect(page.getByRole("alert")).toContainText("browser-test-trace");
     await page.getByRole("button", {name: "Повторить загрузку"}).click();
@@ -94,16 +94,16 @@ test("failed load can retry; 429 waits; failed reaction retains the card", async
     expect(requests).toBe(2); // No automatic request loop during the wait.
     await retry.click();
     await expect(
-        page.getByRole("button", {name: "Нравится блюдо"}),
+        page.getByRole("button", {name: "Нравится", exact: true}),
     ).toBeVisible();
-    const old = await page.locator(".swipe-card h2").innerText();
+    const old = await page.locator("#dish-name").innerText();
     await page.route("**/api/v1/dishes/*/reaction", (route) =>
         route.abort("failed"),
     );
-    await page.getByRole("button", {name: "Нравится блюдо"}).click();
+    await page.getByRole("button", {name: "Нравится", exact: true}).click();
     await expect(page.getByRole("alert")).toContainText("Нет соединения");
-    await expect(page.locator(".swipe-card h2")).toHaveText(old);
+    await expect(page.locator("#dish-name")).toHaveText(old);
     await expect(
-        page.getByRole("button", {name: "Нравится блюдо"}),
+        page.getByRole("button", {name: "Нравится", exact: true}),
     ).toBeEnabled();
 });

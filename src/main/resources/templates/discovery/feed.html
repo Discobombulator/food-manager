@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Подбор · По вкусу</title>
+    <link rel="stylesheet" href="/page-assets/account.css">
+    <script type="module" src="/page-assets/guest-feed.js"></script>
+</head>
+<body>
+<main class="collection-page" th:attr="data-mode=${account ? 'account' : 'guest'}">
+    <nav aria-label="Основная навигация">
+        <a href="/discover">Подбор</a>
+        <a href="/plans">Рационы</a>
+        <a href="/favorites">Избранное</a>
+        <a href="/history">История</a>
+        <a href="/profile">Профиль</a>
+        <a th:if="${operator}" href="/admin/catalog/import">Импорт каталога</a>
+        <a th:unless="${account}" href="/login">Войти</a>
+        <a th:unless="${account}" href="/register">Создать аккаунт</a>
+        <form th:if="${account}" method="post" th:action="@{/api/v1/auth/logout}" id="sign-out">
+            <button type="submit">Выйти из аккаунта</button>
+        </form>
+    </nav>
+    <h1>Что вам по вкусу?</h1>
+    <p th:if="${catalog.demonstration}" th:text="|Предварительный каталог · ${catalog.size} блюд.|"></p>
+    <p th:unless="${account}">Аллергии и предпочтения не настроены. Войдите, чтобы учитывать их при подборе.</p>
+    <section th:if="${account}" id="guest-transfer" hidden>
+        <p>Перенести сохранённый гостевой выбор в аккаунт?</p>
+        <button id="transfer-accept" type="button">Перенести выбор</button>
+        <button id="transfer-decline" type="button">Продолжить без переноса и удалить выбор</button>
+    </section>
+    <p th:if="${account}"><a href="/plans">Собрать рацион</a></p>
+    <p id="guest-notice" role="alert"></p>
+    <section th:unless="${account}" id="guest-access" hidden>
+        <h2>Для использования полного функционала нужна авторизация</h2>
+        <nav aria-label="Действия">
+            <a href="/login">Войти</a>
+            <a href="/register">Создать аккаунт</a>
+            <button id="stay-in-feed" type="button">Остаться в подборе</button>
+        </nav>
+    </section>
+    <p id="feed-status" role="status">Загружаем блюда…</p>
+    <button id="retry-feed" type="button" hidden>Повторить загрузку</button>
+    <article id="dish-card" hidden>
+        <button id="open-recipe" type="button">
+            <img class="recipe-photo" id="dish-photo" alt="" draggable="false">
+            <span id="photo-caption" hidden>Фото похожего блюда</span>
+            <strong id="dish-name"></strong>
+            <span>Открыть рецепт</span>
+        </button>
+        <p id="dish-category"></p>
+        <p id="dish-nutrition"></p>
+        <div id="reactions">
+            <button type="button" data-choice="1">Пропустить</button>
+            <button type="button" data-choice="2">Нравится</button>
+            <button type="button" data-choice="3">♡ В избранное</button>
+        </div>
+    </article>
+    <dialog id="recipe" aria-labelledby="recipe-name">
+        <form method="dialog"><button>Закрыть рецепт</button></form>
+        <p id="recipe-status" role="status"></p>
+        <h2 id="recipe-name"></h2>
+        <p id="recipe-description"></p>
+        <h3>Ингредиенты</h3>
+        <ul id="recipe-ingredients"></ul>
+        <h3>Аллергены по справочнику</h3>
+        <ul id="recipe-allergens"></ul>
+        <p>Проверьте состав и возможные следы аллергенов на упаковке продуктов.</p>
+        <h3>Приготовление</h3>
+        <ol id="recipe-steps"></ol>
+        <details><summary>Источники и расчёт</summary><p class="source-text" id="recipe-sources"></p></details>
+    </dialog>
+</main>
+</body>
+</html>

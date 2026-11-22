@@ -1,0 +1,37 @@
+:root {
+    font-family: system-ui, sans-serif;
+    color: #202a23;
+    background: #f7f5ed;
+}
+body { margin: 0; padding: 1.5rem; }
+main {
+    box-sizing: border-box;
+    max-width: 34rem;
+    margin: 8vh auto;
+    padding: clamp(1rem, 5vw, 2rem);
+    border: 1px solid #d5dbd0;
+    border-radius: 1rem;
+    background: white;
+}
+form { display: grid; gap: .65rem; margin: 1rem 0; }
+input, button { box-sizing: border-box; padding: .7rem; font: inherit; border-radius: .4rem; }
+input { border: 1px solid #819184; }
+button { background: #294b38; color: white; border: 0; cursor: pointer; }
+button:disabled { opacity: .65; cursor: wait; }
+a { color: #285438; }
+nav { display: flex; flex-wrap: wrap; gap: .8rem; }
+#status:empty { display: none; }
+.collection-page { max-width: 52rem; margin-top: 1rem; }
+.collection-card { display: grid; grid-template-columns: minmax(5rem, 9rem) 1fr; gap: 1rem; padding: 1rem 0; border-bottom: 1px solid #d5dbd0; }
+.collection-card img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: .5rem; }
+.collection-card h2 { margin-top: 0; font-size: 1.2rem; }
+.collection-card form { justify-items: start; }
+.recipe-photo { width: 100%; max-height: 24rem; object-fit: cover; border-radius: .5rem; }
+.source-text { white-space: pre-wrap; overflow-wrap: anywhere; }
+fieldset { border: 1px solid #d5dbd0; border-radius: .45rem; display: grid; gap: .35rem; }
+#dish-card { touch-action: pan-y; }
+#open-recipe { display: grid; width: 100%; gap: .5rem; text-align: left; }
+#dish-name { font-size: 1.5rem; }
+#reactions { display: flex; flex-wrap: wrap; gap: .5rem; }
+dialog { max-width: min(40rem, 90vw); max-height: 85vh; border: 1px solid #819184; border-radius: .75rem; }
+#guest-notice:empty, #feed-status:empty { display: none; }

@@ -1,0 +1,174 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+                   xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                   xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog https://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.31.xsd">
+    <preConditions onFail="HALT" onError="HALT"
+                   onFailMessage="Resolve failed or unknown Flyway migrations before upgrading the database.">
+        <dbms type="postgresql"/>
+        <or>
+            <sqlCheck expectedResult="0">SELECT count(*) FROM information_schema.tables WHERE table_schema=current_schema() AND table_name='flyway_schema_history'</sqlCheck>
+            <sqlCheck expectedResult="0">
+                SELECT count(*) FROM flyway_schema_history
+                WHERE NOT success OR version IS NULL OR version NOT IN ('1','2','3','4','5','6','7','8','9','10','11','12','13')
+            </sqlCheck>
+        </or>
+    </preConditions>
+
+    <!-- Keep the original Flyway files immutable. Adopt successfully applied versions individually,
+         then execute any pending versions using the same files, including their PostgreSQL functions. -->
+    <changeSet id="legacy-v1" author="food-manager">
+        <preConditions onFail="MARK_RAN" onError="HALT">
+            <not>
+                <and>
+                    <sqlCheck expectedResult="1">SELECT count(*) FROM information_schema.tables WHERE table_schema=current_schema() AND table_name='flyway_schema_history'</sqlCheck>
+                    <sqlCheck expectedResult="1">SELECT count(*) FROM flyway_schema_history WHERE success AND version='1'</sqlCheck>
+                </and>
+            </not>
+        </preConditions>
+        <sqlFile path="../migration/V1__domain.sql" relativeToChangelogFile="true" splitStatements="false"/>
+    </changeSet>
+
+    <changeSet id="legacy-v2" author="food-manager">
+        <preConditions onFail="MARK_RAN" onError="HALT">
+            <not>
+                <and>
+                    <sqlCheck expectedResult="1">SELECT count(*) FROM information_schema.tables WHERE table_schema=current_schema() AND table_name='flyway_schema_history'</sqlCheck>
+                    <sqlCheck expectedResult="1">SELECT count(*) FROM flyway_schema_history WHERE success AND version='2'</sqlCheck>
+                </and>
+            </not>
+        </preConditions>
+        <sqlFile path="../migration/V2__recipe_integrity.sql" relativeToChangelogFile="true" splitStatements="false"/>
+    </changeSet>
+
+    <changeSet id="legacy-v3" author="food-manager">
+        <preConditions onFail="MARK_RAN" onError="HALT">
+            <not>
+                <and>
+                    <sqlCheck expectedResult="1">SELECT count(*) FROM information_schema.tables WHERE table_schema=current_schema() AND table_name='flyway_schema_history'</sqlCheck>
+                    <sqlCheck expectedResult="1">SELECT count(*) FROM flyway_schema_history WHERE success AND version='3'</sqlCheck>
+                </and>
+            </not>
+        </preConditions>
+        <sqlFile path="../migration/V3__sessions.sql" relativeToChangelogFile="true" splitStatements="false"/>
+    </changeSet>
+
+    <changeSet id="legacy-v4" author="food-manager">
+        <preConditions onFail="MARK_RAN" onError="HALT">
+            <not>
+                <and>
+                    <sqlCheck expectedResult="1">SELECT count(*) FROM information_schema.tables WHERE table_schema=current_schema() AND table_name='flyway_schema_history'</sqlCheck>
+                    <sqlCheck expectedResult="1">SELECT count(*) FROM flyway_schema_history WHERE success AND version='4'</sqlCheck>
+                </and>
+            </not>
+        </preConditions>
+        <sqlFile path="../migration/V4__reference_allergens.sql" relativeToChangelogFile="true" splitStatements="false"/>
+    </changeSet>
+
+    <changeSet id="legacy-v5" author="food-manager">
+        <preConditions onFail="MARK_RAN" onError="HALT">
+            <not>
+                <and>
+                    <sqlCheck expectedResult="1">SELECT count(*) FROM information_schema.tables WHERE table_schema=current_schema() AND table_name='flyway_schema_history'</sqlCheck>
+                    <sqlCheck expectedResult="1">SELECT count(*) FROM flyway_schema_history WHERE success AND version='5'</sqlCheck>
+                </and>
+            </not>
+        </preConditions>
+        <sqlFile path="../migration/V5__catalog_imports.sql" relativeToChangelogFile="true" splitStatements="false"/>
+    </changeSet>
+
+    <changeSet id="legacy-v6" author="food-manager">
+        <preConditions onFail="MARK_RAN" onError="HALT">
+            <not>
+                <and>
+                    <sqlCheck expectedResult="1">SELECT count(*) FROM information_schema.tables WHERE table_schema=current_schema() AND table_name='flyway_schema_history'</sqlCheck>
+                    <sqlCheck expectedResult="1">SELECT count(*) FROM flyway_schema_history WHERE success AND version='6'</sqlCheck>
+                </and>
+            </not>
+        </preConditions>
+        <sqlFile path="../migration/V6__session_account_integrity.sql" relativeToChangelogFile="true" splitStatements="false"/>
+    </changeSet>
+
+    <changeSet id="legacy-v7" author="food-manager">
+        <preConditions onFail="MARK_RAN" onError="HALT">
+            <not>
+                <and>
+                    <sqlCheck expectedResult="1">SELECT count(*) FROM information_schema.tables WHERE table_schema=current_schema() AND table_name='flyway_schema_history'</sqlCheck>
+                    <sqlCheck expectedResult="1">SELECT count(*) FROM flyway_schema_history WHERE success AND version='7'</sqlCheck>
+                </and>
+            </not>
+        </preConditions>
+        <sqlFile path="../migration/V7__discovery_keys.sql" relativeToChangelogFile="true" splitStatements="false"/>
+    </changeSet>
+
+    <changeSet id="legacy-v8" author="food-manager">
+        <preConditions onFail="MARK_RAN" onError="HALT">
+            <not>
+                <and>
+                    <sqlCheck expectedResult="1">SELECT count(*) FROM information_schema.tables WHERE table_schema=current_schema() AND table_name='flyway_schema_history'</sqlCheck>
+                    <sqlCheck expectedResult="1">SELECT count(*) FROM flyway_schema_history WHERE success AND version='8'</sqlCheck>
+                </and>
+            </not>
+        </preConditions>
+        <sqlFile path="../migration/V8__primary_feed_type.sql" relativeToChangelogFile="true" splitStatements="false"/>
+    </changeSet>
+
+    <changeSet id="legacy-v9" author="food-manager">
+        <preConditions onFail="MARK_RAN" onError="HALT">
+            <not>
+                <and>
+                    <sqlCheck expectedResult="1">SELECT count(*) FROM information_schema.tables WHERE table_schema=current_schema() AND table_name='flyway_schema_history'</sqlCheck>
+                    <sqlCheck expectedResult="1">SELECT count(*) FROM flyway_schema_history WHERE success AND version='9'</sqlCheck>
+                </and>
+            </not>
+        </preConditions>
+        <sqlFile path="../migration/V9__guest_import_receipts.sql" relativeToChangelogFile="true" splitStatements="false"/>
+    </changeSet>
+
+    <changeSet id="legacy-v10" author="food-manager">
+        <preConditions onFail="MARK_RAN" onError="HALT">
+            <not>
+                <and>
+                    <sqlCheck expectedResult="1">SELECT count(*) FROM information_schema.tables WHERE table_schema=current_schema() AND table_name='flyway_schema_history'</sqlCheck>
+                    <sqlCheck expectedResult="1">SELECT count(*) FROM flyway_schema_history WHERE success AND version='10'</sqlCheck>
+                </and>
+            </not>
+        </preConditions>
+        <sqlFile path="../migration/V10__catalog_revision.sql" relativeToChangelogFile="true" splitStatements="false"/>
+    </changeSet>
+
+    <changeSet id="legacy-v11" author="food-manager">
+        <preConditions onFail="MARK_RAN" onError="HALT">
+            <not>
+                <and>
+                    <sqlCheck expectedResult="1">SELECT count(*) FROM information_schema.tables WHERE table_schema=current_schema() AND table_name='flyway_schema_history'</sqlCheck>
+                    <sqlCheck expectedResult="1">SELECT count(*) FROM flyway_schema_history WHERE success AND version='11'</sqlCheck>
+                </and>
+            </not>
+        </preConditions>
+        <sqlFile path="../migration/V11__primary_feed_type_integrity.sql" relativeToChangelogFile="true" splitStatements="false"/>
+    </changeSet>
+
+    <changeSet id="legacy-v12" author="food-manager">
+        <preConditions onFail="MARK_RAN" onError="HALT">
+            <not>
+                <and>
+                    <sqlCheck expectedResult="1">SELECT count(*) FROM information_schema.tables WHERE table_schema=current_schema() AND table_name='flyway_schema_history'</sqlCheck>
+                    <sqlCheck expectedResult="1">SELECT count(*) FROM flyway_schema_history WHERE success AND version='12'</sqlCheck>
+                </and>
+            </not>
+        </preConditions>
+        <sqlFile path="../migration/V12__draft_lock_version.sql" relativeToChangelogFile="true" splitStatements="false"/>
+    </changeSet>
+
+    <changeSet id="legacy-v13" author="food-manager">
+        <preConditions onFail="MARK_RAN" onError="HALT">
+            <not>
+                <and>
+                    <sqlCheck expectedResult="1">SELECT count(*) FROM information_schema.tables WHERE table_schema=current_schema() AND table_name='flyway_schema_history'</sqlCheck>
+                    <sqlCheck expectedResult="1">SELECT count(*) FROM flyway_schema_history WHERE success AND version='13'</sqlCheck>
+                </and>
+            </not>
+        </preConditions>
+        <sqlFile path="../migration/V13__draft_primary_feed_type.sql" relativeToChangelogFile="true" splitStatements="false"/>
+    </changeSet>
+</databaseChangeLog>

@@ -17,6 +17,8 @@ import java.util.*;
 public class AttemptLimiter {
     private final Map<String, Window> windows = new HashMap<>();
     private final Clock clock;
+    private final Map<String, Bucket> discoveryBuckets = new HashMap<>();
+    private Instant nextDiscoveryCleanup = Instant.MIN;
     @Value("${limits.login-per-account:5}")
     int accountMax;
     @Value("${limits.login-per-ip:30}")
@@ -25,6 +27,12 @@ public class AttemptLimiter {
     int registrationMax;
     @Value("${limits.generation-per-user:10}")
     int generationMax;
+    @Value("${limits.guest-feed-per-minute:60}")
+    int guestFeedRate;
+    @Value("${limits.guest-feed-burst:20}")
+    int guestFeedBurst;
+    @Value("${limits.guest-recipe-per-minute:120}")
+    int guestRecipeRate;
     public AttemptLimiter(Clock clock) {
         this.clock = clock;
     }
@@ -52,6 +60,31 @@ public class AttemptLimiter {
 
     public synchronized void generation(UUID user) {
         hit("generation:" + user, generationMax, Duration.ofMinutes(1));
+    }
+
+    public synchronized void guestFeed(String ip) {
+        takeDiscoveryToken("feed:" + ip, guestFeedRate, guestFeedBurst);
+    }
+
+    public synchronized void guestRecipe(String ip) {
+        takeDiscoveryToken("recipe:" + ip, guestRecipeRate, guestRecipeRate);
+    }
+
+    private void takeDiscoveryToken(String key, int perMinute, int capacity) {
+        if (perMinute < 1 || capacity < 1) throw new IllegalStateException("Discovery rate limits must be positive");
+        var now = clock.instant();
+        if (!now.isBefore(nextDiscoveryCleanup)) {
+            discoveryBuckets.entrySet().removeIf(entry -> entry.getValue().at().isBefore(now.minusSeconds(3600)));
+            nextDiscoveryCleanup = now.plusSeconds(60);
+        }
+        var previous = discoveryBuckets.get(key);
+        if (previous == null && discoveryBuckets.size() >= 50_000) throw limited(60);
+        var refillAt = previous == null || !now.isBefore(previous.at()) ? now : previous.at();
+        double perSecond = perMinute / 60.0;
+        double tokens = previous == null ? capacity : Math.min(capacity,
+                previous.tokens() + Duration.between(previous.at(), refillAt).toMillis() / 1000.0 * perSecond);
+        if (tokens < 1) throw limited(Math.max(1, (long) Math.ceil((1 - tokens) / perSecond)));
+        discoveryBuckets.put(key, new Bucket(tokens - 1, refillAt));
     }
 
     private void hit(String key, int max, Duration duration) {
@@ -85,4 +118,6 @@ public class AttemptLimiter {
 
     public record Permit(String loginKey, String ipKey) {
     }
+
+    private record Bucket(double tokens, Instant at) {}
 }

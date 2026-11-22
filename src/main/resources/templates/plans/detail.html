@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Рацион · По вкусу</title>
+    <link rel="stylesheet" href="/page-assets/account.css">
+</head>
+<body>
+<main class="collection-page">
+    <nav aria-label="Действия">
+        <a href="/plans">Мои рационы</a>
+        <a th:href="@{/plans/{id}/shopping(id=${view.plan.id})}">Список покупок</a>
+    </nav>
+    <h1 th:text="|Рацион с ${view.plan.startDate}|">Рацион</h1>
+    <p th:if="${view.hasConflicts}" role="status">В меню есть блюда, которые конфликтуют с текущими ограничениями.</p>
+    <p th:text="|Итого: ${#numbers.formatDecimal(view.totals.nutrition.kcal, 1, 1)} ккал · ${#numbers.formatDecimal(view.totals.cost, 1, 2)} ₽|"></p>
+    <section th:each="day : ${view.dayTotals}">
+        <h2 th:text="|День ${day.key}|">День</h2>
+        <p th:text="|${#numbers.formatDecimal(day.value.nutrition.kcal, 1, 1)} ккал · ${#numbers.formatDecimal(day.value.cost, 1, 2)} ₽|"></p>
+        <ul>
+            <li th:each="item : ${view.items}" th:if="${item.dayIndex == day.key}">
+                <a th:href="@{/plans/{id}/items/{item}/recipe(id=${view.plan.id},item=${item.id})}" th:text="${item.name}"></a>
+                <span th:text="| · ${#numbers.formatDecimal(item.portionGrams, 1, 1)} г|"></span>
+                <strong th:unless="${item.conflicts.isEmpty()}"> · Конфликт с ограничениями</strong>
+                <form method="post" th:action="@{/plans/{id}/items/{item}(id=${view.plan.id},item=${item.id})}">
+                    <input type="hidden" name="expectedRevision" th:value="${view.plan.revision}">
+                    <label>Порция, г
+                        <input type="number" name="portionGrams" min="1" max="2000" step="0.001"
+                               th:value="${item.portionGrams.toPlainString()}" required>
+                    </label>
+                    <button type="submit">Обновить порцию</button>
+                </form>
+                <a th:href="@{/plans/{id}/items/{item}/alternatives(id=${view.plan.id},item=${item.id})}">Заменить блюдо</a>
+            </li>
+        </ul>
+    </section>
+    <form method="post" th:if="${view.plan.state != 'SAVED'}" th:action="@{/plans/{id}/save(id=${view.plan.id})}">
+        <input type="hidden" name="expectedRevision" th:value="${view.plan.revision}">
+        <button type="submit" th:disabled="${view.hasConflicts}">Сохранить рацион</button>
+    </form>
+    <details>
+        <summary>Удаление рациона</summary>
+        <form method="post" th:action="@{/plans/{id}/delete(id=${view.plan.id})}">
+            <input type="hidden" name="expectedRevision" th:value="${view.plan.revision}">
+            <button type="submit">Удалить рацион</button>
+        </form>
+    </details>
+</main>
+</body>
+</html>

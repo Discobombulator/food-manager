@@ -26,10 +26,8 @@ test("photo swipes persist LIKE/SKIP; a photo tap still opens the recipe", async
         preferenceTagIds: [],
         onboardingCompleted: true
     });
-    const initial = (await api("/dishes/feed?limit=2")).items;
-    expect(initial).toHaveLength(2);
-    await page.goto("/#discover");
-    const photo = page.locator(".swipe-card .card-photo");
+    await page.goto("/discover");
+    const photo = page.locator("#open-recipe");
     await expect(photo).toBeVisible();
 
     async function drag(dx, dy = 0) {
@@ -53,19 +51,21 @@ test("photo swipes persist LIKE/SKIP; a photo tap still opens the recipe", async
         }
     }
 
-    for (const [index, dx, reaction] of [[0, 120, "LIKE"], [1, -120, "SKIP"]]) {
-        const changed = page.waitForResponse(r => r.url().includes("/dishes/" + initial[index].id + "/reaction") && r.request().method() === "PUT");
-        const title = await page.locator(".swipe-card h2").innerText();
+    const decisions = new Map();
+    for (const [dx, reaction] of [[120, "LIKE"], [-120, "SKIP"]]) {
+        await expect(photo).toBeVisible();
+        const changed = page.waitForResponse(r => /\/dishes\/[0-9a-f-]+\/reaction$/.test(r.url()) && r.request().method() === "PUT");
+        const title = await page.locator("#dish-name").innerText();
         await drag(dx);
         const response = await changed;
         expect(response.status()).toBe(200);
         expect((await response.json()).reaction).toBe(reaction);
-        await expect(page.locator(".swipe-card h2")).not.toHaveText(title);
+        decisions.set(response.url().split("/").at(-2), reaction);
+        await expect(page.locator("#dish-name")).not.toHaveText(title);
         await expect(page.locator("dialog[open]")).toHaveCount(0);
     }
     const history = (await api("/me/reactions")).items;
-    expect(history.find(d => d.id === initial[0].id).reaction).toBe("LIKE");
-    expect(history.find(d => d.id === initial[1].id).reaction).toBe("SKIP");
+    expect(new Map(history.map(dish => [dish.id, dish.reaction]))).toEqual(decisions);
     await drag(40); // Below the decision threshold; do not accidentally open the recipe.
     await expect(page.locator("dialog[open]")).toHaveCount(0);
     expect((await api("/me/reactions")).items).toHaveLength(2);

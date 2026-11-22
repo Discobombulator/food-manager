@@ -1,0 +1,4300 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "По вкусу API",
+    "version": "0.1.0",
+    "description": "Локальная рабочая версия. КБЖУ, цены и массы передаются десятичными строками. При 429 учитывайте Retry-After."
+  },
+  "servers": [
+    {
+      "url": "http://localhost:8080/api/v1"
+    }
+  ],
+  "security": [
+    {
+      "session": []
+    }
+  ],
+  "paths": {
+    "/auth/csrf": {
+      "get": {
+        "summary": "Получить CSRF-токен",
+        "operationId": "get_auth_csrf",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Успешно",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Csrf"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Ошибка с code и traceId",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "security": []
+      }
+    },
+    "/discovery/feed": {
+      "post": {
+        "summary": "Страница гостевой ленты или ленты аккаунта",
+        "operationId": "post_discovery_feed",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Успешно",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "oneOf": [
+                    {
+                      "$ref": "#/components/schemas/GuestFeed"
+                    },
+                    {
+                      "$ref": "#/components/schemas/AccountFeed"
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "FEED_CHANGED: лента изменилась, начать новый обход",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "410": {
+            "description": "GUEST_EXPIRED: срок гостевого выбора истёк",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Превышен лимит гостевых запросов",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Ошибка с code и traceId",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "session": []
+          },
+          {}
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/FeedRequest"
+              }
+            }
+          }
+        },
+        "description": "Для гостя обязательны seed и guestExpiresAt в Unix-секундах. Для аккаунта реакции читаются из БД. resumeCursor перечитывает ту же позицию, cursorAfter продолжает после конкретной карточки. lastDisplayedType учитывается при новом обходе."
+      }
+    },
+    "/discovery/dishes/{id}": {
+      "get": {
+        "summary": "Прочитать доступный гостю рецепт",
+        "operationId": "get_discovery_dishes__id_",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Успешно",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Dish"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Ошибка с code и traceId",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "security": []
+      }
+    },
+    "/me/discovery/import-guest": {
+      "post": {
+        "summary": "Перенести гостевые реакции в аккаунт",
+        "operationId": "post_me_discovery_import_guest",
+        "parameters": [
+          {
+            "name": "X-CSRF-TOKEN",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Получить через /auth/csrf; обновить после входа/выхода."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Успешно",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GuestImportReport"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "IDEMPOTENCY_CONFLICT: ключ использован для другого набора",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "410": {
+            "description": "GUEST_EXPIRED: срок гостевого выбора истёк",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Ошибка с code и traceId",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/GuestImport"
+              }
+            }
+          }
+        },
+        "description": "Повтор идентичного запроса с тем же requestKey возвращает сохранённый результат. После потери ответа повторите исходный запрос с исходным ключом."
+      }
+    },
+    "/admin/dishes": {
+      "post": {
+        "summary": "Создать блюдо с черновиком",
+        "operationId": "post_admin_dishes",
+        "parameters": [
+          {
+            "name": "X-CSRF-TOKEN",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Получить через /auth/csrf; обновить после входа/выхода."
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "Успешно",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DraftCreated"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Требуется роль OPERATOR или действующий CSRF-токен",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Ошибка с code и traceId",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "code",
+                  "recipe"
+                ],
+                "properties": {
+                  "code": {
+                    "type": "string",
+                    "pattern": "^[a-z0-9_]{1,64}$"
+                  },
+                  "recipe": {
+                    "$ref": "#/components/schemas/DraftRecipe"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Каталог · OPERATOR"
+        ]
+      }
+    },
+    "/admin/dishes/{id}": {
+      "get": {
+        "summary": "Прочитать блюдо и историю версий",
+        "operationId": "get_admin_dishes__id_",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Успешно",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AdminDish"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Требуется роль OPERATOR или действующий CSRF-токен",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Ошибка с code и traceId",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Каталог · OPERATOR"
+        ]
+      }
+    },
+    "/admin/dishes/{id}/versions": {
+      "post": {
+        "summary": "Создать новую редакцию",
+        "operationId": "post_admin_dishes__id__versions",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "X-CSRF-TOKEN",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Получить через /auth/csrf; обновить после входа/выхода."
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "Успешно",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DraftCreated"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Требуется роль OPERATOR или действующий CSRF-токен",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Ошибка с code и traceId",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DraftRecipe"
+              }
+            }
+          }
+        },
+        "tags": [
+          "Каталог · OPERATOR"
+        ]
+      }
+    },
+    "/admin/dishes/{id}/versions/{versionId}": {
+      "put": {
+        "summary": "Заменить содержимое черновика",
+        "operationId": "put_admin_dishes__id__versions__versionId_",
+        "parameters": [
+          {
+            "name": "lockVersion",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "minimum": 0,
+              "format": "int64"
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "versionId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "X-CSRF-TOKEN",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Получить через /auth/csrf; обновить после входа/выхода."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Успешно",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DishVersion"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Требуется роль OPERATOR или действующий CSRF-токен",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Версия уже изменилась или опубликована",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Ошибка с code и traceId",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DraftRecipe"
+              }
+            }
+          }
+        },
+        "tags": [
+          "Каталог · OPERATOR"
+        ]
+      },
+      "delete": {
+        "summary": "Удалить черновик",
+        "operationId": "delete_admin_dishes__id__versions__versionId_",
+        "parameters": [
+          {
+            "name": "lockVersion",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "minimum": 0,
+              "format": "int64"
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "versionId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "X-CSRF-TOKEN",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Получить через /auth/csrf; обновить после входа/выхода."
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Удалено / сеанс завершён"
+          },
+          "403": {
+            "description": "Требуется роль OPERATOR или действующий CSRF-токен",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Ошибка с code и traceId",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Каталог · OPERATOR"
+        ]
+      }
+    },
+    "/admin/dishes/{id}/versions/{versionId}/publish": {
+      "post": {
+        "summary": "Опубликовать версию",
+        "operationId": "post_admin_dishes__id__versions__versionId__publish",
+        "parameters": [
+          {
+            "name": "lockVersion",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "minimum": 0,
+              "format": "int64"
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "versionId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "X-CSRF-TOKEN",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Получить через /auth/csrf; обновить после входа/выхода."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Успешно",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DishVersion"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Требуется роль OPERATOR или действующий CSRF-токен",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Ошибка с code и traceId",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Каталог · OPERATOR"
+        ],
+        "description": "Для публикации требуются комплектный рецепт и ровно одна группа CATALOG_GROUP."
+      }
+    },
+    "/admin/dishes/{id}/versions/{versionId}/archive": {
+      "post": {
+        "summary": "Архивировать текущую опубликованную версию",
+        "operationId": "post_admin_dishes__id__versions__versionId__archive",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "versionId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "X-CSRF-TOKEN",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Получить через /auth/csrf; обновить после входа/выхода."
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Удалено / сеанс завершён"
+          },
+          "403": {
+            "description": "Требуется роль OPERATOR или действующий CSRF-токен",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Ошибка с code и traceId",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Каталог · OPERATOR"
+        ]
+      }
+    },
+    "/admin/ingredients": {
+      "post": {
+        "summary": "Создать ингредиент",
+        "operationId": "post_admin_ingredients",
+        "parameters": [
+          {
+            "name": "X-CSRF-TOKEN",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Получить через /auth/csrf; обновить после входа/выхода."
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "Успешно",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AdminIngredient"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Требуется роль OPERATOR или действующий CSRF-токен",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Ошибка с code и traceId",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "code",
+                  "fields"
+                ],
+                "properties": {
+                  "code": {
+                    "type": "string",
+                    "pattern": "^[a-z0-9_]{1,64}$"
+                  },
+                  "fields": {
+                    "$ref": "#/components/schemas/IngredientFields"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Каталог · OPERATOR"
+        ]
+      }
+    },
+    "/admin/ingredients/{id}": {
+      "get": {
+        "summary": "Прочитать ингредиент и историю цен",
+        "operationId": "get_admin_ingredients__id_",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Успешно",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AdminIngredient"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Требуется роль OPERATOR или действующий CSRF-токен",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Ошибка с code и traceId",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Каталог · OPERATOR"
+        ]
+      },
+      "put": {
+        "summary": "Обновить ингредиент и аллергенную разметку",
+        "operationId": "put_admin_ingredients__id_",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "X-CSRF-TOKEN",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Получить через /auth/csrf; обновить после входа/выхода."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Успешно",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AdminIngredient"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Требуется роль OPERATOR или действующий CSRF-токен",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Ошибка с code и traceId",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/IngredientFields"
+              }
+            }
+          }
+        },
+        "tags": [
+          "Каталог · OPERATOR"
+        ]
+      },
+      "delete": {
+        "summary": "Удалить свободный ингредиент или деактивировать используемый",
+        "operationId": "delete_admin_ingredients__id_",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "X-CSRF-TOKEN",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Получить через /auth/csrf; обновить после входа/выхода."
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Удалено / сеанс завершён"
+          },
+          "403": {
+            "description": "Требуется роль OPERATOR или действующий CSRF-токен",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Ошибка с code и traceId",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Каталог · OPERATOR"
+        ]
+      }
+    },
+    "/admin/ingredients/{id}/prices": {
+      "post": {
+        "summary": "Добавить цену с новой датой действия",
+        "operationId": "post_admin_ingredients__id__prices",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "X-CSRF-TOKEN",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Получить через /auth/csrf; обновить после входа/выхода."
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "Успешно"
+          },
+          "403": {
+            "description": "Требуется роль OPERATOR или действующий CSRF-токен",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Ошибка с code и traceId",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/IngredientPriceInput"
+              }
+            }
+          }
+        },
+        "tags": [
+          "Каталог · OPERATOR"
+        ]
+      }
+    },
+    "/auth/register": {
+      "post": {
+        "summary": "Создать аккаунт без автоматического входа",
+        "operationId": "post_auth_register",
+        "parameters": [
+          {
+            "name": "X-CSRF-TOKEN",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Получить через /auth/csrf; обновить после входа/выхода."
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "Успешно",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "id"
+                  ],
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "format": "uuid"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Ошибка с code и traceId",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "security": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Credentials"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/auth/login": {
+      "post": {
+        "summary": "Войти и заменить идентификатор сессии",
+        "operationId": "post_auth_login",
+        "parameters": [
+          {
+            "name": "X-CSRF-TOKEN",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Получить через /auth/csrf; обновить после входа/выхода."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Успешно",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Account"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Ошибка с code и traceId",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "security": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Credentials"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/auth/logout": {
+      "post": {
+        "summary": "Выйти",
+        "operationId": "post_auth_logout",
+        "parameters": [
+          {
+            "name": "X-CSRF-TOKEN",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Получить через /auth/csrf; обновить после входа/выхода."
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Удалено / сеанс завершён"
+          },
+          "default": {
+            "description": "Ошибка с code и traceId",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/me": {
+      "get": {
+        "summary": "Прочитать профиль",
+        "operationId": "get_me",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Успешно",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Profile"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Ошибка с code и traceId",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "summary": "Удалить аккаунт и все его сессии",
+        "operationId": "delete_me",
+        "parameters": [
+          {
+            "name": "X-CSRF-TOKEN",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Получить через /auth/csrf; обновить после входа/выхода."
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Удалено / сеанс завершён"
+          },
+          "default": {
+            "description": "Ошибка с code и traceId",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "currentPassword"
+                ],
+                "properties": {
+                  "currentPassword": {
+                    "type": "string",
+                    "minLength": 12,
+                    "maxLength": 128,
+                    "format": "password"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/me/profile": {
+      "put": {
+        "summary": "Изменить имя/рост/вес",
+        "operationId": "put_me_profile",
+        "parameters": [
+          {
+            "name": "X-CSRF-TOKEN",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Получить через /auth/csrf; обновить после входа/выхода."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Успешно",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Profile"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Ошибка с code и traceId",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ProfileDetails"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/me/food-settings": {
+      "put": {
+        "summary": "Атомарно заменить пищевые настройки",
+        "operationId": "put_me_food_settings",
+        "parameters": [
+          {
+            "name": "X-CSRF-TOKEN",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Получить через /auth/csrf; обновить после входа/выхода."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Успешно",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SettingsResult"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Ошибка с code и traceId",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/FoodSettings"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/reference-data": {
+      "get": {
+        "summary": "Справочники и признак тестового каталога",
+        "operationId": "get_reference_data",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Успешно",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "allergens",
+                    "tags",
+                    "mealTypes",
+                    "demoMode",
+                    "catalogSize"
+                  ],
+                  "properties": {
+                    "allergens": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/Reference"
+                      }
+                    },
+                    "tags": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "required": [
+                          "id",
+                          "code",
+                          "name",
+                          "category"
+                        ],
+                        "properties": {
+                          "id": {
+                            "type": "string",
+                            "format": "uuid"
+                          },
+                          "code": {
+                            "type": "string"
+                          },
+                          "name": {
+                            "type": "string"
+                          },
+                          "category": {
+                            "type": "string"
+                          }
+                        }
+                      }
+                    },
+                    "mealTypes": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "required": [
+                          "code",
+                          "name"
+                        ],
+                        "properties": {
+                          "code": {
+                            "type": "string"
+                          },
+                          "name": {
+                            "type": "string"
+                          }
+                        }
+                      }
+                    },
+                    "demoMode": {
+                      "type": "boolean"
+                    },
+                    "catalogSize": {
+                      "type": "integer",
+                      "minimum": 0
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Ошибка с code и traceId",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/ingredients": {
+      "get": {
+        "summary": "Поиск ингредиентов",
+        "operationId": "get_ingredients",
+        "parameters": [
+          {
+            "name": "cursor",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "default": 20,
+              "minimum": 1,
+              "maximum": 50
+            }
+          },
+          {
+            "name": "q",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Успешно",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ReferencePage"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Ошибка с code и traceId",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/dishes/feed": {
+      "get": {
+        "summary": "Допустимые непросмотренные блюда",
+        "operationId": "get_dishes_feed",
+        "parameters": [
+          {
+            "name": "cursor",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "default": 20,
+              "minimum": 1,
+              "maximum": 50
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Успешно",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AccountFeed"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Ошибка с code и traceId",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/dishes/{id}": {
+      "get": {
+        "summary": "Карточка и рецепт",
+        "operationId": "get_dishes__id_",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Успешно",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Dish"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Ошибка с code и traceId",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/dishes/{id}/reaction": {
+      "put": {
+        "summary": "Установить LIKE/SKIP",
+        "operationId": "put_dishes__id__reaction",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "X-CSRF-TOKEN",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Получить через /auth/csrf; обновить после входа/выхода."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Успешно",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Decision"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Ошибка с code и traceId",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Reaction"
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "summary": "Отменить решение и избранное",
+        "operationId": "delete_dishes__id__reaction",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "X-CSRF-TOKEN",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Получить через /auth/csrf; обновить после входа/выхода."
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Удалено / сеанс завершён"
+          },
+          "default": {
+            "description": "Ошибка с code и traceId",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/me/reactions": {
+      "get": {
+        "summary": "История последних решений",
+        "operationId": "get_me_reactions",
+        "parameters": [
+          {
+            "name": "cursor",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "default": 20,
+              "minimum": 1,
+              "maximum": 50
+            }
+          },
+          {
+            "name": "reaction",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "LIKE",
+                "SKIP"
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Успешно",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DishPage"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Ошибка с code и traceId",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/favorites": {
+      "get": {
+        "summary": "Избранные блюда",
+        "operationId": "get_favorites",
+        "parameters": [
+          {
+            "name": "cursor",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "default": 20,
+              "minimum": 1,
+              "maximum": 50
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Успешно",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DishPage"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Ошибка с code и traceId",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/favorites/{id}": {
+      "put": {
+        "summary": "Избранное и LIKE",
+        "operationId": "put_favorites__id_",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "X-CSRF-TOKEN",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Получить через /auth/csrf; обновить после входа/выхода."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Успешно",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Decision"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Ошибка с code и traceId",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "summary": "Удалить избранное, сохранив LIKE",
+        "operationId": "delete_favorites__id_",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "X-CSRF-TOKEN",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Получить через /auth/csrf; обновить после входа/выхода."
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Удалено / сеанс завершён"
+          },
+          "default": {
+            "description": "Ошибка с code и traceId",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/meal-plans/eligibility": {
+      "get": {
+        "summary": "Готовность к генерации",
+        "operationId": "get_meal_plans_eligibility",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Успешно",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Readiness"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Ошибка с code и traceId",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/meal-plans/generate": {
+      "post": {
+        "summary": "Атомарная генерация меню",
+        "operationId": "post_meal_plans_generate",
+        "parameters": [
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "X-CSRF-TOKEN",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Получить через /auth/csrf; обновить после входа/выхода."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Повтор того же ключа и запроса",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlanView"
+                }
+              }
+            }
+          },
+          "201": {
+            "description": "Успешно",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlanView"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Ошибка с code и traceId",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Generate"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/meal-plans": {
+      "get": {
+        "summary": "Мои планы",
+        "operationId": "get_meal_plans",
+        "parameters": [
+          {
+            "name": "cursor",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "default": 20,
+              "minimum": 1,
+              "maximum": 50
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Успешно",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlanPage"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Ошибка с code и traceId",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/meal-plans/{id}": {
+      "get": {
+        "summary": "План с историческими расчётами и текущими конфликтами",
+        "operationId": "get_meal_plans__id_",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Успешно",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlanView"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Ошибка с code и traceId",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "summary": "Удалить свой план",
+        "operationId": "delete_meal_plans__id_",
+        "parameters": [
+          {
+            "name": "expectedRevision",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "format": "int64"
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "X-CSRF-TOKEN",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Получить через /auth/csrf; обновить после входа/выхода."
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Удалено / сеанс завершён"
+          },
+          "default": {
+            "description": "Ошибка с code и traceId",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/meal-plans/{id}/save": {
+      "post": {
+        "summary": "Проверить и сохранить меню",
+        "operationId": "post_meal_plans__id__save",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "X-CSRF-TOKEN",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Получить через /auth/csrf; обновить после входа/выхода."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Успешно",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlanView"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Ошибка с code и traceId",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Revision"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/meal-plans/{id}/items/{itemId}/alternatives": {
+      "get": {
+        "summary": "Разрешённые замены",
+        "operationId": "get_meal_plans__id__items__itemId__alternatives",
+        "parameters": [
+          {
+            "name": "cursor",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "default": 20,
+              "minimum": 1,
+              "maximum": 50
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "itemId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Успешно",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DishPage"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Ошибка с code и traceId",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/meal-plans/{id}/items/{itemId}": {
+      "patch": {
+        "summary": "Изменить порцию или заменить блюдо",
+        "operationId": "patch_meal_plans__id__items__itemId_",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "itemId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "X-CSRF-TOKEN",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Получить через /auth/csrf; обновить после входа/выхода."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Успешно",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlanView"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Ошибка с code и traceId",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Patch"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/meal-plans/{id}/shopping-list": {
+      "get": {
+        "summary": "Ингредиенты, суммы и даты цен",
+        "operationId": "get_meal_plans__id__shopping_list",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Успешно",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Shopping"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Ошибка с code и traceId",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/meal-plans/{id}/items/{itemId}/recipe": {
+      "get": {
+        "summary": "Сохранённая версия рецепта с прежними ценами позиции",
+        "operationId": "get_meal_plans__id__items__itemId__recipe",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "itemId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Успешно",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Dish"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Ошибка с code и traceId",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "session": {
+        "type": "apiKey",
+        "in": "cookie",
+        "name": "SESSION"
+      }
+    },
+    "schemas": {
+      "Error": {
+        "type": "object",
+        "required": [
+          "code",
+          "message",
+          "fieldErrors",
+          "details",
+          "traceId"
+        ],
+        "properties": {
+          "code": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          },
+          "fieldErrors": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string"
+            }
+          },
+          "details": {
+            "type": "object"
+          },
+          "traceId": {
+            "type": "string",
+            "format": "uuid"
+          }
+        }
+      },
+      "Nutrition": {
+        "type": "object",
+        "required": [
+          "kcal",
+          "protein",
+          "fat",
+          "carbs"
+        ],
+        "properties": {
+          "kcal": {
+            "type": "string",
+            "pattern": "^-?[0-9]+(\\.[0-9]+)?$"
+          },
+          "protein": {
+            "type": "string",
+            "pattern": "^-?[0-9]+(\\.[0-9]+)?$"
+          },
+          "fat": {
+            "type": "string",
+            "pattern": "^-?[0-9]+(\\.[0-9]+)?$"
+          },
+          "carbs": {
+            "type": "string",
+            "pattern": "^-?[0-9]+(\\.[0-9]+)?$"
+          }
+        }
+      },
+      "Csrf": {
+        "type": "object",
+        "required": [
+          "csrfToken",
+          "headerName"
+        ],
+        "properties": {
+          "csrfToken": {
+            "type": "string"
+          },
+          "headerName": {
+            "type": "string"
+          }
+        }
+      },
+      "Credentials": {
+        "type": "object",
+        "required": [
+          "login",
+          "password"
+        ],
+        "properties": {
+          "login": {
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9_]{3,32}$"
+          },
+          "password": {
+            "type": "string",
+            "minLength": 12,
+            "maxLength": 128,
+            "format": "password"
+          }
+        }
+      },
+      "Account": {
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "onboardingCompleted"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "name": {
+            "type": "string"
+          },
+          "onboardingCompleted": {
+            "type": "boolean"
+          }
+        }
+      },
+      "ProfileDetails": {
+        "type": "object",
+        "required": [
+          "name"
+        ],
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80
+          },
+          "heightCm": {
+            "type": "string",
+            "pattern": "^-?[0-9]+(\\.[0-9]+)?$",
+            "nullable": true
+          },
+          "weightKg": {
+            "type": "string",
+            "pattern": "^-?[0-9]+(\\.[0-9]+)?$",
+            "nullable": true
+          }
+        }
+      },
+      "FoodSettings": {
+        "type": "object",
+        "required": [
+          "allergenIds",
+          "excludedIngredientIds",
+          "preferenceTagIds",
+          "onboardingCompleted"
+        ],
+        "properties": {
+          "allergenIds": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          "excludedIngredientIds": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          "preferenceTagIds": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          "onboardingCompleted": {
+            "type": "boolean"
+          }
+        }
+      },
+      "Reference": {
+        "type": "object",
+        "required": [
+          "id",
+          "code",
+          "name"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "code": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          }
+        }
+      },
+      "Reaction": {
+        "type": "object",
+        "required": [
+          "reaction"
+        ],
+        "properties": {
+          "reaction": {
+            "type": "string",
+            "enum": [
+              "LIKE",
+              "SKIP"
+            ]
+          }
+        }
+      },
+      "Decision": {
+        "type": "object",
+        "required": [
+          "reaction",
+          "favorite"
+        ],
+        "properties": {
+          "reaction": {
+            "type": "string",
+            "nullable": true
+          },
+          "favorite": {
+            "type": "boolean"
+          }
+        }
+      },
+      "Eligibility": {
+        "type": "object",
+        "required": [
+          "eligible",
+          "reasons"
+        ],
+        "properties": {
+          "eligible": {
+            "type": "boolean"
+          },
+          "reasons": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "RecipeIngredient": {
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "grams",
+          "price100g",
+          "priceDate",
+          "priceSource",
+          "active",
+          "reviewed",
+          "allergens"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "name": {
+            "type": "string"
+          },
+          "grams": {
+            "type": "string",
+            "pattern": "^-?[0-9]+(\\.[0-9]+)?$"
+          },
+          "price100g": {
+            "type": "string",
+            "pattern": "^-?[0-9]+(\\.[0-9]+)?$",
+            "nullable": true
+          },
+          "priceDate": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          },
+          "priceSource": {
+            "type": "string",
+            "nullable": true
+          },
+          "active": {
+            "type": "boolean"
+          },
+          "reviewed": {
+            "type": "boolean"
+          },
+          "allergens": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        }
+      },
+      "Snapshot": {
+        "type": "object",
+        "required": [
+          "ingredientId",
+          "name",
+          "requiredGrams",
+          "price100g",
+          "priceEffectiveAt",
+          "priceSource"
+        ],
+        "properties": {
+          "ingredientId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "name": {
+            "type": "string"
+          },
+          "requiredGrams": {
+            "type": "string",
+            "pattern": "^-?[0-9]+(\\.[0-9]+)?$"
+          },
+          "price100g": {
+            "type": "string",
+            "pattern": "^-?[0-9]+(\\.[0-9]+)?$"
+          },
+          "priceEffectiveAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "priceSource": {
+            "type": "string"
+          }
+        }
+      },
+      "Generate": {
+        "type": "object",
+        "required": [
+          "startDate",
+          "daysCount"
+        ],
+        "properties": {
+          "startDate": {
+            "type": "string",
+            "format": "date"
+          },
+          "daysCount": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 7
+          }
+        }
+      },
+      "Revision": {
+        "type": "object",
+        "required": [
+          "expectedRevision"
+        ],
+        "properties": {
+          "expectedRevision": {
+            "type": "integer",
+            "minimum": 1,
+            "format": "int64"
+          }
+        }
+      },
+      "Patch": {
+        "type": "object",
+        "required": [
+          "expectedRevision"
+        ],
+        "properties": {
+          "expectedRevision": {
+            "type": "integer",
+            "minimum": 1,
+            "format": "int64"
+          },
+          "portionGrams": {
+            "type": "string",
+            "pattern": "^-?[0-9]+(\\.[0-9]+)?$"
+          },
+          "dishId": {
+            "type": "string",
+            "format": "uuid"
+          }
+        },
+        "oneOf": [
+          {
+            "required": [
+              "portionGrams"
+            ],
+            "not": {
+              "required": [
+                "dishId"
+              ]
+            }
+          },
+          {
+            "required": [
+              "dishId"
+            ],
+            "not": {
+              "required": [
+                "portionGrams"
+              ]
+            }
+          }
+        ]
+      },
+      "Plan": {
+        "type": "object",
+        "required": [
+          "id",
+          "startDate",
+          "daysCount",
+          "state",
+          "revision",
+          "restrictionsRevision",
+          "algorithmVersion",
+          "seed"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "startDate": {
+            "type": "string",
+            "format": "date"
+          },
+          "daysCount": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 7
+          },
+          "state": {
+            "type": "string",
+            "enum": [
+              "DRAFT",
+              "SAVED"
+            ]
+          },
+          "revision": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "restrictionsRevision": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "algorithmVersion": {
+            "type": "string"
+          },
+          "seed": {
+            "type": "integer",
+            "format": "int64"
+          }
+        }
+      },
+      "Totals": {
+        "type": "object",
+        "required": [
+          "nutrition",
+          "cost"
+        ],
+        "properties": {
+          "nutrition": {
+            "$ref": "#/components/schemas/Nutrition"
+          },
+          "cost": {
+            "type": "string",
+            "pattern": "^-?[0-9]+(\\.[0-9]+)?$"
+          }
+        }
+      },
+      "Readiness": {
+        "type": "object",
+        "required": [
+          "candidateCounts",
+          "missingMealTypes",
+          "canGenerate"
+        ],
+        "properties": {
+          "candidateCounts": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "integer"
+            }
+          },
+          "missingMealTypes": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "canGenerate": {
+            "type": "boolean"
+          }
+        }
+      },
+      "ShoppingItem": {
+        "type": "object",
+        "required": [
+          "ingredientId",
+          "name",
+          "grams",
+          "cost",
+          "priceDates"
+        ],
+        "properties": {
+          "ingredientId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "name": {
+            "type": "string"
+          },
+          "grams": {
+            "type": "string",
+            "pattern": "^-?[0-9]+(\\.[0-9]+)?$"
+          },
+          "cost": {
+            "type": "string",
+            "pattern": "^-?[0-9]+(\\.[0-9]+)?$"
+          },
+          "priceDates": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "date-time"
+            }
+          }
+        }
+      },
+      "Profile": {
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "onboardingCompleted",
+          "heightCm",
+          "weightKg",
+          "allergenIds",
+          "excludedIngredientIds",
+          "preferenceTagIds",
+          "restrictionsRevision"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "name": {
+            "type": "string"
+          },
+          "onboardingCompleted": {
+            "type": "boolean"
+          },
+          "heightCm": {
+            "type": "string",
+            "pattern": "^-?[0-9]+(\\.[0-9]+)?$",
+            "nullable": true
+          },
+          "weightKg": {
+            "type": "string",
+            "pattern": "^-?[0-9]+(\\.[0-9]+)?$",
+            "nullable": true
+          },
+          "allergenIds": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          "excludedIngredientIds": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          "preferenceTagIds": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          "restrictionsRevision": {
+            "type": "integer",
+            "format": "int64"
+          }
+        }
+      },
+      "SettingsResult": {
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "onboardingCompleted",
+          "heightCm",
+          "weightKg",
+          "allergenIds",
+          "excludedIngredientIds",
+          "preferenceTagIds",
+          "restrictionsRevision",
+          "affectedSavedPlans"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "name": {
+            "type": "string"
+          },
+          "onboardingCompleted": {
+            "type": "boolean"
+          },
+          "heightCm": {
+            "type": "string",
+            "pattern": "^-?[0-9]+(\\.[0-9]+)?$",
+            "nullable": true
+          },
+          "weightKg": {
+            "type": "string",
+            "pattern": "^-?[0-9]+(\\.[0-9]+)?$",
+            "nullable": true
+          },
+          "allergenIds": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          "excludedIngredientIds": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          "preferenceTagIds": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          "restrictionsRevision": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "affectedSavedPlans": {
+            "type": "integer",
+            "format": "int64",
+            "minimum": 0,
+            "description": "Число собственных SAVED-меню, чьи ингредиенты затронуты добавленными/снятыми аллергенами или исключениями. Повтор и изменение только предпочтений возвращают 0."
+          }
+        }
+      },
+      "Dish": {
+        "type": "object",
+        "required": [
+          "id",
+          "versionId",
+          "name",
+          "description",
+          "difficulty",
+          "cookMinutes",
+          "yieldGrams",
+          "defaultPortionGrams",
+          "nutrition100g",
+          "cost100g",
+          "imagePath",
+          "imageAlt",
+          "mealTypes",
+          "reaction",
+          "favorite",
+          "eligibility",
+          "ingredients",
+          "steps",
+          "nutritionBasis",
+          "discoveryKey",
+          "primaryFeedType",
+          "cursorAfter",
+          "allergens"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "versionId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "name": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "difficulty": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 5
+          },
+          "cookMinutes": {
+            "type": "integer"
+          },
+          "yieldGrams": {
+            "type": "string",
+            "pattern": "^-?[0-9]+(\\.[0-9]+)?$"
+          },
+          "defaultPortionGrams": {
+            "type": "string",
+            "pattern": "^-?[0-9]+(\\.[0-9]+)?$"
+          },
+          "nutrition100g": {
+            "$ref": "#/components/schemas/Nutrition"
+          },
+          "cost100g": {
+            "type": "string",
+            "pattern": "^-?[0-9]+(\\.[0-9]+)?$",
+            "nullable": true
+          },
+          "imagePath": {
+            "type": "string"
+          },
+          "imageAlt": {
+            "type": "string"
+          },
+          "mealTypes": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "reaction": {
+            "type": "string",
+            "nullable": true
+          },
+          "favorite": {
+            "type": "boolean"
+          },
+          "eligibility": {
+            "$ref": "#/components/schemas/Eligibility"
+          },
+          "ingredients": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/RecipeIngredient"
+            }
+          },
+          "steps": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "nutritionBasis": {
+            "type": "string"
+          },
+          "discoveryKey": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 1073741823,
+            "nullable": true
+          },
+          "primaryFeedType": {
+            "type": "string",
+            "enum": [
+              "BREAKFAST",
+              "LUNCH",
+              "SNACK",
+              "DINNER"
+            ],
+            "nullable": true
+          },
+          "cursorAfter": {
+            "type": "string",
+            "nullable": true
+          },
+          "allergens": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "name",
+                "presence"
+              ],
+              "properties": {
+                "name": {
+                  "type": "string"
+                },
+                "presence": {
+                  "type": "string",
+                  "enum": [
+                    "CONTAINS",
+                    "MAY_CONTAIN"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      },
+      "GuestReaction": {
+        "type": "object",
+        "required": [
+          "discoveryKey",
+          "state"
+        ],
+        "properties": {
+          "discoveryKey": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 1073741823
+          },
+          "state": {
+            "type": "integer",
+            "minimum": 0,
+            "enum": [
+              1,
+              2,
+              3
+            ]
+          }
+        }
+      },
+      "GuestImport": {
+        "type": "object",
+        "required": [
+          "requestKey",
+          "expiresAt",
+          "reactions"
+        ],
+        "properties": {
+          "requestKey": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "expiresAt": {
+            "type": "integer",
+            "minimum": 1,
+            "format": "int64",
+            "description": "Срок действия, Unix-секунды"
+          },
+          "reactions": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/GuestReaction"
+            },
+            "minItems": 1,
+            "maxItems": 512
+          }
+        }
+      },
+      "GuestImportReport": {
+        "type": "object",
+        "required": [
+          "added",
+          "existing",
+          "rejected",
+          "reasons"
+        ],
+        "properties": {
+          "added": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "existing": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "rejected": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "reasons": {
+            "type": "object",
+            "required": [
+              "unknown",
+              "inactive",
+              "ineligible"
+            ],
+            "properties": {
+              "unknown": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "inactive": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "ineligible": {
+                "type": "integer",
+                "minimum": 0
+              }
+            }
+          }
+        }
+      },
+      "FeedRequest": {
+        "type": "object",
+        "required": [
+          "limit"
+        ],
+        "properties": {
+          "cursor": {
+            "type": "string",
+            "nullable": true
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 50
+          },
+          "lastDisplayedType": {
+            "type": "string",
+            "enum": [
+              "BREAKFAST",
+              "LUNCH",
+              "SNACK",
+              "DINNER"
+            ],
+            "nullable": true
+          },
+          "seed": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{32}$"
+          },
+          "guestExpiresAt": {
+            "type": "integer",
+            "minimum": 1,
+            "format": "int64"
+          },
+          "reactions": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/GuestReaction"
+            },
+            "maxItems": 512
+          }
+        }
+      },
+      "AccountFeed": {
+        "type": "object",
+        "required": [
+          "algorithmVersion",
+          "catalogRevision",
+          "nextCursor",
+          "resumeCursor",
+          "availableTypes",
+          "exhausted",
+          "emptyReason",
+          "mode",
+          "items",
+          "restrictionsRevision",
+          "discoveryRevision"
+        ],
+        "properties": {
+          "algorithmVersion": {
+            "type": "string"
+          },
+          "catalogRevision": {
+            "type": "integer",
+            "minimum": 0,
+            "format": "int64"
+          },
+          "nextCursor": {
+            "type": "string",
+            "nullable": true
+          },
+          "resumeCursor": {
+            "type": "string"
+          },
+          "availableTypes": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "BREAKFAST",
+                "LUNCH",
+                "SNACK",
+                "DINNER"
+              ]
+            }
+          },
+          "exhausted": {
+            "type": "boolean"
+          },
+          "emptyReason": {
+            "type": "string",
+            "nullable": true
+          },
+          "mode": {
+            "type": "string",
+            "enum": [
+              "account"
+            ]
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Dish"
+            }
+          },
+          "restrictionsRevision": {
+            "type": "integer",
+            "minimum": 0,
+            "format": "int64"
+          },
+          "discoveryRevision": {
+            "type": "integer",
+            "minimum": 0,
+            "format": "int64"
+          }
+        }
+      },
+      "GuestFeed": {
+        "type": "object",
+        "required": [
+          "algorithmVersion",
+          "catalogRevision",
+          "nextCursor",
+          "resumeCursor",
+          "availableTypes",
+          "exhausted",
+          "emptyReason",
+          "mode",
+          "items"
+        ],
+        "properties": {
+          "algorithmVersion": {
+            "type": "string"
+          },
+          "catalogRevision": {
+            "type": "integer",
+            "minimum": 0,
+            "format": "int64"
+          },
+          "nextCursor": {
+            "type": "string",
+            "nullable": true
+          },
+          "resumeCursor": {
+            "type": "string"
+          },
+          "availableTypes": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "BREAKFAST",
+                "LUNCH",
+                "SNACK",
+                "DINNER"
+              ]
+            }
+          },
+          "exhausted": {
+            "type": "boolean"
+          },
+          "emptyReason": {
+            "type": "string",
+            "nullable": true
+          },
+          "mode": {
+            "type": "string",
+            "enum": [
+              "guest"
+            ]
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "discoveryKey",
+                "primaryFeedType",
+                "dish",
+                "cursorAfter"
+              ],
+              "properties": {
+                "discoveryKey": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 1073741823
+                },
+                "primaryFeedType": {
+                  "type": "string",
+                  "enum": [
+                    "BREAKFAST",
+                    "LUNCH",
+                    "SNACK",
+                    "DINNER"
+                  ]
+                },
+                "dish": {
+                  "$ref": "#/components/schemas/Dish"
+                },
+                "cursorAfter": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      },
+      "DraftRecipe": {
+        "type": "object",
+        "required": [
+          "name",
+          "description",
+          "difficulty",
+          "cookMinutes",
+          "yieldGrams",
+          "portionGrams",
+          "kcal",
+          "protein",
+          "fat",
+          "carbs",
+          "nutritionBasis",
+          "imagePath",
+          "imageAlt",
+          "imageSource",
+          "imageLicense",
+          "mealTypes",
+          "primaryFeedType",
+          "ingredients",
+          "steps",
+          "tagIds"
+        ],
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 160
+          },
+          "description": {
+            "type": "string",
+            "maxLength": 10000
+          },
+          "difficulty": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 5
+          },
+          "cookMinutes": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "yieldGrams": {
+            "oneOf": [
+              {
+                "type": "string",
+                "pattern": "^-?[0-9]+(\\.[0-9]+)?$"
+              },
+              {
+                "type": "number"
+              }
+            ]
+          },
+          "portionGrams": {
+            "oneOf": [
+              {
+                "type": "string",
+                "pattern": "^-?[0-9]+(\\.[0-9]+)?$"
+              },
+              {
+                "type": "number"
+              }
+            ]
+          },
+          "kcal": {
+            "oneOf": [
+              {
+                "type": "string",
+                "pattern": "^-?[0-9]+(\\.[0-9]+)?$"
+              },
+              {
+                "type": "number"
+              }
+            ]
+          },
+          "protein": {
+            "oneOf": [
+              {
+                "type": "string",
+                "pattern": "^-?[0-9]+(\\.[0-9]+)?$"
+              },
+              {
+                "type": "number"
+              }
+            ]
+          },
+          "fat": {
+            "oneOf": [
+              {
+                "type": "string",
+                "pattern": "^-?[0-9]+(\\.[0-9]+)?$"
+              },
+              {
+                "type": "number"
+              }
+            ]
+          },
+          "carbs": {
+            "oneOf": [
+              {
+                "type": "string",
+                "pattern": "^-?[0-9]+(\\.[0-9]+)?$"
+              },
+              {
+                "type": "number"
+              }
+            ]
+          },
+          "nutritionBasis": {
+            "type": "string",
+            "maxLength": 4000
+          },
+          "imagePath": {
+            "type": "string",
+            "maxLength": 500
+          },
+          "imageAlt": {
+            "type": "string",
+            "maxLength": 500
+          },
+          "imageSource": {
+            "type": "string",
+            "maxLength": 2000
+          },
+          "imageLicense": {
+            "type": "string",
+            "maxLength": 500
+          },
+          "mealTypes": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "BREAKFAST",
+                "LUNCH",
+                "SNACK",
+                "DINNER"
+              ]
+            },
+            "minItems": 1,
+            "uniqueItems": true
+          },
+          "primaryFeedType": {
+            "type": "string",
+            "enum": [
+              "BREAKFAST",
+              "LUNCH",
+              "SNACK",
+              "DINNER"
+            ]
+          },
+          "ingredients": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "ingredientId",
+                "grams"
+              ],
+              "properties": {
+                "ingredientId": {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                "grams": {
+                  "oneOf": [
+                    {
+                      "type": "string",
+                      "pattern": "^-?[0-9]+(\\.[0-9]+)?$"
+                    },
+                    {
+                      "type": "number"
+                    }
+                  ]
+                }
+              }
+            },
+            "minItems": 1,
+            "maxItems": 100
+          },
+          "steps": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 4000
+            },
+            "minItems": 1,
+            "maxItems": 100
+          },
+          "tagIds": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "maxItems": 100,
+            "uniqueItems": true
+          }
+        }
+      },
+      "DishVersion": {
+        "type": "object",
+        "required": [
+          "id",
+          "versionNo",
+          "name",
+          "state",
+          "lockVersion"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "versionNo": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "name": {
+            "type": "string"
+          },
+          "state": {
+            "type": "string",
+            "enum": [
+              "DRAFT",
+              "PUBLISHED",
+              "RETIRED"
+            ]
+          },
+          "lockVersion": {
+            "type": "integer",
+            "minimum": 0,
+            "format": "int64"
+          }
+        }
+      },
+      "DraftCreated": {
+        "type": "object",
+        "required": [
+          "dishId",
+          "version"
+        ],
+        "properties": {
+          "dishId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "version": {
+            "$ref": "#/components/schemas/DishVersion"
+          }
+        }
+      },
+      "AdminDish": {
+        "type": "object",
+        "required": [
+          "dish",
+          "versions"
+        ],
+        "properties": {
+          "dish": {
+            "type": "object",
+            "required": [
+              "id",
+              "code",
+              "active",
+              "primaryFeedType"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "format": "uuid"
+              },
+              "code": {
+                "type": "string",
+                "pattern": "^[a-z0-9_]{1,64}$"
+              },
+              "active": {
+                "type": "boolean"
+              },
+              "primaryFeedType": {
+                "type": "string",
+                "enum": [
+                  "BREAKFAST",
+                  "LUNCH",
+                  "SNACK",
+                  "DINNER"
+                ],
+                "nullable": true
+              }
+            }
+          },
+          "versions": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/DishVersion"
+            }
+          }
+        }
+      },
+      "IngredientFields": {
+        "type": "object",
+        "required": [
+          "name",
+          "kcal",
+          "protein",
+          "fat",
+          "carbs",
+          "nutritionSource",
+          "allergenReviewed",
+          "active",
+          "allergens"
+        ],
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 160
+          },
+          "kcal": {
+            "oneOf": [
+              {
+                "type": "string",
+                "pattern": "^-?[0-9]+(\\.[0-9]+)?$"
+              },
+              {
+                "type": "number"
+              }
+            ]
+          },
+          "protein": {
+            "oneOf": [
+              {
+                "type": "string",
+                "pattern": "^-?[0-9]+(\\.[0-9]+)?$"
+              },
+              {
+                "type": "number"
+              }
+            ]
+          },
+          "fat": {
+            "oneOf": [
+              {
+                "type": "string",
+                "pattern": "^-?[0-9]+(\\.[0-9]+)?$"
+              },
+              {
+                "type": "number"
+              }
+            ]
+          },
+          "carbs": {
+            "oneOf": [
+              {
+                "type": "string",
+                "pattern": "^-?[0-9]+(\\.[0-9]+)?$"
+              },
+              {
+                "type": "number"
+              }
+            ]
+          },
+          "nutritionSource": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4000
+          },
+          "allergenReviewed": {
+            "type": "boolean"
+          },
+          "active": {
+            "type": "boolean"
+          },
+          "allergens": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string",
+              "enum": [
+                "CONTAINS",
+                "MAY_CONTAIN"
+              ]
+            },
+            "maxProperties": 100
+          }
+        }
+      },
+      "IngredientPriceInput": {
+        "type": "object",
+        "required": [
+          "amount",
+          "effectiveAt",
+          "source"
+        ],
+        "properties": {
+          "amount": {
+            "oneOf": [
+              {
+                "type": "string",
+                "pattern": "^-?[0-9]+(\\.[0-9]+)?$"
+              },
+              {
+                "type": "number"
+              }
+            ]
+          },
+          "effectiveAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "source": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4000
+          }
+        }
+      },
+      "AdminIngredient": {
+        "type": "object",
+        "required": [
+          "ingredient",
+          "allergens",
+          "prices"
+        ],
+        "properties": {
+          "ingredient": {
+            "type": "object",
+            "required": [
+              "name",
+              "kcal",
+              "protein",
+              "fat",
+              "carbs",
+              "nutritionSource",
+              "allergenReviewed",
+              "active",
+              "id",
+              "code"
+            ],
+            "properties": {
+              "name": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 160
+              },
+              "kcal": {
+                "type": "string",
+                "pattern": "^-?[0-9]+(\\.[0-9]+)?$"
+              },
+              "protein": {
+                "type": "string",
+                "pattern": "^-?[0-9]+(\\.[0-9]+)?$"
+              },
+              "fat": {
+                "type": "string",
+                "pattern": "^-?[0-9]+(\\.[0-9]+)?$"
+              },
+              "carbs": {
+                "type": "string",
+                "pattern": "^-?[0-9]+(\\.[0-9]+)?$"
+              },
+              "nutritionSource": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 4000
+              },
+              "allergenReviewed": {
+                "type": "boolean"
+              },
+              "active": {
+                "type": "boolean"
+              },
+              "id": {
+                "type": "string",
+                "format": "uuid"
+              },
+              "code": {
+                "type": "string",
+                "pattern": "^[a-z0-9_]{1,64}$"
+              }
+            }
+          },
+          "allergens": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "code",
+                "presence"
+              ],
+              "properties": {
+                "code": {
+                  "type": "string"
+                },
+                "presence": {
+                  "type": "string",
+                  "enum": [
+                    "CONTAINS",
+                    "MAY_CONTAIN"
+                  ]
+                }
+              }
+            }
+          },
+          "prices": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "amount",
+                "effectiveAt",
+                "source"
+              ],
+              "properties": {
+                "amount": {
+                  "type": "string",
+                  "pattern": "^-?[0-9]+(\\.[0-9]+)?$"
+                },
+                "effectiveAt": {
+                  "type": "string",
+                  "format": "date-time"
+                },
+                "source": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      },
+      "Item": {
+        "type": "object",
+        "required": [
+          "id",
+          "dayIndex",
+          "mealType",
+          "dishId",
+          "versionId",
+          "name",
+          "imagePath",
+          "portionGrams",
+          "nutrition100g",
+          "nutrition",
+          "cost",
+          "ingredients",
+          "repeated",
+          "conflicts"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "dayIndex": {
+            "type": "integer"
+          },
+          "mealType": {
+            "type": "string"
+          },
+          "dishId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "versionId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "name": {
+            "type": "string"
+          },
+          "imagePath": {
+            "type": "string"
+          },
+          "portionGrams": {
+            "type": "string",
+            "pattern": "^-?[0-9]+(\\.[0-9]+)?$"
+          },
+          "nutrition100g": {
+            "$ref": "#/components/schemas/Nutrition"
+          },
+          "nutrition": {
+            "$ref": "#/components/schemas/Nutrition"
+          },
+          "cost": {
+            "type": "string",
+            "pattern": "^-?[0-9]+(\\.[0-9]+)?$"
+          },
+          "ingredients": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Snapshot"
+            }
+          },
+          "repeated": {
+            "type": "boolean"
+          },
+          "conflicts": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "PlanView": {
+        "type": "object",
+        "required": [
+          "plan",
+          "items",
+          "dayTotals",
+          "totals",
+          "warnings",
+          "hasConflicts"
+        ],
+        "properties": {
+          "plan": {
+            "$ref": "#/components/schemas/Plan"
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Item"
+            }
+          },
+          "dayTotals": {
+            "type": "object",
+            "additionalProperties": {
+              "$ref": "#/components/schemas/Totals"
+            }
+          },
+          "totals": {
+            "$ref": "#/components/schemas/Totals"
+          },
+          "warnings": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "hasConflicts": {
+            "type": "boolean"
+          }
+        }
+      },
+      "Shopping": {
+        "type": "object",
+        "required": [
+          "items",
+          "totalCost",
+          "warnings",
+          "hasConflicts"
+        ],
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ShoppingItem"
+            }
+          },
+          "totalCost": {
+            "type": "string",
+            "pattern": "^-?[0-9]+(\\.[0-9]+)?$"
+          },
+          "warnings": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "hasConflicts": {
+            "type": "boolean"
+          }
+        }
+      },
+      "DishPage": {
+        "type": "object",
+        "required": [
+          "items",
+          "nextCursor",
+          "restrictionsRevision",
+          "emptyReason"
+        ],
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Dish"
+            }
+          },
+          "nextCursor": {
+            "type": "string",
+            "nullable": true
+          },
+          "restrictionsRevision": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "emptyReason": {
+            "type": "string",
+            "nullable": true
+          }
+        }
+      },
+      "PlanPage": {
+        "type": "object",
+        "required": [
+          "items",
+          "nextCursor",
+          "restrictionsRevision",
+          "emptyReason"
+        ],
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Plan"
+            }
+          },
+          "nextCursor": {
+            "type": "string",
+            "nullable": true
+          },
+          "restrictionsRevision": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "emptyReason": {
+            "type": "string",
+            "nullable": true
+          }
+        }
+      },
+      "ReferencePage": {
+        "type": "object",
+        "required": [
+          "items",
+          "nextCursor",
+          "restrictionsRevision",
+          "emptyReason"
+        ],
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Reference"
+            }
+          },
+          "nextCursor": {
+            "type": "string",
+            "nullable": true
+          },
+          "restrictionsRevision": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "emptyReason": {
+            "type": "string",
+            "nullable": true
+          }
+        }
+      }
+    }
+  }
+}

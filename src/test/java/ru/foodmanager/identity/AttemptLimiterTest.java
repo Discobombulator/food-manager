@@ -30,6 +30,29 @@ class AttemptLimiterTest {
     }
 
     @Test
+    void guestFeedAllowsBurstAndRefillsWithoutAffectingOtherBuckets() {
+        var now = new java.util.concurrent.atomic.AtomicReference<>(Instant.parse("2026-11-20T00:00:00Z"));
+        var limiter = new AttemptLimiter(new Clock() {
+            public Instant instant() { return now.get(); }
+            public java.time.ZoneId getZone() { return ZoneOffset.UTC; }
+            public Clock withZone(java.time.ZoneId zone) { return Clock.fixed(instant(), zone); }
+        });
+        limiter.guestFeedRate = 60;
+        limiter.guestFeedBurst = 20;
+        limiter.guestRecipeRate = 120;
+        for (int i = 0; i < 20; i++) limiter.guestFeed("first");
+        assertThatThrownBy(() -> limiter.guestFeed("first")).isInstanceOfSatisfying(ApiException.class, error -> {
+            assertThat(error.status().value()).isEqualTo(429);
+            assertThat(error.details()).containsEntry("retryAfterSeconds", 1L);
+        });
+        limiter.guestFeed("second");
+        limiter.guestRecipe("first");
+        now.updateAndGet(value -> value.plusSeconds(1));
+        limiter.guestFeed("first");
+        assertThatThrownBy(() -> limiter.guestFeed("first")).isInstanceOf(ApiException.class);
+    }
+
+    @Test
     void successesDoNotConsumeFailureQuota() {
         var l = limiter();
         for (int i = 0; i < 20; i++) l.finishLogin(l.beginLogin("user", "ip"), false);

@@ -9,7 +9,7 @@ import org.springframework.core.env.Environment;
 import java.net.URI;
 
 /**
- * Reject unsafe test URLs before a connection pool or Flyway can mutate the database.
+ * Reject unsafe test URLs before a connection pool or Liquibase can mutate the database.
  */
 @Configuration(proxyBeanMethods = false)
 @Profile("test")

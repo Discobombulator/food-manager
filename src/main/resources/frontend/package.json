@@ -1,25 +1,11 @@
 {
-  "name": "food-manager-ui",
+  "name": "food-manager-browser-tests",
   "private": true,
   "version": "0.1.0",
-  "type": "module",
-  "engines": {
-    "node": ">=18"
-  },
   "scripts": {
-    "dev": "vite --host 127.0.0.1",
-    "build": "tsc --noEmit && node scripts/clean-assets.cjs && vite build"
-  },
-  "dependencies": {
-    "react": "19.3.1",
-    "react-dom": "19.3.1"
+    "test": "playwright test"
   },
   "devDependencies": {
-    "@playwright/test": "1.56.1",
-    "@types/react": "19.3.0",
-    "@types/react-dom": "19.2.3",
-    "prettier": "3.6.2",
-    "typescript": "5.9.3",
-    "vite": "6.4.6"
+    "@playwright/test": "1.56.1"
   }
 }

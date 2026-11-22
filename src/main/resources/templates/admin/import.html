@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Импорт каталога · По вкусу</title>
+    <link rel="stylesheet" href="/page-assets/account.css">
+    <script src="/page-assets/catalog-import.js" defer></script>
+</head>
+<body>
+<main class="collection-page">
+    <a href="/discover">К подбору</a>
+    <a href="/admin/dishes">Управление блюдами</a>
+    <h1>Импорт каталога</h1>
+    <p>Выберите JSON-файл до 5 МБ. Проверка покажет ошибки, число ингредиентов и блюд.</p>
+    <form id="catalog-upload" method="post" enctype="multipart/form-data" th:action="@{/admin/catalog/import}">
+        <label for="catalog">Файл каталога</label>
+        <input id="catalog" name="catalog" type="file" accept=".json,application/json" required>
+        <label><input type="checkbox" name="allowDemo" value="true"> Разрешить предварительный каталог</label>
+        <button type="submit">Проверить файл</button>
+        <button id="publish-catalog" type="button" disabled>Опубликовать проверенный файл</button>
+    </form>
+    <p id="import-status" role="status"></p>
+    <ul id="import-errors"></ul>
+</main>
+</body>
+</html>

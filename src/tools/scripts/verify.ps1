@@ -17,13 +17,6 @@ try {
         Copy-Item -LiteralPath 'src/main/resources/application.example.yml' -Destination 'src/main/resources/application.yml'
         Write-Host 'Создан application.yml из примера. Перед обычным запуском укажите в нём локальный пароль.'
     }
-    Push-Location (Join-Path $projectRoot 'src/main/resources/frontend')
-    try {
-        & npm ci --no-audit --no-fund
-        if ($LASTEXITCODE -ne 0) { throw 'Не удалось установить зависимости интерфейса.' }
-        & npm run build
-        if ($LASTEXITCODE -ne 0) { throw 'Не прошла сборка интерфейса.' }
-    } finally { Pop-Location }
     if ($env:OS -eq 'Windows_NT') { & (Join-Path $projectRoot 'mvnw.cmd') verify }
     else { & sh (Join-Path $projectRoot 'mvnw') verify }
     if ($LASTEXITCODE -ne 0) { throw 'Не прошла сборка или проверка сервера.' }

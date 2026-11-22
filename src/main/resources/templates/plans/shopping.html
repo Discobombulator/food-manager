@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Список покупок · По вкусу</title>
+    <link rel="stylesheet" href="/page-assets/account.css">
+</head>
+<body>
+<main class="collection-page">
+    <nav aria-label="Разделы">
+        <a href="/plans">Мои рационы</a>
+        <a th:href="@{/plans/{id}(id=${planId})}">Открыть рацион</a>
+    </nav>
+    <h1>Список покупок</h1>
+    <p th:if="${shopping.hasConflicts}" role="status">Некоторые блюда конфликтуют с текущими ограничениями. Проверьте рацион перед покупкой.</p>
+    <ul>
+        <li th:each="item : ${shopping.items}"
+            th:text="|${item.name} · ${#numbers.formatDecimal(item.grams, 1, 1)} г · ${#numbers.formatDecimal(item.cost, 1, 2)} ₽|"></li>
+    </ul>
+    <p th:text="|Итого: ${#numbers.formatDecimal(shopping.totalCost, 1, 2)} ₽|"></p>
+</main>
+</body>
+</html>

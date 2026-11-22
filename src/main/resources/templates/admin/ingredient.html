@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Карточка ингредиента · По вкусу</title>
+    <link rel="stylesheet" href="/page-assets/account.css">
+    <script src="/page-assets/ingredient-editor.js" defer></script>
+</head>
+<body>
+<main class="collection-page">
+    <a href="/admin/ingredients">К справочнику</a>
+    <h1 th:text="${ingredient == null ? 'Новый ингредиент' : ingredient.name()}"></h1>
+    <form id="ingredient-fields" method="post" th:action="@{/admin/ingredients}" th:data-id="${ingredient?.id()}">
+        <fieldset>
+            <label th:if="${ingredient == null}">Код ингредиента
+                <input name="code" required maxlength="64" pattern="[a-z0-9_]+">
+            </label>
+            <p th:if="${ingredient != null}" th:text="${ingredient.code()}"></p>
+            <label>Название <input name="name" required maxlength="160" th:value="${ingredient?.name()}"></label>
+            <label>Ккал на 100 г <input name="kcal" type="number" required min="0" step="0.0001" th:value="${ingredient?.kcal()}"></label>
+            <label>Белки на 100 г <input name="protein" type="number" required min="0" max="100" step="0.0001" th:value="${ingredient?.protein()}"></label>
+            <label>Жиры на 100 г <input name="fat" type="number" required min="0" max="100" step="0.0001" th:value="${ingredient?.fat()}"></label>
+            <label>Углеводы на 100 г <input name="carbs" type="number" required min="0" max="100" step="0.0001" th:value="${ingredient?.carbs()}"></label>
+            <label>Источник КБЖУ <input name="nutritionSource" required maxlength="4000" th:value="${ingredient?.nutritionSource()}"></label>
+            <label><input name="active" type="checkbox" th:checked="${ingredient == null || ingredient.active()}"> Активен</label>
+            <fieldset>
+                <legend>Аллергены</legend>
+                <label><input name="allergenReviewed" type="checkbox" th:checked="${ingredient != null && ingredient.allergenReviewed()}"> Разметка проверена</label>
+                <label th:each="option : ${choices}">
+                    <span th:text="${option.name()}"></span>
+                    <select th:name="${'allergen:' + option.code()}">
+                        <option value="">Без отметки</option>
+                        <option value="CONTAINS" th:selected="${allergens.get(option.code()) == 'CONTAINS'}">Содержит</option>
+                        <option value="MAY_CONTAIN" th:selected="${allergens.get(option.code()) == 'MAY_CONTAIN'}">Может содержать</option>
+                    </select>
+                </label>
+            </fieldset>
+            <button type="submit">Сохранить ингредиент</button>
+        </fieldset>
+        <p role="status"></p>
+    </form>
+    <section th:if="${ingredient != null}">
+        <h2>История цен</h2>
+        <p th:if="${prices.isEmpty()}">Цен пока нет.</p>
+        <ul>
+            <li th:each="price : ${prices}"
+                th:text="${price.amount() + ' ₽ за 100 г · ' + price.effectiveAt() + ' · ' + price.source()}"></li>
+        </ul>
+        <form id="ingredient-price" method="post" th:action="@{/admin/ingredients}">
+            <fieldset>
+                <label>Цена за 100 г, ₽ <input name="amount" type="number" min="0" step="0.0001" required></label>
+                <label>Действует с <input name="effectiveAt" type="datetime-local" required></label>
+                <label>Источник цены <input name="source" maxlength="4000" required></label>
+                <button type="submit">Добавить цену</button>
+            </fieldset>
+            <p role="status"></p>
+        </form>
+        <form id="ingredient-remove" method="post" th:action="@{/admin/ingredients}">
+            <fieldset>
+                <button type="submit">Удалить или деактивировать</button>
+            </fieldset>
+            <p role="status"></p>
+        </form>
+    </section>
+</main>
+</body>
+</html>

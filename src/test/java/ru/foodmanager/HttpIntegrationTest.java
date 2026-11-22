@@ -251,6 +251,108 @@ class HttpIntegrationTest {
     }
 
     @Test
+    void guestFeedPaginatesWithoutSessionAndBindsCursorToSnapshot() throws Exception {
+        String seed = "0123456789abcdef0123456789abcdef";
+        long expires = Instant.now().plusSeconds(3600).getEpochSecond();
+        String path = "/discovery/feed";
+        var input = new HashMap<String, Object>(Map.of("seed", seed, "guestExpiresAt", expires, "limit", 4));
+        var response = request("POST", path, json.writeValueAsString(input), false);
+        assertThat(response.statusCode()).as(response.body()).isEqualTo(200);
+        assertThat(response.headers().allValues("set-cookie")).isEmpty();
+        var firstPage = json.readTree(response.body()).get("items");
+        assertThat(firstPage).hasSize(4);
+        var first = firstPage.get(0);
+        input.put("cursor", first.get("cursorAfter").asText());
+        input.put("limit", 1);
+        input.put("reactions", List.of(Map.of("discoveryKey", first.get("discoveryKey").asLong(), "state", 2)));
+        var continuation = request("POST", path, json.writeValueAsString(input), false);
+        assertThat(continuation.statusCode()).as(continuation.body()).isEqualTo(200);
+        var next = json.readTree(continuation.body()).get("items").get(0);
+        assertThat(next.get("discoveryKey")).isEqualTo(firstPage.get(1).get("discoveryKey"));
+        assertThat(next.get("primaryFeedType")).isNotEqualTo(first.get("primaryFeedType"));
+        input.put("guestExpiresAt", expires + 1);
+        assertThat(request("POST", path, json.writeValueAsString(input), false).statusCode()).isEqualTo(409);
+        input.put("guestExpiresAt", Instant.now().minusSeconds(1).getEpochSecond());
+        assertThat(request("POST", path, json.writeValueAsString(input), false).statusCode()).isEqualTo(410);
+
+        input.clear();
+        input.putAll(Map.of("seed", seed, "guestExpiresAt", expires, "limit", 50));
+        var all = json.readTree(request("POST", path, json.writeValueAsString(input), false).body()).get("items");
+        String common = all.get(0).get("primaryFeedType").asText();
+        var rare = all.get(all.size() - 1);
+        assertThat(rare.get("primaryFeedType").asText()).isNotEqualTo(common);
+        var reviewed = new ArrayList<Map<String, Object>>();
+        for (var card : all) {
+            if (!card.get("primaryFeedType").asText().equals(common) && !card.equals(rare))
+                reviewed.add(Map.of("discoveryKey", card.get("discoveryKey").asLong(), "state", 1));
+        }
+        input.put("reactions", reviewed);
+        input.put("lastDisplayedType", common);
+        input.put("limit", 1);
+        var restarted = request("POST", path, json.writeValueAsString(input), false);
+        assertThat(restarted.statusCode()).as(restarted.body()).isEqualTo(200);
+        assertThat(json.readTree(restarted.body()).at("/items/0/discoveryKey")).isEqualTo(rare.get("discoveryKey"));
+    }
+
+    @Test
+    void guestImportKeepsAccountDecisionAndReplaysReceipt() throws Exception {
+        account();
+        var feed = json.readTree(request("GET", "/dishes/feed?limit=2", null, false).body()).get("items");
+        var first = feed.get(0);
+        var second = feed.get(1);
+        String firstId = first.get("id").asText();
+        String secondId = second.get("id").asText();
+        assertThat(request("PUT", "/dishes/" + firstId + "/reaction", "{\"reaction\":\"SKIP\"}", true).statusCode()).isEqualTo(200);
+        UUID key = UUID.randomUUID();
+        long expires = Instant.now().plusSeconds(3600).getEpochSecond();
+        String body = json.writeValueAsString(Map.of("requestKey", key, "expiresAt", expires, "reactions", List.of(
+                Map.of("discoveryKey", first.get("discoveryKey").asLong(), "state", 3),
+                Map.of("discoveryKey", second.get("discoveryKey").asLong(), "state", 3),
+                Map.of("discoveryKey", 1073741823L, "state", 2))));
+        String path = "/me/discovery/import-guest";
+        var result = request("POST", path, body, true);
+        assertThat(result.statusCode()).as(result.body()).isEqualTo(200);
+        var report = json.readTree(result.body());
+        assertThat(report.get("added").asInt()).isEqualTo(1);
+        assertThat(report.get("existing").asInt()).isEqualTo(1);
+        assertThat(report.at("/reasons/unknown").asInt()).isEqualTo(1);
+        var history = json.readTree(request("GET", "/me/reactions?reaction=SKIP", null, false).body()).get("items");
+        assertThat(history.get(0).get("id").asText()).isEqualTo(firstId);
+        var favorites = json.readTree(request("GET", "/favorites", null, false).body()).get("items");
+        assertThat(favorites).hasSize(1);
+        assertThat(favorites.get(0).get("id").asText()).isEqualTo(secondId);
+        assertThat(request("DELETE", "/dishes/" + secondId + "/reaction", null, true).statusCode()).isEqualTo(204);
+        assertThat(json.readTree(request("POST", path, body, true).body())).isEqualTo(report);
+        assertThat(json.readTree(request("GET", "/favorites", null, false).body()).get("items")).isEmpty();
+        String changed = body.replace(Long.toString(expires), Long.toString(expires + 1));
+        assertThat(request("POST", path, changed, true).statusCode()).isEqualTo(409);
+    }
+
+    @Test
+    void accountFeedRestartRotatesCategoryAndKeepsCursorWhenEarlierReactionChanges() throws Exception {
+        account();
+        var prior = json.readTree(request("GET", "/dishes/feed?limit=1", null, false).body()).get("items").get(0);
+        String reaction = "/dishes/" + prior.get("id").asText() + "/reaction";
+        assertThat(request("PUT", reaction, "{\"reaction\":\"LIKE\"}", true).statusCode()).isEqualTo(200);
+        String restart = json.writeValueAsString(Map.of("limit", 1, "lastDisplayedType", prior.get("primaryFeedType").asText()));
+        var response = request("POST", "/discovery/feed", restart, false);
+        assertThat(response.statusCode()).as(response.body()).isEqualTo(200);
+        var page = json.readTree(response.body());
+        assertThat(page.get("items").get(0).get("primaryFeedType")).isNotEqualTo(prior.get("primaryFeedType"));
+        String next = "/dishes/feed?limit=50&cursor=" + page.get("nextCursor").asText();
+        var expected = json.readTree(request("GET", next, null, false).body()).get("items");
+        assertThat(expected).isNotEmpty();
+        assertThat(request("PUT", reaction, "{\"reaction\":\"SKIP\"}", true).statusCode()).isEqualTo(200);
+        var edited = request("GET", next, null, false);
+        assertThat(edited.statusCode()).as(edited.body()).isEqualTo(200);
+        assertThat(json.readTree(edited.body()).get("items")).isEqualTo(expected);
+        assertThat(request("DELETE", reaction, null, true).statusCode()).isEqualTo(204);
+        var undone = request("GET", next, null, false);
+        assertThat(undone.statusCode()).as(undone.body()).isEqualTo(200);
+        assertThat(json.readTree(undone.body()).get("items")).isEqualTo(expected);
+    }
+
+    @Test
     void favoritesReactionsCursorAndHardExclusions() throws Exception {
         account();
         var response = request("GET", "/dishes/feed?limit=1", null, false);
@@ -258,8 +360,24 @@ class HttpIntegrationTest {
         var feed = json.readTree(response.body());
         String dish = feed.get("items").get(0).get("id").asText();
         String cursor = feed.get("nextCursor").asText();
+        assertThat(feed.get("items").get(0).get("cursorAfter").asText()).isEqualTo(cursor);
+        byte[] alteredCursor = Base64.getUrlDecoder().decode(cursor);
+        alteredCursor[alteredCursor.length - 1] ^= 1;
+        String invalidCursor = Base64.getUrlEncoder().withoutPadding().encodeToString(alteredCursor);
+        assertThat(request("GET", "/dishes/feed?cursor=" + invalidCursor, null, false).statusCode()).isEqualTo(409);
+        var expectedRemainder = json.readTree(request("GET", "/dishes/feed?limit=50&cursor=" + cursor, null, false).body()).get("items");
         assertThat(request("PUT", "/favorites/" + dish, null, true).statusCode()).isEqualTo(200);
-        assertThat(request("GET", "/dishes/feed?limit=1&cursor=" + cursor, null, false).statusCode()).isEqualTo(200);
+        var continued = request("GET", "/dishes/feed?limit=1&cursor=" + cursor, null, false);
+        assertThat(continued.statusCode()).as(continued.body()).isEqualTo(200);
+        var nextPage = json.readTree(continued.body());
+        assertThat(nextPage.get("catalogRevision")).isEqualTo(feed.get("catalogRevision"));
+        assertThat(nextPage.get("discoveryRevision").asLong()).isEqualTo(feed.get("discoveryRevision").asLong() + 1);
+        assertThat(nextPage.get("items").get(0).get("id")).isEqualTo(expectedRemainder.get(0).get("id"));
+        var remainingAfterNext = json.readTree(request("GET", "/dishes/feed?limit=50&cursor="
+                + nextPage.get("nextCursor").asText(), null, false).body()).get("items");
+        assertThat(remainingAfterNext.size()).isEqualTo(expectedRemainder.size() - 1);
+        for (int i = 0; i < remainingAfterNext.size(); i++)
+            assertThat(remainingAfterNext.get(i).get("id")).isEqualTo(expectedRemainder.get(i + 1).get("id"));
         var fav = json.readTree(request("GET", "/favorites", null, false).body()).get("items");
         assertThat(fav).hasSize(1);
         assertThat(fav.get(0).get("reaction").asText()).isEqualTo("LIKE");
@@ -280,7 +398,7 @@ class HttpIntegrationTest {
     }
 
     @Test
-    void schemaDriftIsRejectedEvenWhenFlywayHistoryIsUnchanged() {
+    void schemaDriftIsRejectedEvenWhenMigrationHistoryIsUnchanged() {
         jdbc.execute("ALTER TABLE user_profiles ALTER COLUMN name DROP NOT NULL");
         try {
             assertThatThrownBy(schemaValidator::validate).isInstanceOf(IllegalStateException.class)
@@ -312,6 +430,13 @@ class HttpIntegrationTest {
         jdbc.update("INSERT INTO allergens(id,code,name) VALUES (?,?,?)", allergen, "TEST_" + allergen.toString().replace("-", "").substring(0, 12), "Тест возможных следов");
         try {
             jdbc.update("INSERT INTO ingredient_allergens(ingredient_id,allergen_id,presence) VALUES (?,?,'MAY_CONTAIN')", ingredient, allergen);
+            var guestDetail = HttpClient.newHttpClient().send(HttpRequest.newBuilder(
+                    URI.create("http://localhost:" + port + "/api/v1/discovery/dishes/" + plan.at("/items/0/dishId").asText()))
+                    .GET().build(), HttpResponse.BodyHandlers.ofString());
+            assertThat(guestDetail.statusCode()).as(guestDetail.body()).isEqualTo(200);
+            assertThat(guestDetail.headers().allValues("set-cookie")).isEmpty();
+            assertThat(json.readTree(guestDetail.body()).get("allergens").toString())
+                    .contains("\"name\":\"Тест возможных следов\"", "\"presence\":\"MAY_CONTAIN\"");
             assertThat(settings(List.of(allergen.toString())).statusCode()).isEqualTo(200);
             var feed = json.readTree(request("GET", "/dishes/feed?limit=50", null, false).body()).get("items");
             for (var dish : feed)
@@ -324,6 +449,36 @@ class HttpIntegrationTest {
             jdbc.update("DELETE FROM ingredient_allergens WHERE allergen_id=?", allergen);
             jdbc.update("DELETE FROM allergens WHERE id=?", allergen);
         }
+    }
+
+    @Test
+    @org.springframework.transaction.annotation.Transactional
+    void catalogUpdatePreservesCompatiblePrimaryFeedType() throws Exception {
+        var document = (com.fasterxml.jackson.databind.node.ObjectNode)
+                json.readTree(getClass().getResourceAsStream("/catalog/demo.json"));
+        var dish = (com.fasterxml.jackson.databind.node.ObjectNode) document.withArray("dishes").get(0);
+        String code = dish.get("code").asText();
+        dish.put("code", "unclassified_test_recipe");
+        dish.putArray("mealTypes").add("BREAKFAST").add("DINNER");
+        var unclassified = importer.run(json.writeValueAsBytes(document), true, true);
+        assertThat(unclassified.valid()).isFalse();
+        assertThat(unclassified.errors()).anyMatch(message -> message.contains("primaryFeedType"));
+        dish.put("code", code);
+        dish.putArray("mealTypes").add("BREAKFAST").add("DINNER");
+        dish.put("primaryFeedType", "DINNER");
+        assertThat(importer.run(json.writeValueAsBytes(document), false, true).valid()).isTrue();
+        String primarySql = "SELECT primary_feed_type FROM dishes WHERE code=?";
+        assertThat(jdbc.queryForObject(primarySql, String.class, code)).isEqualTo("DINNER");
+
+        dish.remove("primaryFeedType");
+        dish.put("name", "Название обновлённой версии");
+        assertThat(importer.run(json.writeValueAsBytes(document), false, true).valid()).isTrue();
+        assertThat(jdbc.queryForObject(primarySql, String.class, code)).isEqualTo("DINNER");
+
+        dish.putArray("mealTypes").add("BREAKFAST");
+        assertThat(importer.run(json.writeValueAsBytes(document), false, true).valid()).isTrue();
+        jdbc.execute("SET CONSTRAINTS ALL IMMEDIATE");
+        assertThat(jdbc.queryForObject(primarySql, String.class, code)).isEqualTo("BREAKFAST");
     }
 
     @Test
@@ -573,6 +728,8 @@ class HttpIntegrationTest {
         likeOnePerMeal();
         var original = json.readTree(generate(1, UUID.randomUUID().toString()).body());
         String id = original.at("/plan/id").asText();
+        String feedCursor = json.readTree(request("GET", "/dishes/feed?limit=1", null, false).body())
+                .at("/items/0/cursorAfter").asText();
         var tree = (com.fasterxml.jackson.databind.node.ObjectNode) json.readTree(getClass().getResourceAsStream("/catalog/demo.json"));
         var firstItem = original.get("items").get(0);
         String changedCode = jdbc.queryForObject("SELECT code FROM dishes WHERE id=?", String.class, UUID.fromString(firstItem.get("dishId").asText()));
@@ -582,6 +739,7 @@ class HttpIntegrationTest {
         UUID previous = jdbc.queryForObject("SELECT v.id FROM dish_versions v JOIN dishes d ON d.id=v.dish_id WHERE d.code=? AND v.state='PUBLISHED'", UUID.class, changedCode);
         var imported = importer.run(json.writeValueAsBytes(tree), false, true);
         assertThat(imported.valid()).isTrue();
+        assertThat(request("GET", "/dishes/feed?cursor=" + feedCursor, null, false).statusCode()).isEqualTo(409);
         assertThat(jdbc.queryForObject("SELECT state FROM dish_versions WHERE id=?", String.class, previous)).isEqualTo("RETIRED");
         var preserved = json.readTree(request("GET", "/meal-plans/" + id, null, false).body());
         assertThat(preserved.get("totals")).isEqualTo(original.get("totals"));

@@ -19,7 +19,7 @@ public class CatalogStartup implements ApplicationRunner {
     String path;
     @Value("${catalog.dry-run:true}")
     boolean dryRun;
-    @Value("${catalog.builtin-path:classpath:catalog/demo.json}")
+    @Value("${catalog.builtin-path:classpath:catalog/reference-current.json}")
     String builtinPath;
 
     public CatalogStartup(CatalogImportService importer, ResourceLoader resources) {
@@ -37,7 +37,12 @@ public class CatalogStartup implements ApplicationRunner {
             }
         } else if (demo) {
             try (var stream = resources.getResource(builtinPath).getInputStream()) {
-                var report = importer.run(stream.readAllBytes(), false, true);
+                var seed = importer.seedIfEmpty(stream.readNBytes(CatalogImportService.MAX_FILE_BYTES + 1));
+                if (seed.isEmpty()) {
+                    log.info("Existing catalog retained");
+                    return;
+                }
+                var report = seed.get();
                 if (!report.valid()) throw new IllegalStateException("Invalid demo fixture: " + report.errors());
                 log.info("Demonstration catalog available ({} dishes); not verified nutrition or allergen data", report.dishCount());
             }

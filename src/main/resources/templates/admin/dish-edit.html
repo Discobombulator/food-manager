@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Черновик рецепта · По вкусу</title>
+    <link rel="stylesheet" href="/page-assets/account.css">
+    <script src="/page-assets/dish-editor.js" defer></script>
+</head>
+<body>
+<main class="collection-page" th:with="editing=${version != null && version.state() == 'DRAFT'}">
+    <a th:href="${dishId == null ? '/admin/dishes' : '/admin/dishes/' + dishId}">Назад к каталогу</a>
+    <h1 th:text="${dishId == null ? 'Новое блюдо' : (editing ? 'Редактирование черновика' : 'Новая редакция')}"></h1>
+    <form id="dish-editor" method="post" th:action="@{/admin/dishes}"
+          th:data-dish-id="${dishId}" th:data-version-id="${editing ? version.id() : null}"
+          th:data-lock-version="${editing ? version.lockVersion() : null}">
+        <fieldset id="recipe-fields">
+            <label th:if="${dishId == null}">Код блюда
+                <input name="code" required maxlength="64" pattern="[a-z0-9_]+">
+            </label>
+            <label>Название <input name="name" type="text" maxlength="160" required th:value="${recipe?.name()}"></label>
+            <label>Сложность <input name="difficulty" type="number" min="0" max="5" required th:value="${recipe?.difficulty()}"></label>
+            <label>Время, мин <input name="cookMinutes" type="number" min="0" required th:value="${recipe?.cookMinutes()}"></label>
+            <label>Выход, г <input name="yieldGrams" type="number" min="0.001" step="0.001" required th:value="${recipe?.yieldGrams()}"></label>
+            <label>Порция, г <input name="portionGrams" type="number" min="1" max="2000" step="0.001" required th:value="${recipe?.portionGrams()}"></label>
+            <label>Ккал на 100 г <input name="kcal" type="number" min="0" step="0.0001" required th:value="${recipe?.kcal()}"></label>
+            <label>Белки на 100 г <input name="protein" type="number" min="0" max="100" step="0.0001" required th:value="${recipe?.protein()}"></label>
+            <label>Жиры на 100 г <input name="fat" type="number" min="0" max="100" step="0.0001" required th:value="${recipe?.fat()}"></label>
+            <label>Углеводы на 100 г <input name="carbs" type="number" min="0" max="100" step="0.0001" required th:value="${recipe?.carbs()}"></label>
+            <label>Источник КБЖУ <input name="nutritionBasis" type="text" maxlength="4000" th:value="${recipe?.nutritionBasis()}"></label>
+            <label>Путь к фотографии <input name="imagePath" type="text" maxlength="500" th:value="${recipe?.imagePath()}"></label>
+            <label>Описание фотографии <input name="imageAlt" type="text" maxlength="500" th:value="${recipe?.imageAlt()}"></label>
+            <label>Источник фотографии <input name="imageSource" type="text" maxlength="2000" th:value="${recipe?.imageSource()}"></label>
+            <label>Лицензия фотографии <input name="imageLicense" type="text" maxlength="500" th:value="${recipe?.imageLicense()}"></label>
+            <label>Описание <textarea name="description" maxlength="10000" th:text="${recipe?.description()}"></textarea></label>
+            <fieldset>
+                <legend>Категории блюда</legend>
+                <label th:each="meal : ${mealTypes}">
+                    <input type="checkbox" name="mealTypes" th:value="${meal.name()}"
+                           th:checked="${recipe != null && recipe.mealTypes().contains(meal)}">
+                    <span th:text="${meal.name() == 'BREAKFAST' ? 'Завтрак' : (meal.name() == 'LUNCH' ? 'Обед' : (meal.name() == 'SNACK' ? 'Перекус' : 'Ужин'))}"></span>
+                </label>
+                <label>Основная категория
+                    <select name="primaryFeedType" required>
+                        <option value="">Выберите категорию</option>
+                        <option th:each="meal : ${mealTypes}" th:value="${meal.name()}"
+                                th:selected="${recipe != null && recipe.primaryFeedType() == meal}"
+                                th:text="${meal.name() == 'BREAKFAST' ? 'Завтрак' : (meal.name() == 'LUNCH' ? 'Обед' : (meal.name() == 'SNACK' ? 'Перекус' : 'Ужин'))}"></option>
+                    </select>
+                </label>
+            </fieldset>
+            <fieldset>
+                <legend>Ингредиенты</legend>
+                <div id="recipe-ingredients">
+                    <div th:each="item : ${recipe?.ingredients()}" th:data-ingredient="${item.ingredientId()}" th:data-grams="${item.grams()}"></div>
+                </div>
+                <button type="button" data-add="ingredient">Добавить ингредиент</button>
+            </fieldset>
+            <fieldset>
+                <legend>Шаги приготовления</legend>
+                <div id="recipe-steps">
+                    <div th:each="step : ${recipe?.steps()}" th:data-step="${step}"></div>
+                </div>
+                <button type="button" data-add="step">Добавить шаг</button>
+            </fieldset>
+            <label>Основная группа
+                <select name="catalogGroup">
+                    <option value="">Выберите перед публикацией</option>
+                    <option th:each="group : ${choices.groups()}" th:value="${group.id()}" th:text="${group.name()}"
+                            th:selected="${recipe != null && recipe.tagIds().contains(group.id())}"></option>
+                </select>
+            </label>
+            <label th:unless="${choices.tags().isEmpty()}">Теги
+                <select name="tagIds" multiple size="5">
+                    <option th:each="tag : ${choices.tags()}" th:value="${tag.id()}" th:text="${tag.name()}"
+                            th:selected="${recipe != null && recipe.tagIds().contains(tag.id())}"></option>
+                </select>
+            </label>
+            <button type="submit">Сохранить черновик</button>
+        </fieldset>
+        <p id="editor-status" role="status"></p>
+    </form>
+    <template id="ingredient-row">
+        <div>
+            <label>Ингредиент
+                <select name="ingredientId" required>
+                    <option value="">Выберите ингредиент</option>
+                    <option th:each="item : ${choices.ingredients()}" th:value="${item.id()}" th:text="${item.name()}"></option>
+                </select>
+            </label>
+            <label>Масса, г <input name="grams" type="number" min="0.001" step="0.001" required></label>
+            <button type="button" data-remove>Удалить ингредиент</button>
+        </div>
+    </template>
+    <template id="step-row">
+        <div>
+            <label>Шаг <textarea name="step" maxlength="4000" required></textarea></label>
+            <button type="button" data-remove>Удалить шаг</button>
+        </div>
+    </template>
+</main>
+</body>
+</html>
