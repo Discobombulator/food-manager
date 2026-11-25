@@ -15,7 +15,7 @@
     <h1 th:text="|Рацион с ${view.plan.startDate}|">Рацион</h1>
     <p th:if="${view.hasConflicts}" role="status">В меню есть блюда, которые конфликтуют с текущими ограничениями.</p>
     <p th:text="|Итого: ${#numbers.formatDecimal(view.totals.nutrition.kcal, 1, 1)} ккал · ${#numbers.formatDecimal(view.totals.cost, 1, 2)} ₽|"></p>
-    <section th:each="day : ${view.dayTotals}">
+    <section class="plan-day" th:each="day : ${view.dayTotals}">
         <h2 th:text="|День ${day.key}|">День</h2>
         <p th:text="|${#numbers.formatDecimal(day.value.nutrition.kcal, 1, 1)} ккал · ${#numbers.formatDecimal(day.value.cost, 1, 2)} ₽|"></p>
         <ul>

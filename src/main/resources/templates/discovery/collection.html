@@ -8,18 +8,12 @@
 </head>
 <body>
 <main class="collection-page">
-    <nav aria-label="Разделы">
-        <a href="/discover">Подбор</a>
-        <a href="/favorites">Избранное</a>
-        <a href="/history">История</a>
-        <a href="/plans">Рационы</a>
-        <a href="/profile">Профиль</a>
-    </nav>
+    <header th:replace="~{fragments/navigation :: header(${mode})}"></header>
     <h1 th:text="${mode == 'favorites' ? 'Избранное' : 'История'}">История</h1>
     <nav th:if="${mode == 'history'}" aria-label="Фильтр истории">
-        <a href="/history">Все решения</a>
-        <a href="/history?reaction=LIKE">Понравились</a>
-        <a href="/history?reaction=SKIP">Пропущены</a>
+        <a href="/history" th:attr="aria-current=${reaction == null ? 'page' : null}">Все решения</a>
+        <a href="/history?reaction=LIKE" th:attr="aria-current=${reaction == 'LIKE' ? 'page' : null}">Понравились</a>
+        <a href="/history?reaction=SKIP" th:attr="aria-current=${reaction == 'SKIP' ? 'page' : null}">Пропущены</a>
     </nav>
     <p th:if="${stale}">Список изменился. <a th:href="@{/{mode}(mode=${mode},reaction=${reaction})}">Открыть первую страницу</a></p>
     <th:block th:if="${page != null}">

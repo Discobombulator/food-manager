@@ -191,6 +191,6 @@ catalog.builtin-path=classpath:catalog/demo.json. Не запускать эти
 - `src/main/resources/templates` и `src/main/resources/static` — страницы Thymeleaf, JavaScript, CSS и изображения.
 - `src/main/resources/db` — миграции БД.
 - Dockerfile, compose.yml, nginx.conf и .env.example находятся в корне.
-- `src/tools/scripts` содержит команды запуска, проверки и импорта. В `src/tools/content` хранятся источники каталога, в
-  `src/tools/docker` — скрипт настройки роли PostgreSQL.
+- `src/tools/scripts` содержит команды запуска, проверки и импорта. В `src/tools/content` хранятся источники каталога.
+  Настройка роли PostgreSQL для Docker описана в `compose.yml` в секции `configs`.
 - `.cache` и `target` — игнорируемые локальные данные и результаты сборки.

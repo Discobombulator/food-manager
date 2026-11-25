@@ -8,12 +8,7 @@
 </head>
 <body>
 <main class="collection-page">
-    <nav aria-label="Разделы">
-        <a href="/discover">Подбор</a>
-        <a href="/favorites">Избранное</a>
-        <a href="/history">История</a>
-        <a href="/profile">Профиль</a>
-    </nav>
+    <header th:replace="~{fragments/navigation :: header('plans')}"></header>
     <h1>Мои рационы</h1>
     <form method="post" th:action="@{/plans/generate}">
         <input type="hidden" name="requestKey" th:value="${requestKey}">

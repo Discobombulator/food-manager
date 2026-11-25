@@ -8,6 +8,7 @@
 </head>
 <body>
 <main class="collection-page">
+    <a th:replace="~{fragments/navigation :: brand}"></a>
     <h1>Давайте подберём ваш вкус</h1>
     <p>Укажите ограничения, которые нужно учитывать при подборе блюд. Если есть гостевой выбор, перенести его можно после анкеты.</p>
     <p role="alert" th:if="${problem != null}" th:text="${problem}"></p>

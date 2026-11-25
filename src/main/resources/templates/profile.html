@@ -8,12 +8,7 @@
 </head>
 <body>
 <main class="collection-page">
-    <nav aria-label="Разделы">
-        <a href="/discover">Подбор</a>
-        <a href="/favorites">Избранное</a>
-        <a href="/history">История</a>
-        <a href="/plans">Рационы</a>
-    </nav>
+    <header th:replace="~{fragments/navigation :: header('profile')}"></header>
     <h1>Профиль</h1>
     <p role="status" th:if="${notice != null}" th:text="${notice}"></p>
     <p role="alert" th:if="${problem != null}" th:text="${problem}"></p>

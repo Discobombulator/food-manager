@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<body>
+    <a th:fragment="brand" class="brand" href="/discover"><span class="brand-mark" aria-hidden="true"></span>По вкусу</a>
+    <th:block th:fragment="sections(active)">
+        <a href="/discover" th:attr="aria-current=${active == 'discover' ? 'page' : null}">Подбор</a>
+        <a href="/plans" th:attr="aria-current=${active == 'plans' ? 'page' : null}">Рационы</a>
+        <a href="/favorites" th:attr="aria-current=${active == 'favorites' ? 'page' : null}">Избранное</a>
+        <a href="/history" th:attr="aria-current=${active == 'history' ? 'page' : null}">История</a>
+        <a href="/profile" th:attr="aria-current=${active == 'profile' ? 'page' : null}">Профиль</a>
+    </th:block>
+    <header th:fragment="header(active)" class="masthead">
+        <a th:replace="~{fragments/navigation :: brand}"></a>
+        <nav aria-label="Разделы">
+            <th:block th:replace="~{fragments/navigation :: sections(${active})}"></th:block>
+        </nav>
+    </header>
+</body>
+</html>

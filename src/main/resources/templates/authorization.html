@@ -9,7 +9,7 @@
 </head>
 <body>
 <main>
-    <a href="/discover">← Вернуться к подбору</a>
+    <a th:replace="~{fragments/navigation :: brand}"></a>
     <h1 th:text="${registration ? 'Создать аккаунт' : 'Войти'}">Войти</h1>
     <form method="post" th:attr="data-endpoint=${registration ? 'register' : 'login'}">
         <label for="login">Логин</label>

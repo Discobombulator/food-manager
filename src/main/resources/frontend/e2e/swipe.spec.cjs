@@ -74,6 +74,17 @@ test("photo swipes persist LIKE/SKIP; a photo tap still opens the recipe", async
     expect((await api("/me/reactions")).items).toHaveLength(2);
     if (info.project.use.hasTouch) await photo.tap(); else await photo.click();
     await expect(page.locator("dialog[open]")).toHaveCount(1);
+    const dialog = page.getByRole("dialog");
+    await dialog.locator("summary").click();
+    await expect(dialog.locator("details")).toHaveAttribute("open", "");
+    const bounds = await dialog.boundingBox();
+    const backdropX = bounds.x + bounds.width / 2;
+    const backdropY = bounds.y / 2;
+    if (info.project.use.hasTouch) await page.touchscreen.tap(backdropX, backdropY);
+    else await page.mouse.click(backdropX, backdropY);
+    await expect(dialog).toHaveCount(0);
+    await expect(photo).toBeFocused();
+    await photo.click();
     await page.getByRole("button", {name: "Закрыть рецепт", exact: true}).click();
     await expect(page.locator("dialog[open]")).toHaveCount(0);
 });

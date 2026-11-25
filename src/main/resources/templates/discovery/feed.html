@@ -8,29 +8,30 @@
     <script type="module" src="/page-assets/guest-feed.js"></script>
 </head>
 <body>
-<main class="collection-page" th:attr="data-mode=${account ? 'account' : 'guest'}">
-    <nav aria-label="Основная навигация">
-        <a href="/discover">Подбор</a>
-        <a href="/plans">Рационы</a>
-        <a href="/favorites">Избранное</a>
-        <a href="/history">История</a>
-        <a href="/profile">Профиль</a>
-        <a th:if="${operator}" href="/admin/catalog/import">Импорт каталога</a>
-        <a th:unless="${account}" href="/login">Войти</a>
-        <a th:unless="${account}" href="/register">Создать аккаунт</a>
-        <form th:if="${account}" method="post" th:action="@{/api/v1/auth/logout}" id="sign-out">
-            <button type="submit">Выйти из аккаунта</button>
-        </form>
-    </nav>
-    <h1>Что вам по вкусу?</h1>
+<main class="collection-page feed-page" th:attr="data-mode=${account ? 'account' : 'guest'}">
+    <header class="masthead">
+        <a th:replace="~{fragments/navigation :: brand}"></a>
+        <nav aria-label="Основная навигация">
+            <th:block th:replace="~{fragments/navigation :: sections('discover')}"></th:block>
+            <a th:if="${operator}" href="/admin/catalog/import">Импорт каталога</a>
+            <a th:unless="${account}" href="/login">Войти</a>
+            <a class="nav-action" th:unless="${account}" href="/register">Создать аккаунт</a>
+            <form th:if="${account}" method="post" th:action="@{/api/v1/auth/logout}" id="sign-out">
+                <button type="submit">Выйти из аккаунта</button>
+            </form>
+        </nav>
+    </header>
+    <div class="feed-intro">
+        <h1>Что вам <em>по вкусу?</em></h1>
+        <p th:unless="${account}">Аллергии и предпочтения не настроены. <a href="/login">Войдите</a>, чтобы учитывать их при подборе.</p>
+        <a class="plan-link" th:if="${account}" href="/plans">Собрать рацион <span aria-hidden="true">↗</span></a>
+    </div>
     <p th:if="${catalog.demonstration}" th:text="|Предварительный каталог · ${catalog.size} блюд.|"></p>
-    <p th:unless="${account}">Аллергии и предпочтения не настроены. Войдите, чтобы учитывать их при подборе.</p>
     <section th:if="${account}" id="guest-transfer" hidden>
         <p>Перенести сохранённый гостевой выбор в аккаунт?</p>
         <button id="transfer-accept" type="button">Перенести выбор</button>
         <button id="transfer-decline" type="button">Продолжить без переноса и удалить выбор</button>
     </section>
-    <p th:if="${account}"><a href="/plans">Собрать рацион</a></p>
     <p id="guest-notice" role="alert"></p>
     <section th:unless="${account}" id="guest-access" hidden>
         <h2>Для использования полного функционала нужна авторизация</h2>
@@ -43,21 +44,31 @@
     <p id="feed-status" role="status">Загружаем блюда…</p>
     <button id="retry-feed" type="button" hidden>Повторить загрузку</button>
     <article id="dish-card" hidden>
-        <button id="open-recipe" type="button">
+        <button id="open-recipe" type="button" aria-labelledby="recipe-action dish-name">
             <img class="recipe-photo" id="dish-photo" alt="" draggable="false">
             <span id="photo-caption" hidden>Фото похожего блюда</span>
-            <strong id="dish-name"></strong>
-            <span>Открыть рецепт</span>
+            <span id="recipe-action">Открыть рецепт <span aria-hidden="true">↗</span></span>
         </button>
-        <p id="dish-category"></p>
-        <p id="dish-nutrition"></p>
-        <div id="reactions">
-            <button type="button" data-choice="1">Пропустить</button>
-            <button type="button" data-choice="2">Нравится</button>
-            <button type="button" data-choice="3">♡ В избранное</button>
+        <div class="dish-info">
+            <p id="dish-category"></p>
+            <h2 id="dish-name"></h2>
+            <div class="nutrition">
+                <p>На 100 г блюда</p>
+                <dl id="dish-nutrition">
+                    <div><dt>Энергия</dt><dd id="dish-kcal"></dd></div>
+                    <div><dt>Белки</dt><dd id="dish-protein"></dd></div>
+                    <div><dt>Жиры</dt><dd id="dish-fat"></dd></div>
+                    <div><dt>Углеводы</dt><dd id="dish-carbs"></dd></div>
+                </dl>
+            </div>
+            <div id="reactions">
+                <button type="button" data-choice="1">Пропустить</button>
+                <button type="button" data-choice="2">Нравится</button>
+                <button type="button" data-choice="3">♡ В избранное</button>
+            </div>
         </div>
     </article>
-    <dialog id="recipe" aria-labelledby="recipe-name">
+    <dialog id="recipe" aria-labelledby="recipe-name" closedby="any">
         <form method="dialog"><button>Закрыть рецепт</button></form>
         <p id="recipe-status" role="status"></p>
         <h2 id="recipe-name"></h2>

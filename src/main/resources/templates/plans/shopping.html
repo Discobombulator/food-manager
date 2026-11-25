@@ -14,7 +14,7 @@
     </nav>
     <h1>Список покупок</h1>
     <p th:if="${shopping.hasConflicts}" role="status">Некоторые блюда конфликтуют с текущими ограничениями. Проверьте рацион перед покупкой.</p>
-    <ul>
+    <ul class="shopping-list">
         <li th:each="item : ${shopping.items}"
             th:text="|${item.name} · ${#numbers.formatDecimal(item.grams, 1, 1)} г · ${#numbers.formatDecimal(item.cost, 1, 2)} ₽|"></li>
     </ul>
