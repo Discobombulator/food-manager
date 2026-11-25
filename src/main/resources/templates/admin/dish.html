@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Версии блюда · По вкусу</title>
+    <link rel="stylesheet" href="/page-assets/account.css">
+</head>
+<body>
+<main class="collection-page" th:with="dish=${details.dish()}">
+    <a href="/admin/dishes">К списку блюд</a>
+    <h1>Версии блюда</h1>
+    <p th:text="${dish.code()}"></p>
+    <p th:if="${error}" role="alert" th:text="${error}"></p>
+    <p th:if="${details.versions().isEmpty()}">У блюда пока нет версий.</p>
+    <section th:each="version : ${details.versions()}">
+        <h2 th:text="${version.name() + ' · версия ' + version.versionNo()}"></h2>
+        <a th:href="@{/admin/dishes/{dish}/versions/{version}/edit(dish=${dish.id()},version=${version.id()})}"
+           th:text="${version.state() == 'DRAFT' ? 'Редактировать черновик' : 'Создать черновик из версии'}"></a>
+        <div th:switch="${version.state()}">
+            <div th:case="'DRAFT'">
+                <p>Черновик</p>
+                <form method="post" th:action="@{/admin/dishes/{dish}/versions/{version}/publish(dish=${dish.id()},version=${version.id()})}">
+                    <input type="hidden" name="lockVersion" th:value="${version.lockVersion()}">
+                    <button type="submit">Опубликовать версию</button>
+                </form>
+                <form method="post" th:action="@{/admin/dishes/{dish}/versions/{version}/delete(dish=${dish.id()},version=${version.id()})}">
+                    <input type="hidden" name="lockVersion" th:value="${version.lockVersion()}">
+                    <button type="submit">Удалить черновик</button>
+                </form>
+            </div>
+            <div th:case="'PUBLISHED'">
+                <p th:text="${dish.active() ? 'В каталоге' : 'Вне каталога'}"></p>
+                <form method="post" th:action="@{/admin/dishes/{dish}/versions/{version}/archive(dish=${dish.id()},version=${version.id()})}">
+                    <button type="submit">Архивировать блюдо</button>
+                </form>
+            </div>
+            <p th:case="'RETIRED'">Архивная версия</p>
+        </div>
+    </section>
+</main>
+</body>
+</html>

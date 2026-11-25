@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title th:text="${dish.name}">Рецепт</title>
+    <link rel="stylesheet" href="/page-assets/account.css">
+    <script type="module" src="/page-assets/source-links.js"></script>
+</head>
+<body>
+<main class="collection-page">
+    <nav aria-label="Разделы">
+        <a th:if="${planId != null}" th:href="@{/plans/{id}(id=${planId})}">Вернуться к рациону</a>
+        <a href="/discover">Подбор</a>
+        <a href="/favorites">Избранное</a>
+        <a href="/history">История</a>
+    </nav>
+    <h1 th:text="${dish.name}">Рецепт</h1>
+    <img class="recipe-photo" th:src="${dish.imagePath}" th:alt="${dish.imageAlt}">
+    <p th:if="${#strings.startsWith(dish.imagePath, '/images/photos/')}">Фото похожего блюда</p>
+    <p th:text="${dish.description}"></p>
+    <p th:unless="${dish.eligibility.eligible}">Блюдо не подходит к текущим ограничениям.</p>
+    <h2>На 100 г готового блюда</h2>
+    <p th:text="|${dish.nutrition100g.kcal} ккал · Б ${dish.nutrition100g.protein} г · Ж ${dish.nutrition100g.fat} г · У ${dish.nutrition100g.carbs} г|"></p>
+    <p th:if="${dish.cost100g != null}" th:text="|${dish.cost100g} ₽ · справочная цена|"></p>
+    <h2>Ингредиенты</h2>
+    <ul>
+        <li th:each="ingredient : ${dish.ingredients}">
+            <span th:text="|${ingredient.name} — ${ingredient.grams} г|"></span>
+            <details th:if="${ingredient.priceSource != null}">
+                <summary>Источник цены</summary>
+                <p th:text="${ingredient.priceDate}"></p>
+                <p class="source-text" data-source-links th:text="${ingredient.priceSource}"></p>
+            </details>
+        </li>
+    </ul>
+    <h2>Аллергены по справочнику</h2>
+    <p th:if="${dish.allergens.isEmpty()}">В справочном составе группы аллергенов не указаны.</p>
+    <ul th:unless="${dish.allergens.isEmpty()}">
+        <li th:each="allergen : ${dish.allergens}"
+            th:text="|${allergen.name} · ${allergen.presence == 'CONTAINS' ? 'содержится' : 'может содержаться'}|"></li>
+    </ul>
+    <p>Проверьте состав и возможные следы аллергенов на упаковке продуктов.</p>
+    <h2>Приготовление</h2>
+    <ol><li th:each="step : ${dish.steps}" th:text="${step}"></li></ol>
+    <details>
+        <summary>Источники и расчёт</summary>
+        <p class="source-text" data-source-links th:text="${dish.nutritionBasis}"></p>
+    </details>
+</main>
+</body>
+</html>

@@ -9,12 +9,16 @@ spring:
     timeout: 60m
     jdbc:
       initialize-schema: never
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
   jackson:
     deserialization:
       fail-on-unknown-properties: true
 catalog:
   demo-enabled: true
-  builtin-path: classpath:catalog/reference-100.json
+  builtin-path: classpath:catalog/reference-current.json
 server:
   servlet:
     session:

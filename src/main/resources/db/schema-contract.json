@@ -1,702 +1,730 @@
 {
-    "tags": {
-        "id": {
-            "type": "uuid",
-            "required": true,
-            "generated": ""
-        },
-        "code": {
-            "type": "character varying(64)",
-            "required": true,
-            "generated": ""
-        },
-        "name": {
-            "type": "character varying(120)",
-            "required": true,
-            "generated": ""
-        },
-        "category": {
-            "type": "character varying(32)",
-            "required": true,
-            "generated": ""
-        }
+  "tags": {
+    "id": {
+      "type": "uuid",
+      "required": true,
+      "generated": ""
     },
-    "users": {
-        "id": {
-            "type": "uuid",
-            "required": true,
-            "generated": ""
-        },
-        "role": {
-            "type": "character varying(16)",
-            "required": true,
-            "generated": ""
-        },
-        "login": {
-            "type": "character varying(32)",
-            "required": true,
-            "generated": ""
-        },
-        "created_at": {
-            "type": "timestamp with time zone",
-            "required": true,
-            "generated": ""
-        },
-        "password_hash": {
-            "type": "character varying(255)",
-            "required": true,
-            "generated": ""
-        }
+    "code": {
+      "type": "character varying(64)",
+      "required": true,
+      "generated": ""
     },
-    "dishes": {
-        "id": {
-            "type": "uuid",
-            "required": true,
-            "generated": ""
-        },
-        "code": {
-            "type": "character varying(64)",
-            "required": true,
-            "generated": ""
-        },
-        "active": {
-            "type": "boolean",
-            "required": true,
-            "generated": ""
-        },
-        "created_at": {
-            "type": "timestamp with time zone",
-            "required": true,
-            "generated": ""
-        }
+    "name": {
+      "type": "character varying(120)",
+      "required": true,
+      "generated": ""
     },
-    "allergens": {
-        "id": {
-            "type": "uuid",
-            "required": true,
-            "generated": ""
-        },
-        "code": {
-            "type": "character varying(64)",
-            "required": true,
-            "generated": ""
-        },
-        "name": {
-            "type": "character varying(120)",
-            "required": true,
-            "generated": ""
-        }
-    },
-    "dish_tags": {
-        "tag_id": {
-            "type": "uuid",
-            "required": true,
-            "generated": ""
-        },
-        "dish_version_id": {
-            "type": "uuid",
-            "required": true,
-            "generated": ""
-        }
-    },
-    "favorites": {
-        "dish_id": {
-            "type": "uuid",
-            "required": true,
-            "generated": ""
-        },
-        "user_id": {
-            "type": "uuid",
-            "required": true,
-            "generated": ""
-        },
-        "created_at": {
-            "type": "timestamp with time zone",
-            "required": true,
-            "generated": ""
-        }
-    },
-    "meal_plans": {
-        "id": {
-            "type": "uuid",
-            "required": true,
-            "generated": ""
-        },
-        "seed": {
-            "type": "bigint",
-            "required": true,
-            "generated": ""
-        },
-        "state": {
-            "type": "character varying(8)",
-            "required": true,
-            "generated": ""
-        },
-        "user_id": {
-            "type": "uuid",
-            "required": true,
-            "generated": ""
-        },
-        "revision": {
-            "type": "bigint",
-            "required": true,
-            "generated": ""
-        },
-        "created_at": {
-            "type": "timestamp with time zone",
-            "required": true,
-            "generated": ""
-        },
-        "days_count": {
-            "type": "smallint",
-            "required": true,
-            "generated": ""
-        },
-        "start_date": {
-            "type": "date",
-            "required": true,
-            "generated": ""
-        },
-        "updated_at": {
-            "type": "timestamp with time zone",
-            "required": true,
-            "generated": ""
-        },
-        "request_key": {
-            "type": "uuid",
-            "required": true,
-            "generated": ""
-        },
-        "request_hash": {
-            "type": "character(64)",
-            "required": true,
-            "generated": ""
-        },
-        "algorithm_version": {
-            "type": "character varying(24)",
-            "required": true,
-            "generated": ""
-        },
-        "restrictions_revision": {
-            "type": "bigint",
-            "required": true,
-            "generated": ""
-        }
-    },
-    "meal_types": {
-        "code": {
-            "type": "character varying(16)",
-            "required": true,
-            "generated": ""
-        },
-        "name": {
-            "type": "character varying(40)",
-            "required": true,
-            "generated": ""
-        },
-        "sort_order": {
-            "type": "smallint",
-            "required": true,
-            "generated": ""
-        }
-    },
-    "ingredients": {
-        "id": {
-            "type": "uuid",
-            "required": true,
-            "generated": ""
-        },
-        "code": {
-            "type": "character varying(64)",
-            "required": true,
-            "generated": ""
-        },
-        "name": {
-            "type": "character varying(160)",
-            "required": true,
-            "generated": ""
-        },
-        "active": {
-            "type": "boolean",
-            "required": true,
-            "generated": ""
-        },
-        "fat_100g": {
-            "type": "nutrition_amount",
-            "required": true,
-            "generated": ""
-        },
-        "kcal_100g": {
-            "type": "nutrition_amount",
-            "required": true,
-            "generated": ""
-        },
-        "carbs_100g": {
-            "type": "nutrition_amount",
-            "required": true,
-            "generated": ""
-        },
-        "updated_at": {
-            "type": "timestamp with time zone",
-            "required": true,
-            "generated": ""
-        },
-        "protein_100g": {
-            "type": "nutrition_amount",
-            "required": true,
-            "generated": ""
-        },
-        "nutrition_source": {
-            "type": "text",
-            "required": true,
-            "generated": ""
-        },
-        "allergen_reviewed": {
-            "type": "boolean",
-            "required": true,
-            "generated": ""
-        }
-    },
-    "recipe_steps": {
-        "step_no": {
-            "type": "integer",
-            "required": true,
-            "generated": ""
-        },
-        "instruction": {
-            "type": "text",
-            "required": true,
-            "generated": ""
-        },
-        "dish_version_id": {
-            "type": "uuid",
-            "required": true,
-            "generated": ""
-        }
-    },
-    "dish_versions": {
-        "id": {
-            "type": "uuid",
-            "required": true,
-            "generated": ""
-        },
-        "name": {
-            "type": "character varying(160)",
-            "required": true,
-            "generated": ""
-        },
-        "state": {
-            "type": "character varying(16)",
-            "required": true,
-            "generated": ""
-        },
-        "dish_id": {
-            "type": "uuid",
-            "required": true,
-            "generated": ""
-        },
-        "fat_100g": {
-            "type": "nutrition_amount",
-            "required": true,
-            "generated": ""
-        },
-        "image_alt": {
-            "type": "text",
-            "required": true,
-            "generated": ""
-        },
-        "kcal_100g": {
-            "type": "nutrition_amount",
-            "required": true,
-            "generated": ""
-        },
-        "carbs_100g": {
-            "type": "nutrition_amount",
-            "required": true,
-            "generated": ""
-        },
-        "difficulty": {
-            "type": "smallint",
-            "required": true,
-            "generated": ""
-        },
-        "image_path": {
-            "type": "text",
-            "required": true,
-            "generated": ""
-        },
-        "version_no": {
-            "type": "integer",
-            "required": true,
-            "generated": ""
-        },
-        "description": {
-            "type": "text",
-            "required": true,
-            "generated": ""
-        },
-        "yield_grams": {
-            "type": "positive_mass",
-            "required": true,
-            "generated": ""
-        },
-        "cook_minutes": {
-            "type": "integer",
-            "required": true,
-            "generated": ""
-        },
-        "image_source": {
-            "type": "text",
-            "required": true,
-            "generated": ""
-        },
-        "protein_100g": {
-            "type": "nutrition_amount",
-            "required": true,
-            "generated": ""
-        },
-        "published_at": {
-            "type": "timestamp with time zone",
-            "required": false,
-            "generated": ""
-        },
-        "image_license": {
-            "type": "text",
-            "required": true,
-            "generated": ""
-        },
-        "nutrition_basis": {
-            "type": "text",
-            "required": true,
-            "generated": ""
-        },
-        "default_portion_grams": {
-            "type": "positive_mass",
-            "required": true,
-            "generated": ""
-        }
-    },
-    "user_profiles": {
-        "name": {
-            "type": "character varying(80)",
-            "required": true,
-            "generated": ""
-        },
-        "user_id": {
-            "type": "uuid",
-            "required": true,
-            "generated": ""
-        },
-        "height_cm": {
-            "type": "numeric(5,1)",
-            "required": false,
-            "generated": ""
-        },
-        "weight_kg": {
-            "type": "numeric(6,2)",
-            "required": false,
-            "generated": ""
-        },
-        "updated_at": {
-            "type": "timestamp with time zone",
-            "required": true,
-            "generated": ""
-        },
-        "onboarding_completed": {
-            "type": "boolean",
-            "required": true,
-            "generated": ""
-        },
-        "restrictions_revision": {
-            "type": "bigint",
-            "required": true,
-            "generated": ""
-        }
-    },
-    "spring_session": {
-        "user_id": {
-            "type": "uuid",
-            "required": false,
-            "generated": "s"
-        },
-        "primary_id": {
-            "type": "character(36)",
-            "required": true,
-            "generated": ""
-        },
-        "session_id": {
-            "type": "character(36)",
-            "required": true,
-            "generated": ""
-        },
-        "expiry_time": {
-            "type": "bigint",
-            "required": true,
-            "generated": ""
-        },
-        "creation_time": {
-            "type": "bigint",
-            "required": true,
-            "generated": ""
-        },
-        "principal_name": {
-            "type": "character varying(100)",
-            "required": false,
-            "generated": ""
-        },
-        "last_access_time": {
-            "type": "bigint",
-            "required": true,
-            "generated": ""
-        },
-        "max_inactive_interval": {
-            "type": "integer",
-            "required": true,
-            "generated": ""
-        }
-    },
-    "user_allergens": {
-        "user_id": {
-            "type": "uuid",
-            "required": true,
-            "generated": ""
-        },
-        "allergen_id": {
-            "type": "uuid",
-            "required": true,
-            "generated": ""
-        }
-    },
-    "catalog_imports": {
-        "imported_at": {
-            "type": "timestamp with time zone",
-            "required": true,
-            "generated": ""
-        },
-        "content_hash": {
-            "type": "character(64)",
-            "required": true,
-            "generated": ""
-        },
-        "demonstration": {
-            "type": "boolean",
-            "required": true,
-            "generated": ""
-        }
-    },
-    "dish_meal_types": {
-        "meal_type": {
-            "type": "character varying(16)",
-            "required": true,
-            "generated": ""
-        },
-        "dish_version_id": {
-            "type": "uuid",
-            "required": true,
-            "generated": ""
-        }
-    },
-    "meal_plan_items": {
-        "id": {
-            "type": "uuid",
-            "required": true,
-            "generated": ""
-        },
-        "plan_id": {
-            "type": "uuid",
-            "required": true,
-            "generated": ""
-        },
-        "day_index": {
-            "type": "smallint",
-            "required": true,
-            "generated": ""
-        },
-        "meal_type": {
-            "type": "character varying(16)",
-            "required": true,
-            "generated": ""
-        },
-        "portion_grams": {
-            "type": "positive_mass",
-            "required": true,
-            "generated": ""
-        },
-        "dish_version_id": {
-            "type": "uuid",
-            "required": true,
-            "generated": ""
-        }
-    },
-    "dish_ingredients": {
-        "grams": {
-            "type": "positive_mass",
-            "required": true,
-            "generated": ""
-        },
-        "ingredient_id": {
-            "type": "uuid",
-            "required": true,
-            "generated": ""
-        },
-        "dish_version_id": {
-            "type": "uuid",
-            "required": true,
-            "generated": ""
-        }
-    },
-    "user_preferences": {
-        "tag_id": {
-            "type": "uuid",
-            "required": true,
-            "generated": ""
-        },
-        "user_id": {
-            "type": "uuid",
-            "required": true,
-            "generated": ""
-        }
-    },
-    "ingredient_prices": {
-        "id": {
-            "type": "uuid",
-            "required": true,
-            "generated": ""
-        },
-        "source": {
-            "type": "text",
-            "required": true,
-            "generated": ""
-        },
-        "currency": {
-            "type": "character(3)",
-            "required": true,
-            "generated": ""
-        },
-        "created_at": {
-            "type": "timestamp with time zone",
-            "required": true,
-            "generated": ""
-        },
-        "price_100g": {
-            "type": "money_amount",
-            "required": true,
-            "generated": ""
-        },
-        "effective_at": {
-            "type": "timestamp with time zone",
-            "required": true,
-            "generated": ""
-        },
-        "ingredient_id": {
-            "type": "uuid",
-            "required": true,
-            "generated": ""
-        }
-    },
-    "user_dish_reactions": {
-        "dish_id": {
-            "type": "uuid",
-            "required": true,
-            "generated": ""
-        },
-        "user_id": {
-            "type": "uuid",
-            "required": true,
-            "generated": ""
-        },
-        "reaction": {
-            "type": "character varying(8)",
-            "required": true,
-            "generated": ""
-        },
-        "updated_at": {
-            "type": "timestamp with time zone",
-            "required": true,
-            "generated": ""
-        }
-    },
-    "ingredient_allergens": {
-        "presence": {
-            "type": "character varying(16)",
-            "required": true,
-            "generated": ""
-        },
-        "allergen_id": {
-            "type": "uuid",
-            "required": true,
-            "generated": ""
-        },
-        "ingredient_id": {
-            "type": "uuid",
-            "required": true,
-            "generated": ""
-        }
-    },
-    "plan_item_ingredients": {
-        "item_id": {
-            "type": "uuid",
-            "required": true,
-            "generated": ""
-        },
-        "price_100g": {
-            "type": "money_amount",
-            "required": true,
-            "generated": ""
-        },
-        "price_source": {
-            "type": "text",
-            "required": true,
-            "generated": ""
-        },
-        "ingredient_id": {
-            "type": "uuid",
-            "required": true,
-            "generated": ""
-        },
-        "required_grams": {
-            "type": "positive_mass",
-            "required": true,
-            "generated": ""
-        },
-        "ingredient_name": {
-            "type": "character varying(160)",
-            "required": true,
-            "generated": ""
-        },
-        "price_effective_at": {
-            "type": "timestamp with time zone",
-            "required": true,
-            "generated": ""
-        }
-    },
-    "spring_session_attributes": {
-        "attribute_name": {
-            "type": "character varying(200)",
-            "required": true,
-            "generated": ""
-        },
-        "attribute_bytes": {
-            "type": "bytea",
-            "required": true,
-            "generated": ""
-        },
-        "session_primary_id": {
-            "type": "character(36)",
-            "required": true,
-            "generated": ""
-        }
-    },
-    "user_excluded_ingredients": {
-        "user_id": {
-            "type": "uuid",
-            "required": true,
-            "generated": ""
-        },
-        "ingredient_id": {
-            "type": "uuid",
-            "required": true,
-            "generated": ""
-        }
+    "category": {
+      "type": "character varying(32)",
+      "required": true,
+      "generated": ""
     }
+  },
+  "user_import_requests": {
+    "user_id": {"type": "uuid", "required": true, "generated": ""},
+    "request_key": {"type": "uuid", "required": true, "generated": ""},
+    "request_hash": {"type": "character varying(64)", "required": true, "generated": ""},
+    "report": {"type": "jsonb", "required": true, "generated": ""},
+    "created_at": {"type": "timestamp with time zone", "required": true, "generated": ""}
+  },
+  "catalog_state": {
+    "id": {"type": "bigint", "required": true, "generated": ""},
+    "catalog_revision": {"type": "bigint", "required": true, "generated": ""}
+  },
+  "users": {
+    "discovery_revision": {
+      "type": "bigint",
+      "required": true,
+      "generated": ""
+    },
+    "id": {
+      "type": "uuid",
+      "required": true,
+      "generated": ""
+    },
+    "role": {
+      "type": "character varying(16)",
+      "required": true,
+      "generated": ""
+    },
+    "login": {
+      "type": "character varying(32)",
+      "required": true,
+      "generated": ""
+    },
+    "created_at": {
+      "type": "timestamp with time zone",
+      "required": true,
+      "generated": ""
+    },
+    "password_hash": {
+      "type": "character varying(255)",
+      "required": true,
+      "generated": ""
+    }
+  },
+  "dishes": {
+    "primary_feed_type": {
+      "type": "character varying(16)",
+      "required": false,
+      "generated": ""
+    },
+    "discovery_key": {
+      "type": "bigint",
+      "required": true,
+      "generated": ""
+    },
+    "id": {
+      "type": "uuid",
+      "required": true,
+      "generated": ""
+    },
+    "code": {
+      "type": "character varying(64)",
+      "required": true,
+      "generated": ""
+    },
+    "active": {
+      "type": "boolean",
+      "required": true,
+      "generated": ""
+    },
+    "created_at": {
+      "type": "timestamp with time zone",
+      "required": true,
+      "generated": ""
+    }
+  },
+  "allergens": {
+    "id": {
+      "type": "uuid",
+      "required": true,
+      "generated": ""
+    },
+    "code": {
+      "type": "character varying(64)",
+      "required": true,
+      "generated": ""
+    },
+    "name": {
+      "type": "character varying(120)",
+      "required": true,
+      "generated": ""
+    }
+  },
+  "dish_tags": {
+    "tag_id": {
+      "type": "uuid",
+      "required": true,
+      "generated": ""
+    },
+    "dish_version_id": {
+      "type": "uuid",
+      "required": true,
+      "generated": ""
+    }
+  },
+  "favorites": {
+    "dish_id": {
+      "type": "uuid",
+      "required": true,
+      "generated": ""
+    },
+    "user_id": {
+      "type": "uuid",
+      "required": true,
+      "generated": ""
+    },
+    "created_at": {
+      "type": "timestamp with time zone",
+      "required": true,
+      "generated": ""
+    }
+  },
+  "meal_plans": {
+    "id": {
+      "type": "uuid",
+      "required": true,
+      "generated": ""
+    },
+    "seed": {
+      "type": "bigint",
+      "required": true,
+      "generated": ""
+    },
+    "state": {
+      "type": "character varying(8)",
+      "required": true,
+      "generated": ""
+    },
+    "user_id": {
+      "type": "uuid",
+      "required": true,
+      "generated": ""
+    },
+    "revision": {
+      "type": "bigint",
+      "required": true,
+      "generated": ""
+    },
+    "created_at": {
+      "type": "timestamp with time zone",
+      "required": true,
+      "generated": ""
+    },
+    "days_count": {
+      "type": "smallint",
+      "required": true,
+      "generated": ""
+    },
+    "start_date": {
+      "type": "date",
+      "required": true,
+      "generated": ""
+    },
+    "updated_at": {
+      "type": "timestamp with time zone",
+      "required": true,
+      "generated": ""
+    },
+    "request_key": {
+      "type": "uuid",
+      "required": true,
+      "generated": ""
+    },
+    "request_hash": {
+      "type": "character(64)",
+      "required": true,
+      "generated": ""
+    },
+    "algorithm_version": {
+      "type": "character varying(24)",
+      "required": true,
+      "generated": ""
+    },
+    "restrictions_revision": {
+      "type": "bigint",
+      "required": true,
+      "generated": ""
+    }
+  },
+  "meal_types": {
+    "code": {
+      "type": "character varying(16)",
+      "required": true,
+      "generated": ""
+    },
+    "name": {
+      "type": "character varying(40)",
+      "required": true,
+      "generated": ""
+    },
+    "sort_order": {
+      "type": "smallint",
+      "required": true,
+      "generated": ""
+    }
+  },
+  "ingredients": {
+    "id": {
+      "type": "uuid",
+      "required": true,
+      "generated": ""
+    },
+    "code": {
+      "type": "character varying(64)",
+      "required": true,
+      "generated": ""
+    },
+    "name": {
+      "type": "character varying(160)",
+      "required": true,
+      "generated": ""
+    },
+    "active": {
+      "type": "boolean",
+      "required": true,
+      "generated": ""
+    },
+    "fat_100g": {
+      "type": "nutrition_amount",
+      "required": true,
+      "generated": ""
+    },
+    "kcal_100g": {
+      "type": "nutrition_amount",
+      "required": true,
+      "generated": ""
+    },
+    "carbs_100g": {
+      "type": "nutrition_amount",
+      "required": true,
+      "generated": ""
+    },
+    "updated_at": {
+      "type": "timestamp with time zone",
+      "required": true,
+      "generated": ""
+    },
+    "protein_100g": {
+      "type": "nutrition_amount",
+      "required": true,
+      "generated": ""
+    },
+    "nutrition_source": {
+      "type": "text",
+      "required": true,
+      "generated": ""
+    },
+    "allergen_reviewed": {
+      "type": "boolean",
+      "required": true,
+      "generated": ""
+    }
+  },
+  "recipe_steps": {
+    "step_no": {
+      "type": "integer",
+      "required": true,
+      "generated": ""
+    },
+    "instruction": {
+      "type": "text",
+      "required": true,
+      "generated": ""
+    },
+    "dish_version_id": {
+      "type": "uuid",
+      "required": true,
+      "generated": ""
+    }
+  },
+  "dish_versions": {
+    "lock_version": {"type": "bigint", "required": true, "generated": ""},
+    "draft_primary_feed_type": {"type": "character varying(16)", "required": false, "generated": ""},
+    "id": {
+      "type": "uuid",
+      "required": true,
+      "generated": ""
+    },
+    "name": {
+      "type": "character varying(160)",
+      "required": true,
+      "generated": ""
+    },
+    "state": {
+      "type": "character varying(16)",
+      "required": true,
+      "generated": ""
+    },
+    "dish_id": {
+      "type": "uuid",
+      "required": true,
+      "generated": ""
+    },
+    "fat_100g": {
+      "type": "nutrition_amount",
+      "required": true,
+      "generated": ""
+    },
+    "image_alt": {
+      "type": "text",
+      "required": true,
+      "generated": ""
+    },
+    "kcal_100g": {
+      "type": "nutrition_amount",
+      "required": true,
+      "generated": ""
+    },
+    "carbs_100g": {
+      "type": "nutrition_amount",
+      "required": true,
+      "generated": ""
+    },
+    "difficulty": {
+      "type": "smallint",
+      "required": true,
+      "generated": ""
+    },
+    "image_path": {
+      "type": "text",
+      "required": true,
+      "generated": ""
+    },
+    "version_no": {
+      "type": "integer",
+      "required": true,
+      "generated": ""
+    },
+    "description": {
+      "type": "text",
+      "required": true,
+      "generated": ""
+    },
+    "yield_grams": {
+      "type": "positive_mass",
+      "required": true,
+      "generated": ""
+    },
+    "cook_minutes": {
+      "type": "integer",
+      "required": true,
+      "generated": ""
+    },
+    "image_source": {
+      "type": "text",
+      "required": true,
+      "generated": ""
+    },
+    "protein_100g": {
+      "type": "nutrition_amount",
+      "required": true,
+      "generated": ""
+    },
+    "published_at": {
+      "type": "timestamp with time zone",
+      "required": false,
+      "generated": ""
+    },
+    "image_license": {
+      "type": "text",
+      "required": true,
+      "generated": ""
+    },
+    "nutrition_basis": {
+      "type": "text",
+      "required": true,
+      "generated": ""
+    },
+    "default_portion_grams": {
+      "type": "positive_mass",
+      "required": true,
+      "generated": ""
+    }
+  },
+  "user_profiles": {
+    "name": {
+      "type": "character varying(80)",
+      "required": true,
+      "generated": ""
+    },
+    "user_id": {
+      "type": "uuid",
+      "required": true,
+      "generated": ""
+    },
+    "height_cm": {
+      "type": "numeric(5,1)",
+      "required": false,
+      "generated": ""
+    },
+    "weight_kg": {
+      "type": "numeric(6,2)",
+      "required": false,
+      "generated": ""
+    },
+    "updated_at": {
+      "type": "timestamp with time zone",
+      "required": true,
+      "generated": ""
+    },
+    "onboarding_completed": {
+      "type": "boolean",
+      "required": true,
+      "generated": ""
+    },
+    "restrictions_revision": {
+      "type": "bigint",
+      "required": true,
+      "generated": ""
+    }
+  },
+  "spring_session": {
+    "user_id": {
+      "type": "uuid",
+      "required": false,
+      "generated": "s"
+    },
+    "primary_id": {
+      "type": "character(36)",
+      "required": true,
+      "generated": ""
+    },
+    "session_id": {
+      "type": "character(36)",
+      "required": true,
+      "generated": ""
+    },
+    "expiry_time": {
+      "type": "bigint",
+      "required": true,
+      "generated": ""
+    },
+    "creation_time": {
+      "type": "bigint",
+      "required": true,
+      "generated": ""
+    },
+    "principal_name": {
+      "type": "character varying(100)",
+      "required": false,
+      "generated": ""
+    },
+    "last_access_time": {
+      "type": "bigint",
+      "required": true,
+      "generated": ""
+    },
+    "max_inactive_interval": {
+      "type": "integer",
+      "required": true,
+      "generated": ""
+    }
+  },
+  "user_allergens": {
+    "user_id": {
+      "type": "uuid",
+      "required": true,
+      "generated": ""
+    },
+    "allergen_id": {
+      "type": "uuid",
+      "required": true,
+      "generated": ""
+    }
+  },
+  "catalog_imports": {
+    "imported_at": {
+      "type": "timestamp with time zone",
+      "required": true,
+      "generated": ""
+    },
+    "content_hash": {
+      "type": "character(64)",
+      "required": true,
+      "generated": ""
+    },
+    "demonstration": {
+      "type": "boolean",
+      "required": true,
+      "generated": ""
+    }
+  },
+  "dish_meal_types": {
+    "meal_type": {
+      "type": "character varying(16)",
+      "required": true,
+      "generated": ""
+    },
+    "dish_version_id": {
+      "type": "uuid",
+      "required": true,
+      "generated": ""
+    }
+  },
+  "meal_plan_items": {
+    "id": {
+      "type": "uuid",
+      "required": true,
+      "generated": ""
+    },
+    "plan_id": {
+      "type": "uuid",
+      "required": true,
+      "generated": ""
+    },
+    "day_index": {
+      "type": "smallint",
+      "required": true,
+      "generated": ""
+    },
+    "meal_type": {
+      "type": "character varying(16)",
+      "required": true,
+      "generated": ""
+    },
+    "portion_grams": {
+      "type": "positive_mass",
+      "required": true,
+      "generated": ""
+    },
+    "dish_version_id": {
+      "type": "uuid",
+      "required": true,
+      "generated": ""
+    }
+  },
+  "dish_ingredients": {
+    "grams": {
+      "type": "positive_mass",
+      "required": true,
+      "generated": ""
+    },
+    "ingredient_id": {
+      "type": "uuid",
+      "required": true,
+      "generated": ""
+    },
+    "dish_version_id": {
+      "type": "uuid",
+      "required": true,
+      "generated": ""
+    }
+  },
+  "user_preferences": {
+    "tag_id": {
+      "type": "uuid",
+      "required": true,
+      "generated": ""
+    },
+    "user_id": {
+      "type": "uuid",
+      "required": true,
+      "generated": ""
+    }
+  },
+  "ingredient_prices": {
+    "id": {
+      "type": "uuid",
+      "required": true,
+      "generated": ""
+    },
+    "source": {
+      "type": "text",
+      "required": true,
+      "generated": ""
+    },
+    "currency": {
+      "type": "character(3)",
+      "required": true,
+      "generated": ""
+    },
+    "created_at": {
+      "type": "timestamp with time zone",
+      "required": true,
+      "generated": ""
+    },
+    "price_100g": {
+      "type": "money_amount",
+      "required": true,
+      "generated": ""
+    },
+    "effective_at": {
+      "type": "timestamp with time zone",
+      "required": true,
+      "generated": ""
+    },
+    "ingredient_id": {
+      "type": "uuid",
+      "required": true,
+      "generated": ""
+    }
+  },
+  "user_dish_reactions": {
+    "dish_id": {
+      "type": "uuid",
+      "required": true,
+      "generated": ""
+    },
+    "user_id": {
+      "type": "uuid",
+      "required": true,
+      "generated": ""
+    },
+    "reaction": {
+      "type": "character varying(8)",
+      "required": true,
+      "generated": ""
+    },
+    "updated_at": {
+      "type": "timestamp with time zone",
+      "required": true,
+      "generated": ""
+    }
+  },
+  "ingredient_allergens": {
+    "presence": {
+      "type": "character varying(16)",
+      "required": true,
+      "generated": ""
+    },
+    "allergen_id": {
+      "type": "uuid",
+      "required": true,
+      "generated": ""
+    },
+    "ingredient_id": {
+      "type": "uuid",
+      "required": true,
+      "generated": ""
+    }
+  },
+  "plan_item_ingredients": {
+    "item_id": {
+      "type": "uuid",
+      "required": true,
+      "generated": ""
+    },
+    "price_100g": {
+      "type": "money_amount",
+      "required": true,
+      "generated": ""
+    },
+    "price_source": {
+      "type": "text",
+      "required": true,
+      "generated": ""
+    },
+    "ingredient_id": {
+      "type": "uuid",
+      "required": true,
+      "generated": ""
+    },
+    "required_grams": {
+      "type": "positive_mass",
+      "required": true,
+      "generated": ""
+    },
+    "ingredient_name": {
+      "type": "character varying(160)",
+      "required": true,
+      "generated": ""
+    },
+    "price_effective_at": {
+      "type": "timestamp with time zone",
+      "required": true,
+      "generated": ""
+    }
+  },
+  "spring_session_attributes": {
+    "attribute_name": {
+      "type": "character varying(200)",
+      "required": true,
+      "generated": ""
+    },
+    "attribute_bytes": {
+      "type": "bytea",
+      "required": true,
+      "generated": ""
+    },
+    "session_primary_id": {
+      "type": "character(36)",
+      "required": true,
+      "generated": ""
+    }
+  },
+  "user_excluded_ingredients": {
+    "user_id": {
+      "type": "uuid",
+      "required": true,
+      "generated": ""
+    },
+    "ingredient_id": {
+      "type": "uuid",
+      "required": true,
+      "generated": ""
+    }
+  }
 }

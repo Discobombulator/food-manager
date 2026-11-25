@@ -1,0 +1,11 @@
+databaseChangeLog:
+  - include:
+      file: legacy.xml
+      relativeToChangelogFile: true
+  - changeSet:
+      id: catalog-diversity-tags
+      author: food-manager
+      changes:
+        - sqlFile:
+            path: catalog-diversity-tags.sql
+            relativeToChangelogFile: true

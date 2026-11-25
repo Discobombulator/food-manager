@@ -1,0 +1,1207 @@
+[
+  {
+    "code": "ref_lunch_fresh_cabbage_soup",
+    "catalogGroup": "catalog_soup",
+    "name": "Щи из свежей капусты",
+    "primaryFeedType": "LUNCH",
+    "card": "1.2а",
+    "cookMinutes": 45,
+    "difficulty": 2,
+    "ingredients": {
+      "ref_cabbage": 69,
+      "ref_potato": 35,
+      "carrot": 14,
+      "tomato": 15.7,
+      "onion": 7,
+      "oil": 6,
+      "water": 309
+    },
+    "yieldGrams": 350,
+    "steps": [
+      "Нашинкуйте капусту, нарежьте картофель и помидоры. Мелко нарежьте морковь и лук.",
+      "Припустите морковь и лук с маслом и частью отмеренной воды.",
+      "Доведите оставшуюся воду с капустой до кипения. Добавьте картофель, коренья и помидоры. Варите на слабом огне до мягкости овощей."
+    ]
+  },
+  {
+    "code": "ref_dinner_potato_carrot_mash",
+    "catalogGroup": "catalog_vegetable",
+    "name": "Картофельное пюре с морковью",
+    "primaryFeedType": "DINNER",
+    "card": "7.15",
+    "cookMinutes": 35,
+    "difficulty": 2,
+    "ingredients": {
+      "ref_potato": 142,
+      "ref_milk": 25,
+      "carrot": 39,
+      "ref_butter": 8,
+      "salt": 0.9
+    },
+    "yieldGrams": 200,
+    "steps": [
+      "Отварите картофель до мягкости и слейте отвар. Нарежьте морковь и припустите с половиной масла.",
+      "Разомните горячий картофель с морковью. Вмешайте горячее молоко, соль и оставшееся масло. Перемешайте и прогрейте."
+    ]
+  },
+  {
+    "code": "ref_dinner_braised_carrots",
+    "catalogGroup": "catalog_vegetable",
+    "name": "Морковь, припущенная со сливочным маслом",
+    "primaryFeedType": "DINNER",
+    "card": "7.14",
+    "cookMinutes": 25,
+    "difficulty": 2,
+    "ingredients": {
+      "carrot": 215,
+      "water": 40,
+      "salt": 0.5,
+      "ref_butter": 6
+    },
+    "yieldGrams": 200,
+    "steps": [
+      "Очистите морковь, промойте и нарежьте небольшими кубиками.",
+      "Добавьте воду, соль и масло. Припустите под крышкой на слабом огне до мягкости."
+    ]
+  },
+  {
+    "code": "ref_lunch_carrot_peas",
+    "catalogGroup": "catalog_vegetable",
+    "name": "Морковь, тушённая с зелёным горошком",
+    "primaryFeedType": "LUNCH",
+    "card": "7.11",
+    "cookMinutes": 30,
+    "difficulty": 2,
+    "ingredients": {
+      "carrot": 150,
+      "ref_peas": 50,
+      "water": 100,
+      "salt": 0.5,
+      "ref_butter": 3
+    },
+    "yieldGrams": 200,
+    "steps": [
+      "Нарежьте морковь и припустите в части отмеренной воды до мягкости. Горошек отделите от заливки.",
+      "Добавьте горошек, оставшуюся воду, соль и масло. Потушите и подавайте тёплым."
+    ]
+  },
+  {
+    "code": "ref_snack_green_peas_oil",
+    "catalogGroup": "catalog_legume",
+    "name": "Зелёный горошек с подсолнечным маслом",
+    "primaryFeedType": "SNACK",
+    "card": "8.16",
+    "cookMinutes": 5,
+    "difficulty": 0,
+    "ingredients": {
+      "ref_peas": 64,
+      "oil": 6
+    },
+    "yieldGrams": 70,
+    "steps": [
+      "Отделите горошек от консервной заливки. Отмерьте съедобную часть, добавьте масло и перемешайте перед подачей."
+    ]
+  },
+  {
+    "code": "ref_dinner_beets_white_sauce",
+    "catalogGroup": "catalog_vegetable",
+    "name": "Свёкла в молочном соусе",
+    "primaryFeedType": "DINNER",
+    "card": "7.18",
+    "cookMinutes": 55,
+    "difficulty": 2,
+    "ingredients": {
+      "ref_beet": 189,
+      "ref_milk": 41,
+      "ref_butter": 2,
+      "ref_flour": 2
+    },
+    "yieldGrams": 200,
+    "steps": [
+      "Отварите свёклу до мягкости, очистите и нарежьте.",
+      "Размешайте муку с растопленным маслом. Понемногу влейте молоко и прогрейте до загустения.",
+      "Перемешайте свёклу с соусом и потушите под крышкой на слабом огне."
+    ]
+  },
+  {
+    "code": "ref_dinner_braised_cabbage_butter",
+    "catalogGroup": "catalog_vegetable",
+    "name": "Белокочанная капуста, припущенная с маслом",
+    "primaryFeedType": "DINNER",
+    "card": "7.8",
+    "cookMinutes": 25,
+    "difficulty": 1,
+    "ingredients": {
+      "ref_cabbage": 213,
+      "ref_butter": 8,
+      "salt": 1
+    },
+    "yieldGrams": 200,
+    "steps": [
+      "Нашинкуйте подготовленную капусту небольшими кусочками.",
+      "Припустите под крышкой в небольшом количестве воды до мягкости.",
+      "Слейте лишнюю жидкость, добавьте соль и сливочное масло."
+    ]
+  },
+  {
+    "code": "ref_snack_carrot_apple_puree",
+    "catalogGroup": "catalog_vegetable",
+    "name": "Тёплое пюре из моркови и яблок",
+    "primaryFeedType": "SNACK",
+    "card": "7.22",
+    "cookMinutes": 25,
+    "difficulty": 1,
+    "ingredients": {
+      "carrot": 60,
+      "ref_apple_peeled": 73,
+      "water": 100
+    },
+    "yieldGrams": 200,
+    "steps": [
+      "Очистите морковь и яблоко, удалите сердцевину яблока. Мелко нарежьте.",
+      "Припустите морковь и яблоко с частью отмеренной воды до мягкости.",
+      "Измельчите до однородности, добавьте оставшуюся воду и прогрейте."
+    ]
+  },
+  {
+    "code": "ref_breakfast_steamed_cottage_souffle",
+    "catalogGroup": "catalog_dairy",
+    "name": "Паровое творожное суфле без сахара",
+    "primaryFeedType": "BREAKFAST",
+    "card": "5.46",
+    "cookMinutes": 55,
+    "difficulty": 2,
+    "ingredients": {
+      "ref_cottage_nonfat": 60,
+      "ref_flour": 6,
+      "ref_milk": 21,
+      "egg": 12,
+      "ref_butter": 1
+    },
+    "yieldGrams": 85,
+    "steps": [
+      "Протрите творог. Размешайте с желтком, молоком и мукой до однородности.",
+      "Взбейте белок и аккуратно вмешайте его в творожную массу. Переложите в форму, разровняйте и смажьте верх маслом.",
+      "Готовьте на пару 35–45 минут, пока масса не схватится."
+    ]
+  },
+  {
+    "code": "ref_snack_beet_caviar",
+    "catalogGroup": "catalog_vegetable",
+    "name": "Свекольная икра с луком",
+    "primaryFeedType": "SNACK",
+    "card": "8.9а",
+    "cookMinutes": 55,
+    "difficulty": 1,
+    "ingredients": {
+      "ref_beet": 54,
+      "onion": 12,
+      "oil": 5
+    },
+    "yieldGrams": 60,
+    "steps": [
+      "Отварите свёклу до мягкости, очистите и мелко измельчите.",
+      "Мелко нарежьте лук и пассируйте его в масле. Соедините со свёклой, прогрейте и остудите."
+    ]
+  },
+  {
+    "code": "ref_snack_apple_compote_unsweetened",
+    "catalogGroup": "catalog_fruit",
+    "name": "Яблочный компот без сахара",
+    "primaryFeedType": "SNACK",
+    "card": "11.5а",
+    "cookMinutes": 15,
+    "difficulty": 1,
+    "ingredients": {
+      "apple": 60,
+      "water": 150
+    },
+    "yieldGrams": 200,
+    "steps": [
+      "Промойте яблоки, удалите сердцевины и нарежьте небольшими дольками.",
+      "Залейте водой, доведите до кипения и варите 5–10 минут. Снимите с огня и дайте настояться."
+    ]
+  },
+  {
+    "code": "ref_dinner_vegetables_milk_sauce",
+    "catalogGroup": "catalog_vegetable",
+    "name": "Овощи в молочном соусе",
+    "primaryFeedType": "DINNER",
+    "card": "7.4",
+    "cookMinutes": 40,
+    "difficulty": 2,
+    "ingredients": {
+      "carrot": 48,
+      "ref_potato": 46,
+      "ref_peas": 22,
+      "ref_cabbage": 48,
+      "ref_milk": 75,
+      "ref_flour": 4,
+      "ref_butter": 4,
+      "salt": 1.2
+    },
+    "yieldGrams": 220,
+    "steps": [
+      "Нарежьте картофель кубиками, отварите и слейте воду. Горошек прогрейте отдельно и дайте жидкости стечь.",
+      "Мелко нарежьте морковь и капусту. Припустите до полуготовности в небольшом количестве воды.",
+      "Подсушите муку, разведите её молоком. Соедините овощи и горошек, добавьте соус, масло и соль. Тушите под крышкой ещё 5–10 минут."
+    ]
+  },
+  {
+    "code": "ref_lunch_oat_vegetable_soup",
+    "name": "Овсяный суп с овощами",
+    "catalogGroup": "catalog_soup",
+    "primaryFeedType": "LUNCH",
+    "card": "1.4а",
+    "cookMinutes": 50,
+    "difficulty": 1,
+    "ingredients": {
+      "ref_oats": 14,
+      "ref_potato": 35,
+      "carrot": 21,
+      "onion": 7,
+      "tomato": 15.7,
+      "oil": 2,
+      "salt": 0.3,
+      "water": 309
+    },
+    "yieldGrams": 350,
+    "steps": [
+      "Измельчите морковь, лук и томаты и припустите с отмеренным растительным маслом.",
+      "Варите хлопья в воде 20–30 минут. Добавьте картофель, овощи и соль. Доведите картофель до мягкости."
+    ]
+  },
+  {
+    "code": "ref_breakfast_baked_cheese_pasta",
+    "name": "Запечённый макаронник с сыром",
+    "catalogGroup": "catalog_grain",
+    "primaryFeedType": "BREAKFAST",
+    "card": "6.19",
+    "cookMinutes": 30,
+    "difficulty": 2,
+    "ingredients": {
+      "ref_pasta_dry": 60,
+      "water": 360,
+      "salt": 1.3,
+      "ref_butter": 6,
+      "ref_cheese": 21
+    },
+    "yieldGrams": 180,
+    "steps": [
+      "Отварите макароны в подсоленной воде и откиньте на сито. Перемешайте с маслом.",
+      "Натрите сыр, соедините с макаронами и запекайте при 200 °C до румяной корочки."
+    ]
+  },
+  {
+    "code": "ref_lunch_split_pea_potato_soup",
+    "name": "Картофельный суп с лущёным горохом",
+    "catalogGroup": "catalog_legume",
+    "primaryFeedType": "LUNCH",
+    "card": "1.16",
+    "cookMinutes": 300,
+    "difficulty": 2,
+    "ingredients": {
+      "carrot": 14,
+      "onion": 5,
+      "ref_butter": 6,
+      "ref_potato": 88,
+      "ref_split_peas": 28,
+      "water": 230,
+      "salt": 0.5
+    },
+    "yieldGrams": 350,
+    "steps": [
+      "Переберите и промойте горох. Замочите в части отмеренной воды на 3–4 часа.",
+      "Разварите горох. Добавьте картофель и морковь с луком, предварительно припущенные со сливочным маслом.",
+      "Влейте оставшуюся воду, посолите и варите до мягкости картофеля."
+    ]
+  },
+  {
+    "code": "ref_dinner_white_cabbage_tomato",
+    "name": "Тушёная капуста с томатным пюре",
+    "catalogGroup": "catalog_vegetable",
+    "primaryFeedType": "DINNER",
+    "card": "7.7а",
+    "cookMinutes": 35,
+    "difficulty": 1,
+    "ingredients": {
+      "ref_cabbage": 184,
+      "ref_tomato_puree": 8,
+      "carrot": 10,
+      "onion": 8,
+      "oil": 30,
+      "water": 150
+    },
+    "yieldGrams": 150,
+    "steps": [
+      "Мелко нарежьте морковь и лук и припустите с частью воды и масла.",
+      "Нашинкуйте капусту, тушите в оставшейся воде 10–15 минут. Добавьте овощи, томатное пюре и масло. Тушите до мягкости."
+    ]
+  },
+  {
+    "code": "ref_lunch_beetroot_soup_vegetarian",
+    "name": "Свекольник с картофелем",
+    "catalogGroup": "catalog_soup",
+    "primaryFeedType": "LUNCH",
+    "card": "1.12",
+    "cookMinutes": 60,
+    "difficulty": 2,
+    "ingredients": {
+      "ref_beet": 84,
+      "carrot": 24,
+      "ref_sugar": 4,
+      "onion": 7,
+      "ref_potato": 60,
+      "oil": 5,
+      "salt": 0.4,
+      "water": 290
+    },
+    "yieldGrams": 350,
+    "steps": [
+      "Отварите свёклу, очистите и нарежьте. Мелко нарежьте морковь и лук, припустите их с маслом.",
+      "В кипящей воде варите картофель 10–15 минут. Добавьте свёклу, морковь и лук.",
+      "В конце варки добавьте сахар и соль, прогрейте ещё несколько минут."
+    ]
+  },
+  {
+    "code": "ref_dinner_potato_sour_cream",
+    "name": "Картофель, запечённый в сметанном соусе",
+    "catalogGroup": "catalog_vegetable",
+    "primaryFeedType": "DINNER",
+    "card": "7.5а",
+    "cookMinutes": 45,
+    "difficulty": 2,
+    "ingredients": {
+      "ref_potato": 200,
+      "salt": 1.2,
+      "ref_flour": 6,
+      "ref_butter": 11,
+      "water": 55,
+      "ref_sour_cream": 34
+    },
+    "yieldGrams": 270,
+    "steps": [
+      "Отварите очищенный картофель в подсоленной воде, обсушите и нарежьте ломтиками.",
+      "Разведите подсушенную муку водой и сметаной. Переложите картофель в смазанную маслом форму, залейте соусом.",
+      "Добавьте оставшееся масло и запекайте при 200 °C до румяной корочки."
+    ]
+  },
+  {
+    "code": "ref_dinner_steamed_beef_meatballs",
+    "name": "Паровые тефтели из говядины",
+    "catalogGroup": "catalog_meat",
+    "primaryFeedType": "DINNER",
+    "card": "2.7",
+    "cookMinutes": 45,
+    "difficulty": 2,
+    "ingredients": {
+      "ref_beef": 70,
+      "ref_wheat_bread": 13,
+      "water": 20,
+      "onion": 33,
+      "salt": 0.9,
+      "ref_butter": 3
+    },
+    "yieldGrams": 100,
+    "steps": [
+      "Замочите пшеничный хлеб без корки. Мелко нарежьте лук, бланшируйте и припустите со сливочным маслом.",
+      "Измельчите говядину, смешайте с хлебом, луком и солью. Сформуйте небольшие шарики.",
+      "Готовьте тефтели на пару 20–25 минут до готовности."
+    ]
+  },
+  {
+    "code": "ref_lunch_rice_beef_pilaf",
+    "name": "Плов с отварной говядиной",
+    "catalogGroup": "catalog_meat",
+    "primaryFeedType": "LUNCH",
+    "card": "2.10а",
+    "cookMinutes": 95,
+    "difficulty": 2,
+    "ingredients": {
+      "ref_beef": 82,
+      "oil": 9,
+      "carrot": 14,
+      "onion": 9,
+      "salt": 1.4,
+      "rice": 65,
+      "water": 137
+    },
+    "yieldGrams": 250,
+    "steps": [
+      "Отварите говядину крупным куском до мягкости и нарежьте. Нарежьте морковь и лук и припустите их с маслом.",
+      "Соедините мясо, овощи и промытый рис. Посолите, залейте отмеренной водой и тушите под крышкой до готовности риса."
+    ]
+  },
+  {
+    "code": "ref_dinner_cod_meatballs",
+    "name": "Фрикадельки из трески",
+    "catalogGroup": "catalog_fish",
+    "primaryFeedType": "DINNER",
+    "card": "3.4",
+    "cookMinutes": 35,
+    "difficulty": 2,
+    "ingredients": {
+      "ref_cod": 77,
+      "ref_wheat_bread": 14,
+      "water": 18,
+      "egg": 9,
+      "salt": 0.4
+    },
+    "yieldGrams": 100,
+    "steps": [
+      "Проверьте, что в филе нет костей. Замочите хлеб в отмеренной воде.",
+      "Измельчите филе вместе с хлебом, добавьте яйцо и соль. Перемешайте и сформуйте фрикадельки.",
+      "Отварите фрикадельки при слабом кипении до готовности."
+    ]
+  },
+  {
+    "code": "ref_lunch_rice_pickle_soup",
+    "name": "Рассольник с рисом",
+    "catalogGroup": "catalog_soup",
+    "primaryFeedType": "LUNCH",
+    "card": "1.3б",
+    "cookMinutes": 45,
+    "difficulty": 2,
+    "ingredients": {
+      "water": 315,
+      "rice": 14,
+      "ref_potato": 36,
+      "carrot": 18,
+      "onion": 3.5,
+      "ref_pickled_cucumber": 21,
+      "salt": 0.3,
+      "oil": 3
+    },
+    "yieldGrams": 350,
+    "steps": [
+      "Промойте рис, отварите до полуготовности и слейте воду. Припустите лук и морковь с маслом.",
+      "Доведите отмеренную воду до кипения. Варите рис 10–15 минут, затем добавьте картофель и овощи.",
+      "Нарежьте огурцы соломкой и припустите. Добавьте их в суп, посолите и варите до мягкости картофеля."
+    ]
+  },
+  {
+    "code": "ref_lunch_beef_vegetable_stew",
+    "name": "Овощное рагу с отварной говядиной",
+    "catalogGroup": "catalog_meat",
+    "primaryFeedType": "LUNCH",
+    "card": "2.11",
+    "cookMinutes": 105,
+    "difficulty": 2,
+    "ingredients": {
+      "ref_beef": 81,
+      "onion": 9,
+      "carrot": 35,
+      "ref_butter": 8,
+      "ref_potato": 91,
+      "ref_peas": 18,
+      "tomato": 13,
+      "salt": 0.9,
+      "ref_flour": 4,
+      "water": 75
+    },
+    "yieldGrams": 230,
+    "steps": [
+      "Отварите говядину до мягкости и нарежьте. Мелко нарежьте лук и морковь, припустите их с маслом и частью воды.",
+      "Нарежьте картофель кубиками и отварите до полуготовности. Добавьте горошек, томаты, мясо и припущенные овощи.",
+      "Разведите подсушенную муку оставшейся водой. Залейте рагу соусом и тушите до мягкости овощей. Посолите перед окончанием приготовления."
+    ]
+  },
+  {
+    "code": "ref_dinner_boiled_beef_stroganoff",
+    "name": "Бефстроганов из отварной говядины",
+    "catalogGroup": "catalog_meat",
+    "primaryFeedType": "DINNER",
+    "card": "2.3",
+    "cookMinutes": 100,
+    "difficulty": 2,
+    "ingredients": {
+      "ref_beef": 89,
+      "salt": 0.9,
+      "carrot": 5,
+      "ref_milk": 45,
+      "ref_flour": 5,
+      "ref_sour_cream": 12,
+      "ref_butter": 4
+    },
+    "yieldGrams": 105,
+    "steps": [
+      "Отварите говядину, остудите и нарежьте тонкими полосками. Отдельно отварите и протрите морковь.",
+      "Разведите подсушенную муку молоком, прогрейте до загустения и вмешайте сметану.",
+      "Соедините мясо, морковь и соус, добавьте соль и масло. Томите при слабом кипении 10–15 минут."
+    ]
+  },
+  {
+    "code": "ref_dinner_beets_sour_cream",
+    "name": "Свёкла, тушённая в сметанном соусе",
+    "catalogGroup": "catalog_vegetable",
+    "primaryFeedType": "DINNER",
+    "card": "7.16",
+    "cookMinutes": 65,
+    "difficulty": 2,
+    "ingredients": {
+      "ref_beet": 179,
+      "ref_sour_cream": 10,
+      "ref_flour": 4,
+      "ref_butter": 4,
+      "water": 36
+    },
+    "yieldGrams": 200,
+    "steps": [
+      "Отварите свёклу в кожуре, очистите и нарежьте небольшими кубиками.",
+      "Разотрите подсушенную муку с маслом и разведите водой. Проварите 7–10 минут, добавьте сметану и доведите до кипения.",
+      "Перемешайте свёклу с соусом и тушите 10–15 минут."
+    ]
+  },
+  {
+    "code": "ref_breakfast_gouda_open_sandwich",
+    "name": "Открытый бутерброд с гаудой",
+    "catalogGroup": "catalog_sandwich",
+    "primaryFeedType": "BREAKFAST",
+    "sourceEdition": "school-1987",
+    "card": "3",
+    "page": 21,
+    "cookMinutes": 5,
+    "difficulty": 0,
+    "ingredients": {
+      "ref_cheese": 15,
+      "ref_butter": 5,
+      "ref_wheat_bread": 30
+    },
+    "yieldGrams": 50,
+    "steps": [
+      "Отрежьте ломтик пшеничного хлеба и распределите масло. Нарежьте гауду тонкими ломтиками и положите сверху."
+    ]
+  },
+  {
+    "code": "ref_snack_jam_open_sandwich",
+    "name": "Бутерброд с фруктовым джемом",
+    "catalogGroup": "catalog_sandwich",
+    "primaryFeedType": "SNACK",
+    "sourceEdition": "school-1987",
+    "card": "2",
+    "page": 21,
+    "cookMinutes": 5,
+    "difficulty": 0,
+    "ingredients": {
+      "ref_fruit_jam": 20,
+      "ref_butter": 5,
+      "ref_wheat_bread": 30
+    },
+    "yieldGrams": 55,
+    "steps": [
+      "Намажьте ломтик пшеничного хлеба сливочным маслом. Сверху распределите фруктовый джем."
+    ]
+  },
+  {
+    "code": "ref_snack_egg_open_sandwich",
+    "name": "Бутерброд с варёным яйцом",
+    "catalogGroup": "catalog_sandwich",
+    "primaryFeedType": "SNACK",
+    "sourceEdition": "school-1987",
+    "card": "4",
+    "page": 22,
+    "cookMinutes": 5,
+    "difficulty": 0,
+    "ingredients": {
+      "ref_egg_boiled": 20,
+      "ref_butter": 5,
+      "ref_wheat_bread": 30
+    },
+    "yieldGrams": 55,
+    "steps": [
+      "Смажьте пшеничный хлеб маслом. Нарежьте готовое варёное яйцо дольками и разложите по хлебу."
+    ]
+  },
+  {
+    "code": "ref_breakfast_egg_milk_curds",
+    "name": "Яичная кашка с молоком",
+    "catalogGroup": "catalog_egg",
+    "primaryFeedType": "BREAKFAST",
+    "sourceEdition": "school-1987",
+    "card": "170",
+    "page": 98,
+    "cookMinutes": 12,
+    "difficulty": 1,
+    "ingredients": {
+      "egg": 80,
+      "ref_milk": 40,
+      "ref_butter": 5
+    },
+    "yieldGrams": 105,
+    "steps": [
+      "Смешайте яйца с молоком до однородности. Добавьте масло и нагревайте на слабом огне, постоянно перемешивая.",
+      "Когда смесь загустеет и сырых участков не останется, снимите с плиты и подавайте."
+    ]
+  },
+  {
+    "code": "ref_breakfast_fried_egg_butter",
+    "name": "Яичница на сливочном масле",
+    "catalogGroup": "catalog_egg",
+    "primaryFeedType": "BREAKFAST",
+    "sourceEdition": "school-1987",
+    "card": "171",
+    "page": 99,
+    "cookMinutes": 8,
+    "difficulty": 1,
+    "ingredients": {
+      "egg": 40,
+      "ref_butter": 5
+    },
+    "yieldGrams": 40,
+    "steps": [
+      "Растопите масло на сковороде. Аккуратно разбейте яйцо, сохранив желток целым.",
+      "Жарьте на среднем огне до схватывания белка и загустения желтка."
+    ]
+  },
+  {
+    "code": "ref_breakfast_carrot_syrniki",
+    "name": "Сырники с морковью и сметаной",
+    "catalogGroup": "catalog_dairy",
+    "primaryFeedType": "BREAKFAST",
+    "sourceEdition": "school-1987",
+    "card": "183",
+    "page": 103,
+    "cookMinutes": 35,
+    "difficulty": 2,
+    "ingredients": {
+      "ref_cottage_nonfat": 70,
+      "carrot": 23,
+      "ref_butter": 1.5,
+      "ref_semolina": 3,
+      "egg": 4,
+      "ref_sugar": 8,
+      "ref_flour": 12,
+      "oil": 3,
+      "ref_sour_cream": 15
+    },
+    "yieldGrams": 115,
+    "steps": [
+      "Измельчите морковь, припустите со сливочным маслом и манкой, затем остудите.",
+      "Добавьте протёртый творог, яйцо, сахар и часть муки. Сформуйте сырники и обваляйте в оставшейся муке.",
+      "Подрумяньте на растительном масле с обеих сторон и доведите до готовности. Подавайте со сметаной."
+    ]
+  },
+  {
+    "code": "ref_snack_beet_oil_salad",
+    "name": "Салат из свёклы с растительным маслом",
+    "catalogGroup": "catalog_vegetable",
+    "primaryFeedType": "SNACK",
+    "card": "8.7",
+    "cookMinutes": 55,
+    "difficulty": 0,
+    "ingredients": {
+      "ref_beet": 66,
+      "oil": 5
+    },
+    "yieldGrams": 70,
+    "steps": [
+      "Отварите свёклу в кожуре до мягкости, остудите и очистите.",
+      "Нарежьте свёклу соломкой и заправьте растительным маслом перед подачей."
+    ]
+  },
+  {
+    "code": "ref_snack_tomato_dressed_salad",
+    "name": "Салат из свежих помидоров с заправкой",
+    "catalogGroup": "catalog_vegetable",
+    "primaryFeedType": "SNACK",
+    "card": "8.13",
+    "cookMinutes": 10,
+    "difficulty": 0,
+    "ingredients": {
+      "tomato": 61,
+      "salt": 0.2,
+      "oil": 5,
+      "ref_sugar": 0.5
+    },
+    "yieldGrams": 70,
+    "steps": [
+      "Вымойте помидоры, удалите плодоножки и нарежьте тонкими ломтиками.",
+      "Смешайте растительное масло с солью и сахаром. Полейте помидоры перед подачей."
+    ]
+  },
+  {
+    "code": "ref_breakfast_vermicelli_cheese",
+    "name": "Вермишель под тёртым сыром",
+    "catalogGroup": "catalog_grain",
+    "primaryFeedType": "BREAKFAST",
+    "card": "6.9",
+    "cookMinutes": 25,
+    "difficulty": 0,
+    "ingredients": {
+      "ref_pasta_dry": 36,
+      "water": 215,
+      "salt": 0.4,
+      "ref_cheese": 15.6,
+      "ref_butter": 4
+    },
+    "yieldGrams": 120,
+    "steps": [
+      "Отварите вермишель в подсоленной воде до готовности, откиньте на сито и заправьте сливочным маслом.",
+      "Выложите вермишель в форму, посыпьте тёртым сыром и прогрейте 5–10 минут при 200–220 °C."
+    ]
+  },
+  {
+    "code": "ref_lunch_steamed_beef_omelet_roll",
+    "name": "Паровой говяжий рулет с омлетом",
+    "catalogGroup": "catalog_meat",
+    "primaryFeedType": "LUNCH",
+    "card": "2.9",
+    "cookMinutes": 55,
+    "difficulty": 2,
+    "ingredients": {
+      "ref_beef": 73,
+      "ref_wheat_bread": 12,
+      "water": 16,
+      "salt": 0.8,
+      "egg": 8,
+      "ref_milk": 8,
+      "ref_butter": 3
+    },
+    "yieldGrams": 105,
+    "steps": [
+      "Приготовьте паровой омлет из яйца и молока, затем остудите.",
+      "Измельчите говядину, смешайте с размоченным и отжатым хлебом, солью и сливочным маслом.",
+      "Разложите фарш слоем 1,5–2 см, поместите омлет в середину и сверните рулет. Готовьте на пару примерно 20–25 минут до полной готовности."
+    ]
+  },
+  {
+    "code": "ref_lunch_steamed_beef_rice_sausages",
+    "name": "Паровые сардельки из говядины с рисом",
+    "catalogGroup": "catalog_meat",
+    "primaryFeedType": "LUNCH",
+    "card": "2.21",
+    "cookMinutes": 45,
+    "difficulty": 1,
+    "ingredients": {
+      "ref_beef": 90,
+      "rice": 4,
+      "water": 8,
+      "egg": 10,
+      "onion": 6,
+      "salt": 0.8
+    },
+    "yieldGrams": 100,
+    "steps": [
+      "Промойте и отварите рис. Измельчите говядину с луком.",
+      "Соедините фарш с рисом, яйцом и солью, вымешайте и сформуйте небольшие сардельки.",
+      "Готовьте на пару под крышкой до полной готовности."
+    ]
+  },
+  {
+    "code": "ref_lunch_steamed_beef_souffle",
+    "name": "Паровое суфле из говядины",
+    "catalogGroup": "catalog_meat",
+    "primaryFeedType": "LUNCH",
+    "card": "2.2",
+    "cookMinutes": 100,
+    "difficulty": 2,
+    "ingredients": {
+      "ref_beef": 74,
+      "salt": 0.8,
+      "ref_milk": 42,
+      "ref_flour": 4,
+      "egg": 18,
+      "ref_butter": 4,
+      "oil": 4
+    },
+    "yieldGrams": 100,
+    "steps": [
+      "Отварите говядину, остудите и мелко измельчите.",
+      "Сделайте белый соус из подсушенной муки, сливочного масла и молока. Добавьте его в говядину вместе с желтком и солью.",
+      "Аккуратно вмешайте взбитый белок. Переложите в смазанную маслом форму и готовьте на пару 25–30 минут, пока температура в центре не достигнет 85 °C."
+    ]
+  },
+  {
+    "code": "ref_breakfast_cottage_cheese_halushky",
+    "name": "Творожные галушки со сметаной",
+    "catalogGroup": "catalog_dairy",
+    "primaryFeedType": "BREAKFAST",
+    "sourceEdition": "school-1987",
+    "card": "181",
+    "page": 102,
+    "cookMinutes": 20,
+    "difficulty": 1,
+    "ingredients": {
+      "ref_cottage_nonfat": 50,
+      "egg": 10,
+      "ref_flour": 20,
+      "ref_sugar": 8,
+      "ref_sour_cream": 15
+    },
+    "yieldGrams": 115,
+    "steps": [
+      "Протрите творог и смешайте с яйцом, сахаром и половиной муки.",
+      "На присыпанной оставшейся мукой поверхности раскатайте тесто до толщины 4–5 мм и нарежьте небольшими квадратами.",
+      "Отварите галушки и подайте со сметаной."
+    ],
+    "sourceNote": "В адаптации используется нежирный творог вместо полужирного. Технология галушек продолжается на стр. 103."
+  },
+  {
+    "code": "ref_lunch_steamed_beef_meatballs",
+    "name": "Паровые фрикадельки из говядины",
+    "catalogGroup": "catalog_meat",
+    "primaryFeedType": "LUNCH",
+    "card": "2.5",
+    "cookMinutes": 30,
+    "difficulty": 1,
+    "ingredients": {
+      "ref_beef": 84,
+      "ref_wheat_bread": 14,
+      "water": 18,
+      "salt": 1
+    },
+    "yieldGrams": 100,
+    "steps": [
+      "Измельчите говядину и смешайте с размоченным пшеничным хлебом. Ещё раз пропустите через мясорубку, посолите и вымешайте.",
+      "Сформуйте 4–5 небольших фрикаделек на порцию и готовьте на пару 10–15 минут до полной готовности."
+    ]
+  },
+  {
+    "code": "ref_snack_split_pea_puree",
+    "name": "Гороховое пюре со сливочным маслом",
+    "catalogGroup": "catalog_legume",
+    "primaryFeedType": "SNACK",
+    "sourceEdition": "school-1987",
+    "card": "161",
+    "page": 94,
+    "cookMinutes": 75,
+    "difficulty": 0,
+    "ingredients": {
+      "ref_split_peas": 75,
+      "ref_butter": 10
+    },
+    "yieldGrams": 160,
+    "steps": [
+      "Промойте лущёный горох и отварите в воде до мягкости.",
+      "Слейте лишний отвар и протрите горох в пюре. Полейте растопленным сливочным маслом при подаче."
+    ]
+  },
+  {
+    "code": "ref_dinner_pea_potato_casserole",
+    "name": "Картофельно-гороховая запеканка со сметаной",
+    "catalogGroup": "catalog_legume",
+    "primaryFeedType": "DINNER",
+    "sourceEdition": "school-1987",
+    "card": "162",
+    "page": 94,
+    "cookMinutes": 95,
+    "difficulty": 1,
+    "ingredients": {
+      "ref_split_peas": 34,
+      "ref_potato": 75,
+      "onion": 14,
+      "oil": 7,
+      "egg": 7,
+      "ref_sour_cream": 18,
+      "ref_plain_breadcrumbs": 3
+    },
+    "yieldGrams": 165,
+    "steps": [
+      "Отварите горох и картофель до мягкости. Мелко нарежьте лук и пассеруйте в растительном масле.",
+      "Разомните тёплые горох, картофель и лук, затем вмешайте яйцо и переложите в форму.",
+      "Смажьте поверхность частью сметаны, посыпьте сухарями и запеките до готовности. Подайте с оставшейся сметаной."
+    ]
+  },
+  {
+    "code": "ref_breakfast_curd_semolina_casserole",
+    "name": "Творожная запеканка с манкой и сметаной",
+    "catalogGroup": "catalog_dairy",
+    "primaryFeedType": "BREAKFAST",
+    "sourceEdition": "school-1987",
+    "card": "188",
+    "page": 106,
+    "cookMinutes": 45,
+    "difficulty": 1,
+    "ingredients": {
+      "ref_cottage_nonfat": 93,
+      "ref_semolina": 7,
+      "water": 7,
+      "ref_sugar": 7,
+      "egg": 3,
+      "oil": 3,
+      "ref_plain_breadcrumbs": 3,
+      "ref_sour_cream": 18,
+      "salt": 0.93
+    },
+    "yieldGrams": 115,
+    "steps": [
+      "Заварите манную крупу водой и дайте ей остыть. Протрите творог, затем смешайте его с манкой, яйцом, сахаром и солью.",
+      "Смажьте форму маслом и посыпьте панировочными сухарями. Распределите творожную массу слоем 3–4 см и смажьте поверхность частью сметаны.",
+      "Запекайте 20–30 минут до румяной корочки. Нарежьте на порции и подайте с оставшейся сметаной."
+    ],
+    "sourceNote": "В адаптации используется нежирный творог. Соль рассчитана по общей норме сборника для запеканок: 10 г на килограмм творога."
+  },
+  {
+    "code": "ref_breakfast_curd_carrot_casserole",
+    "name": "Творожно-морковная запеканка со сметаной",
+    "catalogGroup": "catalog_dairy",
+    "primaryFeedType": "BREAKFAST",
+    "sourceEdition": "school-1987",
+    "card": "189",
+    "page": 106,
+    "cookMinutes": 50,
+    "difficulty": 1,
+    "ingredients": {
+      "ref_cottage_nonfat": 55,
+      "ref_semolina": 7,
+      "water": 7,
+      "egg": 4,
+      "ref_sugar": 7,
+      "carrot": 18,
+      "ref_milk": 18,
+      "oil": 3,
+      "ref_plain_breadcrumbs": 3,
+      "ref_sour_cream": 18,
+      "salt": 0.55
+    },
+    "yieldGrams": 115,
+    "steps": [
+      "Нашинкуйте морковь и потушите в молоке до мягкости. Заварите манку водой и остудите.",
+      "Смешайте протёртый творог с морковью, манкой, яйцом, сахаром и солью.",
+      "Смажьте форму маслом и посыпьте сухарями. Выложите творожную массу, смажьте частью сметаны и запеките до готовности. Подайте с оставшейся сметаной."
+    ],
+    "sourceNote": "В адаптации используется нежирный творог. Вода для манки и соль рассчитаны по нормам сборника для творожных запеканок."
+  },
+  {
+    "code": "ref_breakfast_bread_butter",
+    "name": "Пшеничный хлеб со сливочным маслом",
+    "catalogGroup": "catalog_sandwich",
+    "primaryFeedType": "BREAKFAST",
+    "sourceEdition": "school-1987",
+    "card": "1",
+    "page": 21,
+    "cookMinutes": 3,
+    "difficulty": 0,
+    "ingredients": {
+      "ref_butter": 10,
+      "ref_wheat_bread": 30
+    },
+    "yieldGrams": 40,
+    "steps": [
+      "Нарежьте пшеничный хлеб ломтиками. Намажьте ломтик сливочным маслом."
+    ]
+  },
+  {
+    "code": "ref_snack_cabbage_carrot_apple_salad",
+    "name": "Капустный салат с морковью и яблоком",
+    "catalogGroup": "catalog_vegetable",
+    "primaryFeedType": "SNACK",
+    "card": "8.11",
+    "cookMinutes": 15,
+    "difficulty": 0,
+    "ingredients": {
+      "ref_cabbage": 72,
+      "salt": 0.3,
+      "carrot": 10,
+      "ref_apple_peeled": 10,
+      "ref_sugar": 1,
+      "oil": 5
+    },
+    "yieldGrams": 70,
+    "steps": [
+      "Тонко нашинкуйте капусту, разотрите с солью и отожмите лишний сок.",
+      "Нарежьте или натрите морковь и очищенное яблоко. Соедините с капустой, добавьте сахар и растительное масло, перемешайте."
+    ],
+    "sourceNote": "В технологическом описании упоминается лимонная кислота без нормы закладки. В адаптации использованы ингредиенты из таблицы."
+  },
+  {
+    "code": "ref_lunch_cabbage_potato_borscht",
+    "name": "Овощной борщ с капустой и картофелем",
+    "catalogGroup": "catalog_soup",
+    "primaryFeedType": "LUNCH",
+    "card": "1.1",
+    "cookMinutes": 55,
+    "difficulty": 1,
+    "ingredients": {
+      "ref_beet": 56,
+      "ref_cabbage": 28,
+      "ref_potato": 28,
+      "carrot": 17.5,
+      "onion": 14,
+      "oil": 7,
+      "ref_sugar": 3.5,
+      "salt": 0.4,
+      "water": 280
+    },
+    "yieldGrams": 350,
+    "steps": [
+      "Мелко нарежьте лук и морковь и пассеруйте в растительном масле. Свёклу нарежьте и потушите отдельно до мягкости.",
+      "В кипящую воду положите нашинкованную капусту. Когда вода снова закипит, добавьте картофель и варите 10–15 минут.",
+      "Добавьте пассерованные овощи и свёклу. Доведите до готовности, за 5–10 минут до конца добавьте соль и сахар."
+    ]
+  },
+  {
+    "code": "ref_snack_carrot_apple_sour_cream_salad",
+    "name": "Морковный салат с яблоком и сметаной",
+    "catalogGroup": "catalog_vegetable",
+    "primaryFeedType": "SNACK",
+    "sourceEdition": "school-1987",
+    "card": "48",
+    "page": 37,
+    "cookMinutes": 10,
+    "difficulty": 0,
+    "ingredients": {
+      "carrot": 97.5,
+      "apple": 30,
+      "ref_sugar": 3,
+      "ref_sour_cream": 22.5
+    },
+    "yieldGrams": 150,
+    "steps": [
+      "Очистите морковь и натрите её или нарежьте тонкой соломкой.",
+      "Удалите сердцевину яблока и нарежьте его тонкими ломтиками. Смешайте с морковью и сахаром, заправьте сметаной."
+    ],
+    "sourceNote": "Количество ингредиентов пересчитано с нормативной закладки на 1 кг готового салата."
+  },
+  {
+    "code": "ref_breakfast_syrniki_jam",
+    "name": "Творожные сырники с джемом",
+    "catalogGroup": "catalog_dairy",
+    "primaryFeedType": "BREAKFAST",
+    "sourceEdition": "school-1987",
+    "card": "182",
+    "page": 103,
+    "cookMinutes": 25,
+    "difficulty": 1,
+    "ingredients": {
+      "ref_cottage_nonfat": 90,
+      "ref_flour": 13,
+      "egg": 3,
+      "ref_sugar": 10,
+      "oil": 3,
+      "ref_fruit_jam": 15,
+      "salt": 0.9
+    },
+    "yieldGrams": 115,
+    "steps": [
+      "Смешайте протёртый творог с яйцом, сахаром, солью и большей частью муки.",
+      "Сформуйте сырники, обваляйте в оставшейся муке и обжарьте с двух сторон. Доведите до готовности в духовке за 5–7 минут.",
+      "Подайте с фруктовым джемом."
+    ],
+    "sourceNote": "В адаптации используется нежирный творог и джем вместо варенья. Соль рассчитана по общей норме сборника."
+  },
+  {
+    "code": "ref_breakfast_baked_apple_curd",
+    "name": "Печёные яблоки с творожной начинкой",
+    "catalogGroup": "catalog_fruit",
+    "primaryFeedType": "BREAKFAST",
+    "sourceEdition": "school-1987",
+    "card": "346",
+    "page": 191,
+    "cookMinutes": 35,
+    "difficulty": 1,
+    "ingredients": {
+      "ref_apple_peeled": 70,
+      "ref_cottage_nonfat": 65,
+      "egg": 8,
+      "ref_sugar": 15
+    },
+    "yieldGrams": 120,
+    "steps": [
+      "Очистите яблоко, разрежьте пополам и удалите сердцевину.",
+      "Смешайте протёртый творог с яйцом и сахаром. Наполните половинки начинкой, положите в слегка смоченную водой форму и запеките до мягкости яблок и полной готовности начинки."
+    ],
+    "sourceNote": "Использован выход запечённых яблок без соуса. В начинке нежирный творог."
+  },
+  {
+    "code": "ref_snack_baked_apple_sugar",
+    "name": "Печёное яблоко с сахаром",
+    "catalogGroup": "catalog_fruit",
+    "primaryFeedType": "SNACK",
+    "sourceEdition": "school-1987",
+    "card": "345",
+    "page": 191,
+    "cookMinutes": 25,
+    "difficulty": 0,
+    "ingredients": {
+      "apple": 69,
+      "ref_sugar": 20
+    },
+    "yieldGrams": 75,
+    "steps": [
+      "Вымойте яблоко и удалите сердцевину, оставив кожицу. Наполните углубление половиной сахара.",
+      "Положите яблоко в форму с небольшим количеством воды и запекайте 15–20 минут до мягкости. Измельчите оставшийся сахар в пудру и посыпьте яблоко перед подачей."
+    ]
+  },
+  {
+    "code": "ref_snack_fresh_sliced_tomato",
+    "name": "Свежие помидоры ломтиками",
+    "catalogGroup": "catalog_vegetable",
+    "primaryFeedType": "SNACK",
+    "card": "8.1",
+    "cookMinutes": 5,
+    "difficulty": 0,
+    "ingredients": {
+      "tomato": 70
+    },
+    "yieldGrams": 70,
+    "steps": [
+      "Вымойте помидоры и нарежьте ломтиками. Подайте свежими."
+    ]
+  },
+  {
+    "code": "ref_dinner_butter_vermicelli",
+    "name": "Отварная вермишель со сливочным маслом",
+    "catalogGroup": "catalog_grain",
+    "primaryFeedType": "DINNER",
+    "card": "6.8а",
+    "cookMinutes": 18,
+    "difficulty": 0,
+    "ingredients": {
+      "ref_pasta_dry": 65,
+      "water": 390,
+      "salt": 0.5,
+      "ref_butter": 5
+    },
+    "yieldGrams": 190,
+    "steps": [
+      "Доведите подсоленную воду до кипения. Засыпьте вермишель и варите до готовности.",
+      "Откиньте вермишель на дуршлаг, затем перемешайте со сливочным маслом и подайте горячей."
+    ],
+    "replacesReference": "ref_meal_vegetables_8"
+  },
+  {
+    "code": "ref_breakfast_hard_boiled_egg",
+    "name": "Яйцо вкрутую",
+    "catalogGroup": "catalog_egg",
+    "primaryFeedType": "BREAKFAST",
+    "sourceEdition": "school-1987",
+    "card": "169",
+    "page": 98,
+    "cookMinutes": 15,
+    "difficulty": 0,
+    "ingredients": {
+      "egg": 40
+    },
+    "yieldGrams": 40,
+    "steps": [
+      "Опустите яйцо в кипящую воду и варите 8–10 минут после повторного закипания, до плотного желтка.",
+      "Переложите яйцо в холодную воду, затем очистите и подайте."
+    ],
+    "sourceNote": "В сборнике выход указан в штуках. Масса съедобной части 40 г взята из технологической карты № 4.1 МР 2.4.0162-19.",
+    "replacesReference": "ref_breakfast_rice_mixed"
+  },
+  {
+    "code": "ref_lunch_pan_fried_cabbage_egg",
+    "name": "Жареная капуста с яйцом",
+    "catalogGroup": "catalog_vegetable",
+    "primaryFeedType": "LUNCH",
+    "sourceEdition": "school-1987",
+    "card": "128",
+    "page": 73,
+    "cookMinutes": 20,
+    "difficulty": 1,
+    "ingredients": {
+      "ref_cabbage": 200,
+      "ref_butter": 6,
+      "egg": 20
+    },
+    "yieldGrams": 170,
+    "steps": [
+      "Разогрейте духовку и поставьте воду кипятиться. Нарежьте капусту небольшими квадратами и отварите 5–10 минут. Откиньте на дуршлаг.",
+      "Обжарьте капусту в сливочном масле в форме или сковороде для духовки. Залейте взбитым яйцом и доведите в духовке до полного схватывания яйца, примерно 3–5 минут."
+    ],
+    "sourceNote": "Выбран вариант с белокочанной капустой и яйцом. Способ приготовления описан на стр. 74.",
+    "replacesReference": "ref_meal_cheese_omelet_5"
+  }
+]

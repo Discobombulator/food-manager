@@ -1,1 +1,24 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="800" height="560" viewBox="0 0 800 560"><rect width="800" height="560" fill="#f3d59c"/><ellipse cx="400" cy="310" rx="226" ry="162" fill="#283b2b" opacity=".08"/><circle cx="400" cy="268" r="194" fill="#faf7ee"/><circle cx="400" cy="268" r="158" fill="#e6dfca"/><path d="M264 240q145-130 273 0l-15 91q-135 83-250-9Z" fill="#b8834d"/><g fill="#658b45"><ellipse cx="328" cy="210" rx="57" ry="27" transform="rotate(-30 328 210)"/><ellipse cx="454" cy="292" rx="72" ry="33" transform="rotate(30 454 292)"/><ellipse cx="337" cy="315" rx="48" ry="22"/></g><g fill="#c86f52"><circle cx="457" cy="199" r="29"/><circle cx="365" cy="267" r="24"/><circle cx="500" cy="251" r="19"/></g><g fill="#f5db89"><circle cx="320" cy="266" r="12"/><circle cx="402" cy="204" r="10"/><circle cx="419" cy="340" r="13"/></g><path d="M632 133v277m-14-277v65q14 30 28 0v-65M163 133v277" stroke="#faf7ee" stroke-width="10" stroke-linecap="round" fill="none"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="560" viewBox="0 0 800 560">
+    <rect width="800" height="560" fill="#f3d59c"/>
+    <ellipse cx="400" cy="310" rx="226" ry="162" fill="#283b2b" opacity=".08"/>
+    <circle cx="400" cy="268" r="194" fill="#faf7ee"/>
+    <circle cx="400" cy="268" r="158" fill="#e6dfca"/>
+    <path d="M264 240q145-130 273 0l-15 91q-135 83-250-9Z" fill="#b8834d"/>
+    <g fill="#658b45">
+        <ellipse cx="328" cy="210" rx="57" ry="27" transform="rotate(-30 328 210)"/>
+        <ellipse cx="454" cy="292" rx="72" ry="33" transform="rotate(30 454 292)"/>
+        <ellipse cx="337" cy="315" rx="48" ry="22"/>
+    </g>
+    <g fill="#c86f52">
+        <circle cx="457" cy="199" r="29"/>
+        <circle cx="365" cy="267" r="24"/>
+        <circle cx="500" cy="251" r="19"/>
+    </g>
+    <g fill="#f5db89">
+        <circle cx="320" cy="266" r="12"/>
+        <circle cx="402" cy="204" r="10"/>
+        <circle cx="419" cy="340" r="13"/>
+    </g>
+    <path d="M632 133v277m-14-277v65q14 30 28 0v-65M163 133v277" stroke="#faf7ee" stroke-width="10"
+          stroke-linecap="round" fill="none"/>
+</svg>

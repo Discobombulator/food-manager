@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Наполнение каталога · По вкусу</title>
+    <link rel="stylesheet" href="/page-assets/account.css">
+</head>
+<body>
+<main class="collection-page">
+    <a href="/admin/dishes">К списку блюд</a>
+    <h1>Наполнение каталога</h1>
+    <p th:text="|Активных опубликованных блюд: ${coverage.count()} из ${coverage.target()}|"></p>
+    <p th:if="${coverage.missingCategory() > 0}" th:text="|Без основной категории: ${coverage.missingCategory()}|"></p>
+    <section th:each="category : ${coverage.categories()}">
+        <h2 th:switch="${category.type().name()}">
+            <span th:case="'BREAKFAST'">Завтраки</span>
+            <span th:case="'LUNCH'">Обеды</span>
+            <span th:case="'SNACK'">Перекусы</span>
+            <span th:case="'DINNER'">Ужины</span>
+        </h2>
+        <ul>
+            <li th:text="|Блюд: ${category.count()}. Нужно добавить: ${category.missingDishes()}|"></li>
+            <li th:text="|Сложность 0–1: ${category.easy()}, минимум 15|"></li>
+            <li th:text="|До 20 минут: ${category.quick()}, минимум 15|"></li>
+            <li th:text="|Групп с пятью или более блюдами: ${category.groupsWithFive()}, минимум 5|"></li>
+            <li th:if="${category.missingGroup() > 0}" th:text="|Без единственной основной группы: ${category.missingGroup()}|"></li>
+        </ul>
+        <p th:if="${category.shareLimitExceeded()}">Одна или несколько групп занимают больше 30% категории.</p>
+        <ul th:unless="${category.groups().isEmpty()}">
+            <li th:each="group : ${category.groups()}" th:text="|${group.name()} · ${group.count()}|"></li>
+        </ul>
+    </section>
+</main>
+</body>
+</html>

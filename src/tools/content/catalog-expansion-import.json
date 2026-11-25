@@ -1,0 +1,3338 @@
+{
+  "schemaVersion": 2,
+  "demonstration": true,
+  "replaceActive": false,
+  "ingredients": [
+    {
+      "code": "water",
+      "name": "Вода питьевая",
+      "kcal": 0,
+      "protein": 0,
+      "fat": 0,
+      "carbs": 0,
+      "source": "USDA FoodData Central SR Legacy, FDC 174158: Water, bottled, generic; basis: 100 g edible input in the stated raw/prepared condition. https://fdc.nal.usda.gov/food-details/174158/nutrients ; carbohydrate is USDA total carbohydrate, including fibre. Нормализованная аллергенная группа по указанному составу; следы конкретного производителя требуют проверки упаковки.",
+      "allergenReviewed": true,
+      "allergens": {},
+      "price100g": 0,
+      "priceEffectiveAt": "2026-11-12T10:50:00Z",
+      "priceSource": "Стоимость водопроводной воды намеренно исключена из бюджета; это не отсутствующая цена и не цена бутилированной воды."
+    },
+    {
+      "code": "salt",
+      "name": "Соль поваренная",
+      "kcal": 0,
+      "protein": 0,
+      "fat": 0,
+      "carbs": 0,
+      "source": "USDA FoodData Central SR Legacy, FDC 173468: Salt, table; basis: 100 g edible input in the stated raw/prepared condition. https://fdc.nal.usda.gov/food-details/173468/nutrients ; carbohydrate is USDA total carbohydrate, including fibre. Нормализованная аллергенная группа по указанному составу; следы конкретного производителя требуют проверки упаковки.",
+      "allergenReviewed": true,
+      "allergens": {},
+      "price100g": 1.754,
+      "priceEffectiveAt": "2026-11-12T10:50:00Z",
+      "priceSource": "Справочный ориентир: договор 143/44 от 02.02.2026, стр. 14, поз. 50: Соль пищевая, 17.54 RUB/кг. Не текущая розничная цена. RUB/кг ÷ 10; без поправки на очистку, заливку, фасовку и отходы. Цена относится к товарной категории; КБЖУ — отдельный справочник USDA, конкретная марка/жирность не подтверждаются ценой. https://mdoy.pro/pict/ds_121/%D0%9D%D0%BE%D0%B2%D0%B0%D1%8F%20%D0%BF%D0%B0%D0%BF%D0%BA%D0%B0%2025-26/%D0%BD%D0%BE%D0%B2%D0%B0%D1%8F%20%D0%BF%D0%B0%D0%BF%D0%BA%D0%B0/%D0%94%D0%A1%2093%20%D0%B4%D0%BE%D0%B3.%20143-44%20%281%29.pdf"
+    },
+    {
+      "code": "ref_milk",
+      "name": "Молоко цельное, справочная жирность 3,25%",
+      "kcal": 61,
+      "protein": 3.15,
+      "fat": 3.27,
+      "carbs": 4.78,
+      "source": "USDA FoodData Central SR Legacy, FDC 172217: Milk, whole, 3.25% milkfat, without added vitamin A and vitamin D; basis: 100 g edible input in the stated raw/prepared condition. https://fdc.nal.usda.gov/food-details/172217/nutrients ; carbohydrate is USDA total carbohydrate, including fibre. Нормализованная аллергенная группа по указанному составу; следы конкретного производителя требуют проверки упаковки.",
+      "allergenReviewed": true,
+      "allergens": {
+        "MILK": "CONTAINS"
+      },
+      "price100g": 8.29,
+      "priceEffectiveAt": "2026-11-12T10:50:00Z",
+      "priceSource": "Справочный ориентир: договор 143/44 от 02.02.2026, стр. 13, поз. 30: Молоко питьевое, 82.90 RUB/кг. Не текущая розничная цена. RUB/кг ÷ 10; без поправки на очистку, заливку, фасовку и отходы. Цена относится к товарной категории; КБЖУ — отдельный справочник USDA, конкретная марка/жирность не подтверждаются ценой. https://mdoy.pro/pict/ds_121/%D0%9D%D0%BE%D0%B2%D0%B0%D1%8F%20%D0%BF%D0%B0%D0%BF%D0%BA%D0%B0%2025-26/%D0%BD%D0%BE%D0%B2%D0%B0%D1%8F%20%D0%BF%D0%B0%D0%BF%D0%BA%D0%B0/%D0%94%D0%A1%2093%20%D0%B4%D0%BE%D0%B3.%20143-44%20%281%29.pdf"
+    },
+    {
+      "code": "ref_butter",
+      "name": "Масло сливочное без соли, справочная жирность 81%",
+      "kcal": 717,
+      "protein": 0.85,
+      "fat": 81.11,
+      "carbs": 0.06,
+      "source": "USDA FoodData Central SR Legacy, FDC 173430: Butter, without salt; basis: 100 g edible input in the stated raw/prepared condition. https://fdc.nal.usda.gov/food-details/173430/nutrients ; carbohydrate is USDA total carbohydrate, including fibre. Нормализованная аллергенная группа по указанному составу; следы конкретного производителя требуют проверки упаковки.",
+      "allergenReviewed": true,
+      "allergens": {
+        "MILK": "CONTAINS"
+      },
+      "price100g": 89.784,
+      "priceEffectiveAt": "2026-11-12T10:50:00Z",
+      "priceSource": "Справочный ориентир: договор 143/44 от 02.02.2026, стр. 13, поз. 29: Масло сливочное, 897.84 RUB/кг. Не текущая розничная цена. RUB/кг ÷ 10; без поправки на очистку, заливку, фасовку и отходы. Цена относится к товарной категории; КБЖУ — отдельный справочник USDA, конкретная марка/жирность не подтверждаются ценой. https://mdoy.pro/pict/ds_121/%D0%9D%D0%BE%D0%B2%D0%B0%D1%8F%20%D0%BF%D0%B0%D0%BF%D0%BA%D0%B0%2025-26/%D0%BD%D0%BE%D0%B2%D0%B0%D1%8F%20%D0%BF%D0%B0%D0%BF%D0%BA%D0%B0/%D0%94%D0%A1%2093%20%D0%B4%D0%BE%D0%B3.%20143-44%20%281%29.pdf"
+    },
+    {
+      "code": "oil",
+      "name": "Масло подсолнечное рафинированное",
+      "kcal": 884,
+      "protein": 0,
+      "fat": 100,
+      "carbs": 0,
+      "source": "USDA FoodData Central SR Legacy, FDC 171025: Oil, sunflower, linoleic, (approx. 65%); basis: 100 g edible input in the stated raw/prepared condition. https://fdc.nal.usda.gov/food-details/171025/nutrients ; carbohydrate is USDA total carbohydrate, including fibre. Нормализованная аллергенная группа по указанному составу; следы конкретного производителя требуют проверки упаковки.",
+      "allergenReviewed": true,
+      "allergens": {},
+      "price100g": 19.8228,
+      "priceEffectiveAt": "2026-11-12T10:50:00Z",
+      "priceSource": "Справочный ориентир: договор 143/44 от 02.02.2026, стр. 13, поз. 28: Масло подсолнечное рафинированное, 182.37 RUB/л. Не текущая розничная цена. RUB/л ÷ 9,2. Редакционное допущение плотности масла 0,92 г/мл; фактическую массу упаковки проверить. Цена относится к товарной категории; КБЖУ — отдельный справочник USDA, конкретная марка/жирность не подтверждаются ценой. https://mdoy.pro/pict/ds_121/%D0%9D%D0%BE%D0%B2%D0%B0%D1%8F%20%D0%BF%D0%B0%D0%BF%D0%BA%D0%B0%2025-26/%D0%BD%D0%BE%D0%B2%D0%B0%D1%8F%20%D0%BF%D0%B0%D0%BF%D0%BA%D0%B0/%D0%94%D0%A1%2093%20%D0%B4%D0%BE%D0%B3.%20143-44%20%281%29.pdf"
+    },
+    {
+      "code": "ref_cheese",
+      "name": "Сыр гауда",
+      "kcal": 356,
+      "protein": 24.94,
+      "fat": 27.44,
+      "carbs": 2.22,
+      "source": "USDA FoodData Central SR Legacy, FDC 171241: Cheese, gouda; basis: 100 g edible input in the stated raw/prepared condition. https://fdc.nal.usda.gov/food-details/171241/nutrients ; carbohydrate is USDA total carbohydrate, including fibre. Нормализованная аллергенная группа по указанному составу; следы конкретного производителя требуют проверки упаковки.",
+      "allergenReviewed": true,
+      "allergens": {
+        "MILK": "CONTAINS"
+      },
+      "price100g": 79.263,
+      "priceEffectiveAt": "2026-11-12T10:50:00Z",
+      "priceSource": "Справочный ориентир: договор 143/44 от 02.02.2026, стр. 14, поз. 52: Сыры полутвердые, 792.63 RUB/кг. Не текущая розничная цена. RUB/кг ÷ 10; без поправки на очистку, заливку, фасовку и отходы. Цена относится к товарной категории; КБЖУ — отдельный справочник USDA, конкретная марка/жирность не подтверждаются ценой. https://mdoy.pro/pict/ds_121/%D0%9D%D0%BE%D0%B2%D0%B0%D1%8F%20%D0%BF%D0%B0%D0%BF%D0%BA%D0%B0%2025-26/%D0%BD%D0%BE%D0%B2%D0%B0%D1%8F%20%D0%BF%D0%B0%D0%BF%D0%BA%D0%B0/%D0%94%D0%A1%2093%20%D0%B4%D0%BE%D0%B3.%20143-44%20%281%29.pdf"
+    },
+    {
+      "code": "ref_flour",
+      "name": "Мука пшеничная универсальная",
+      "kcal": 364,
+      "protein": 10.33,
+      "fat": 0.98,
+      "carbs": 76.31,
+      "source": "USDA FoodData Central SR Legacy, FDC 168936: Wheat flour, white, all-purpose, enriched, unbleached; basis: 100 g edible input in the stated raw/prepared condition. https://fdc.nal.usda.gov/food-details/168936/nutrients ; carbohydrate is USDA total carbohydrate, including fibre. Нормализованная аллергенная группа по указанному составу; следы конкретного производителя требуют проверки упаковки.",
+      "allergenReviewed": true,
+      "allergens": {
+        "GLUTEN": "CONTAINS"
+      },
+      "price100g": 4.419,
+      "priceEffectiveAt": "2026-11-12T10:50:00Z",
+      "priceSource": "Справочный ориентир: договор 143/44 от 02.02.2026, стр. 14, поз. 34: Мука пшеничная, 44.19 RUB/кг. Не текущая розничная цена. RUB/кг ÷ 10; без поправки на очистку, заливку, фасовку и отходы. Цена относится к товарной категории; КБЖУ — отдельный справочник USDA, конкретная марка/жирность не подтверждаются ценой. https://mdoy.pro/pict/ds_121/%D0%9D%D0%BE%D0%B2%D0%B0%D1%8F%20%D0%BF%D0%B0%D0%BF%D0%BA%D0%B0%2025-26/%D0%BD%D0%BE%D0%B2%D0%B0%D1%8F%20%D0%BF%D0%B0%D0%BF%D0%BA%D0%B0/%D0%94%D0%A1%2093%20%D0%B4%D0%BE%D0%B3.%20143-44%20%281%29.pdf"
+    },
+    {
+      "code": "egg",
+      "name": "Яйцо куриное, съедобная часть без скорлупы",
+      "kcal": 143,
+      "protein": 12.56,
+      "fat": 9.51,
+      "carbs": 0.72,
+      "source": "USDA FoodData Central SR Legacy, FDC 171287: Egg, whole, raw, fresh; basis: 100 g edible input in the stated raw/prepared condition. https://fdc.nal.usda.gov/food-details/171287/nutrients ; carbohydrate is USDA total carbohydrate, including fibre. Нормализованная аллергенная группа по указанному составу; следы конкретного производителя требуют проверки упаковки.",
+      "allergenReviewed": true,
+      "allergens": {
+        "EGGS": "CONTAINS"
+      },
+      "price100g": 25.5,
+      "priceEffectiveAt": "2026-11-12T10:50:00Z",
+      "priceSource": "Справочный ориентир: договор 143/44 от 02.02.2026, стр. 15, поз. 63: Яйца куриные в скорлупе свежие, 12.75 RUB/шт. Не текущая розничная цена. RUB/шт × 2. Допущение съедобной массы яйца 50 г для расчёта; цена не учитывает различия категорий и скорлупу. Цена относится к товарной категории; КБЖУ — отдельный справочник USDA, конкретная марка/жирность не подтверждаются ценой. https://mdoy.pro/pict/ds_121/%D0%9D%D0%BE%D0%B2%D0%B0%D1%8F%20%D0%BF%D0%B0%D0%BF%D0%BA%D0%B0%2025-26/%D0%BD%D0%BE%D0%B2%D0%B0%D1%8F%20%D0%BF%D0%B0%D0%BF%D0%BA%D0%B0/%D0%94%D0%A1%2093%20%D0%B4%D0%BE%D0%B3.%20143-44%20%281%29.pdf"
+    },
+    {
+      "code": "rice",
+      "name": "Рис белый длиннозёрный, сухой",
+      "kcal": 365,
+      "protein": 7.13,
+      "fat": 0.66,
+      "carbs": 79.95,
+      "source": "USDA FoodData Central SR Legacy, FDC 169756: Rice, white, long-grain, regular, raw, unenriched; basis: 100 g edible input in the stated raw/prepared condition. https://fdc.nal.usda.gov/food-details/169756/nutrients ; carbohydrate is USDA total carbohydrate, including fibre. Нормализованная аллергенная группа по указанному составу; следы конкретного производителя требуют проверки упаковки.",
+      "allergenReviewed": true,
+      "allergens": {},
+      "price100g": 12.116,
+      "priceEffectiveAt": "2026-11-12T10:50:00Z",
+      "priceSource": "Справочный ориентир: договор 143/44 от 02.02.2026, стр. 14, поз. 43: Рис, 121.16 RUB/кг. Не текущая розничная цена. RUB/кг ÷ 10; без поправки на очистку, заливку, фасовку и отходы. Цена относится к товарной категории; КБЖУ — отдельный справочник USDA, конкретная марка/жирность не подтверждаются ценой. https://mdoy.pro/pict/ds_121/%D0%9D%D0%BE%D0%B2%D0%B0%D1%8F%20%D0%BF%D0%B0%D0%BF%D0%BA%D0%B0%2025-26/%D0%BD%D0%BE%D0%B2%D0%B0%D1%8F%20%D0%BF%D0%B0%D0%BF%D0%BA%D0%B0/%D0%94%D0%A1%2093%20%D0%B4%D0%BE%D0%B3.%20143-44%20%281%29.pdf"
+    },
+    {
+      "code": "ref_beef",
+      "name": "Говядина для фарша, справочная жирность 15%",
+      "kcal": 215,
+      "protein": 18.59,
+      "fat": 15,
+      "carbs": 0,
+      "source": "USDA FoodData Central SR Legacy, FDC 171796: Beef, ground, 85% lean meat / 15% fat, raw (Includes foods for USDA's Food Distribution Program); basis: 100 g edible input in the stated raw/prepared condition. https://fdc.nal.usda.gov/food-details/171796/nutrients ; carbohydrate is USDA total carbohydrate, including fibre. Нормализованная аллергенная группа по указанному составу; следы конкретного производителя требуют проверки упаковки.",
+      "allergenReviewed": true,
+      "allergens": {},
+      "price100g": 86.955,
+      "priceEffectiveAt": "2026-11-12T10:50:00Z",
+      "priceSource": "Справочный ориентир: договор 143/44 от 02.02.2026, стр. 12, поз. 5: Говядина охлажденная, 869.55 RUB/кг. Не текущая розничная цена. RUB/кг ÷ 10; без поправки на очистку, заливку, фасовку и отходы. Цена относится к товарной категории; КБЖУ — отдельный справочник USDA, конкретная марка/жирность не подтверждаются ценой. https://mdoy.pro/pict/ds_121/%D0%9D%D0%BE%D0%B2%D0%B0%D1%8F%20%D0%BF%D0%B0%D0%BF%D0%BA%D0%B0%2025-26/%D0%BD%D0%BE%D0%B2%D0%B0%D1%8F%20%D0%BF%D0%B0%D0%BF%D0%BA%D0%B0/%D0%94%D0%A1%2093%20%D0%B4%D0%BE%D0%B3.%20143-44%20%281%29.pdf"
+    },
+    {
+      "code": "ref_potato",
+      "name": "Картофель сырой, съедобная часть",
+      "kcal": 77,
+      "protein": 2.05,
+      "fat": 0.09,
+      "carbs": 17.49,
+      "source": "USDA FoodData Central SR Legacy, FDC 170026: Potatoes, flesh and skin, raw; basis: 100 g edible input in the stated raw/prepared condition. https://fdc.nal.usda.gov/food-details/170026/nutrients ; carbohydrate is USDA total carbohydrate, including fibre. Нормализованная аллергенная группа по указанному составу; следы конкретного производителя требуют проверки упаковки.",
+      "allergenReviewed": true,
+      "allergens": {},
+      "price100g": 5.739,
+      "priceEffectiveAt": "2026-11-12T10:50:00Z",
+      "priceSource": "Справочный ориентир: договор 143/44 от 02.02.2026, стр. 13, поз. 17: Картофель продовольственный, 57.39 RUB/кг. Не текущая розничная цена. RUB/кг ÷ 10; без поправки на очистку, заливку, фасовку и отходы. Цена относится к товарной категории; КБЖУ — отдельный справочник USDA, конкретная марка/жирность не подтверждаются ценой. https://mdoy.pro/pict/ds_121/%D0%9D%D0%BE%D0%B2%D0%B0%D1%8F%20%D0%BF%D0%B0%D0%BF%D0%BA%D0%B0%2025-26/%D0%BD%D0%BE%D0%B2%D0%B0%D1%8F%20%D0%BF%D0%B0%D0%BF%D0%BA%D0%B0/%D0%94%D0%A1%2093%20%D0%B4%D0%BE%D0%B3.%20143-44%20%281%29.pdf"
+    },
+    {
+      "code": "carrot",
+      "name": "Морковь сырая, съедобная часть",
+      "kcal": 41,
+      "protein": 0.93,
+      "fat": 0.24,
+      "carbs": 9.58,
+      "source": "USDA FoodData Central SR Legacy, FDC 170393: Carrots, raw; basis: 100 g edible input in the stated raw/prepared condition. https://fdc.nal.usda.gov/food-details/170393/nutrients ; carbohydrate is USDA total carbohydrate, including fibre. Нормализованная аллергенная группа по указанному составу; следы конкретного производителя требуют проверки упаковки.",
+      "allergenReviewed": true,
+      "allergens": {},
+      "price100g": 5.356,
+      "priceEffectiveAt": "2026-11-12T10:50:00Z",
+      "priceSource": "Справочный ориентир: договор 143/44 от 02.02.2026, стр. 13, поз. 33: Морковь столовая, 53.56 RUB/кг. Не текущая розничная цена. RUB/кг ÷ 10; без поправки на очистку, заливку, фасовку и отходы. Цена относится к товарной категории; КБЖУ — отдельный справочник USDA, конкретная марка/жирность не подтверждаются ценой. https://mdoy.pro/pict/ds_121/%D0%9D%D0%BE%D0%B2%D0%B0%D1%8F%20%D0%BF%D0%B0%D0%BF%D0%BA%D0%B0%2025-26/%D0%BD%D0%BE%D0%B2%D0%B0%D1%8F%20%D0%BF%D0%B0%D0%BF%D0%BA%D0%B0/%D0%94%D0%A1%2093%20%D0%B4%D0%BE%D0%B3.%20143-44%20%281%29.pdf"
+    },
+    {
+      "code": "ref_cabbage",
+      "name": "Капуста белокочанная сырая",
+      "kcal": 25,
+      "protein": 1.28,
+      "fat": 0.1,
+      "carbs": 5.8,
+      "source": "USDA FoodData Central SR Legacy, FDC 169975: Cabbage, raw; basis: 100 g edible input in the stated raw/prepared condition. https://fdc.nal.usda.gov/food-details/169975/nutrients ; carbohydrate is USDA total carbohydrate, including fibre. Нормализованная аллергенная группа по указанному составу; следы конкретного производителя требуют проверки упаковки.",
+      "allergenReviewed": true,
+      "allergens": {},
+      "price100g": 5.101,
+      "priceEffectiveAt": "2026-11-12T10:50:00Z",
+      "priceSource": "Справочный ориентир: договор 143/44 от 02.02.2026, стр. 13, поз. 15: Капуста белокочанная, 51.01 RUB/кг. Не текущая розничная цена. RUB/кг ÷ 10; без поправки на очистку, заливку, фасовку и отходы. Цена относится к товарной категории; КБЖУ — отдельный справочник USDA, конкретная марка/жирность не подтверждаются ценой. https://mdoy.pro/pict/ds_121/%D0%9D%D0%BE%D0%B2%D0%B0%D1%8F%20%D0%BF%D0%B0%D0%BF%D0%BA%D0%B0%2025-26/%D0%BD%D0%BE%D0%B2%D0%B0%D1%8F%20%D0%BF%D0%B0%D0%BF%D0%BA%D0%B0/%D0%94%D0%A1%2093%20%D0%B4%D0%BE%D0%B3.%20143-44%20%281%29.pdf"
+    },
+    {
+      "code": "tomato",
+      "name": "Помидоры свежие",
+      "kcal": 18,
+      "protein": 0.88,
+      "fat": 0.2,
+      "carbs": 3.89,
+      "source": "USDA FoodData Central SR Legacy, FDC 170457: Tomatoes, red, ripe, raw, year round average; basis: 100 g edible input in the stated raw/prepared condition. https://fdc.nal.usda.gov/food-details/170457/nutrients ; carbohydrate is USDA total carbohydrate, including fibre. Нормализованная аллергенная группа по указанному составу; следы конкретного производителя требуют проверки упаковки.",
+      "allergenReviewed": true,
+      "allergens": {},
+      "price100g": 22.608,
+      "priceEffectiveAt": "2026-11-12T10:50:00Z",
+      "priceSource": "Справочный ориентир: договор 143/44 от 02.02.2026, стр. 15, поз. 54: Томаты (помидоры), 226.08 RUB/кг. Не текущая розничная цена. RUB/кг ÷ 10; без поправки на очистку, заливку, фасовку и отходы. Цена относится к товарной категории; КБЖУ — отдельный справочник USDA, конкретная марка/жирность не подтверждаются ценой. https://mdoy.pro/pict/ds_121/%D0%9D%D0%BE%D0%B2%D0%B0%D1%8F%20%D0%BF%D0%B0%D0%BF%D0%BA%D0%B0%2025-26/%D0%BD%D0%BE%D0%B2%D0%B0%D1%8F%20%D0%BF%D0%B0%D0%BF%D0%BA%D0%B0/%D0%94%D0%A1%2093%20%D0%B4%D0%BE%D0%B3.%20143-44%20%281%29.pdf"
+    },
+    {
+      "code": "onion",
+      "name": "Лук репчатый сырой, очищенный",
+      "kcal": 40,
+      "protein": 1.1,
+      "fat": 0.1,
+      "carbs": 9.34,
+      "source": "USDA FoodData Central SR Legacy, FDC 170000: Onions, raw; basis: 100 g edible input in the stated raw/prepared condition. https://fdc.nal.usda.gov/food-details/170000/nutrients ; carbohydrate is USDA total carbohydrate, including fibre. Нормализованная аллергенная группа по указанному составу; следы конкретного производителя требуют проверки упаковки.",
+      "allergenReviewed": true,
+      "allergens": {},
+      "price100g": 5.739,
+      "priceEffectiveAt": "2026-11-12T10:50:00Z",
+      "priceSource": "Справочный ориентир: договор 143/44 от 02.02.2026, стр. 13, поз. 27: Лук репчатый, 57.39 RUB/кг. Не текущая розничная цена. RUB/кг ÷ 10; без поправки на очистку, заливку, фасовку и отходы. Цена относится к товарной категории; КБЖУ — отдельный справочник USDA, конкретная марка/жирность не подтверждаются ценой. https://mdoy.pro/pict/ds_121/%D0%9D%D0%BE%D0%B2%D0%B0%D1%8F%20%D0%BF%D0%B0%D0%BF%D0%BA%D0%B0%2025-26/%D0%BD%D0%BE%D0%B2%D0%B0%D1%8F%20%D0%BF%D0%B0%D0%BF%D0%BA%D0%B0/%D0%94%D0%A1%2093%20%D0%B4%D0%BE%D0%B3.%20143-44%20%281%29.pdf"
+    },
+    {
+      "code": "ref_beet",
+      "name": "Свёкла сырая, съедобная часть",
+      "kcal": 43,
+      "protein": 1.61,
+      "fat": 0.17,
+      "carbs": 9.56,
+      "source": "USDA FoodData Central SR Legacy, FDC 169145: Beets, raw; basis: 100 g edible input in the stated raw/prepared condition. https://fdc.nal.usda.gov/food-details/169145/nutrients ; carbohydrate is USDA total carbohydrate, including fibre. Нормализованная аллергенная группа по указанному составу; следы конкретного производителя требуют проверки упаковки.",
+      "allergenReviewed": true,
+      "allergens": {},
+      "price100g": 4.464,
+      "priceEffectiveAt": "2026-11-12T10:50:00Z",
+      "priceSource": "Справочный ориентир: договор 143/44 от 02.02.2026, стр. 14, поз. 46: Свекла столовая, 44.64 RUB/кг. Не текущая розничная цена. RUB/кг ÷ 10; без поправки на очистку, заливку, фасовку и отходы. Цена относится к товарной категории; КБЖУ — отдельный справочник USDA, конкретная марка/жирность не подтверждаются ценой. https://mdoy.pro/pict/ds_121/%D0%9D%D0%BE%D0%B2%D0%B0%D1%8F%20%D0%BF%D0%B0%D0%BF%D0%BA%D0%B0%2025-26/%D0%BD%D0%BE%D0%B2%D0%B0%D1%8F%20%D0%BF%D0%B0%D0%BF%D0%BA%D0%B0/%D0%94%D0%A1%2093%20%D0%B4%D0%BE%D0%B3.%20143-44%20%281%29.pdf"
+    },
+    {
+      "code": "ref_peas",
+      "name": "Горошек консервированный без соли, без заливки: горох и вода",
+      "kcal": 69,
+      "protein": 4.42,
+      "fat": 0.35,
+      "carbs": 12.58,
+      "source": "USDA FoodData Central SR Legacy, FDC 170104: Peas, green, canned, no salt added, drained solids; basis: 100 g edible input in the stated raw/prepared condition. https://fdc.nal.usda.gov/food-details/170104/nutrients ; carbohydrate is USDA total carbohydrate, including fibre. Нормализованная аллергенная группа по указанному составу; следы конкретного производителя требуют проверки упаковки.",
+      "allergenReviewed": true,
+      "allergens": {},
+      "price100g": 17.472,
+      "priceEffectiveAt": "2026-11-12T10:50:00Z",
+      "priceSource": "Справочный ориентир: договор 143/44 от 02.02.2026, стр. 12, поз. 7: Горошек зеленый консервированный, 174.72 RUB/кг. Не текущая розничная цена. RUB/кг ÷ 10; без поправки на очистку, заливку, фасовку и отходы. Цена относится к товарной категории; КБЖУ — отдельный справочник USDA, конкретная марка/жирность не подтверждаются ценой. https://mdoy.pro/pict/ds_121/%D0%9D%D0%BE%D0%B2%D0%B0%D1%8F%20%D0%BF%D0%B0%D0%BF%D0%BA%D0%B0%2025-26/%D0%BD%D0%BE%D0%B2%D0%B0%D1%8F%20%D0%BF%D0%B0%D0%BF%D0%BA%D0%B0/%D0%94%D0%A1%2093%20%D0%B4%D0%BE%D0%B3.%20143-44%20%281%29.pdf"
+    },
+    {
+      "code": "apple",
+      "name": "Яблоко свежее с кожицей, без сердцевины",
+      "kcal": 52,
+      "protein": 0.26,
+      "fat": 0.17,
+      "carbs": 13.81,
+      "source": "USDA FoodData Central SR Legacy, FDC 171688: Apples, raw, with skin (Includes foods for USDA's Food Distribution Program); basis: 100 g edible input in the stated raw/prepared condition. https://fdc.nal.usda.gov/food-details/171688/nutrients ; carbohydrate is USDA total carbohydrate, including fibre. Нормализованная аллергенная группа по указанному составу; следы конкретного производителя требуют проверки упаковки.",
+      "allergenReviewed": true,
+      "allergens": {},
+      "price100g": 10.522,
+      "priceEffectiveAt": "2026-11-12T10:50:00Z",
+      "priceSource": "Справочный ориентир: договор 143/44 от 02.02.2026, стр. 15, поз. 61: Яблоки, 105.22 RUB/кг. Не текущая розничная цена. RUB/кг ÷ 10; без поправки на очистку, заливку, фасовку и отходы. Цена относится к товарной категории; КБЖУ — отдельный справочник USDA, конкретная марка/жирность не подтверждаются ценой. https://mdoy.pro/pict/ds_121/%D0%9D%D0%BE%D0%B2%D0%B0%D1%8F%20%D0%BF%D0%B0%D0%BF%D0%BA%D0%B0%2025-26/%D0%BD%D0%BE%D0%B2%D0%B0%D1%8F%20%D0%BF%D0%B0%D0%BF%D0%BA%D0%B0/%D0%94%D0%A1%2093%20%D0%B4%D0%BE%D0%B3.%20143-44%20%281%29.pdf"
+    },
+    {
+      "code": "ref_apple_peeled",
+      "name": "Яблоко свежее без кожицы и сердцевины",
+      "kcal": 48,
+      "protein": 0.27,
+      "fat": 0.13,
+      "carbs": 12.76,
+      "source": "USDA FoodData Central SR Legacy, FDC 171689: Apples, raw, without skin; basis: 100 g edible input in the stated raw/prepared condition. https://fdc.nal.usda.gov/food-details/171689/nutrients ; carbohydrate is USDA total carbohydrate, including fibre. Нормализованная аллергенная группа по указанному составу; следы конкретного производителя требуют проверки упаковки.",
+      "allergenReviewed": true,
+      "allergens": {},
+      "price100g": 10.522,
+      "priceEffectiveAt": "2026-11-12T10:50:00Z",
+      "priceSource": "Справочный ориентир: договор 143/44 от 02.02.2026, стр. 15, поз. 61: Яблоки, 105.22 RUB/кг. Не текущая розничная цена. RUB/кг ÷ 10; без поправки на очистку, заливку, фасовку и отходы. Цена относится к товарной категории; КБЖУ — отдельный справочник USDA, конкретная марка/жирность не подтверждаются ценой. https://mdoy.pro/pict/ds_121/%D0%9D%D0%BE%D0%B2%D0%B0%D1%8F%20%D0%BF%D0%B0%D0%BF%D0%BA%D0%B0%2025-26/%D0%BD%D0%BE%D0%B2%D0%B0%D1%8F%20%D0%BF%D0%B0%D0%BF%D0%BA%D0%B0/%D0%94%D0%A1%2093%20%D0%B4%D0%BE%D0%B3.%20143-44%20%281%29.pdf"
+    },
+    {
+      "code": "ref_cottage_nonfat",
+      "name": "Творог нежирный, справочный аналог без сливок",
+      "fat": 0.29,
+      "carbs": 6.66,
+      "kcal": 72,
+      "protein": 10.34,
+      "allergenReviewed": true,
+      "allergens": {
+        "MILK": "CONTAINS"
+      },
+      "source": "USDA FoodData Central SR Legacy, FDC 172181: Cheese, cottage, nonfat, uncreamed, dry, large or small curd. https://fdc.nal.usda.gov/food-details/172181/nutrients. Группа аллергенов указана по составу продукта.",
+      "price100g": 40.067,
+      "priceEffectiveAt": "2026-11-12T10:50:00Z",
+      "priceSource": "Справочный ориентир: договор 143/44 от 02.02.2026, стр. 15, поз. 53: Творог, 400.67 RUB/кг. Не текущая розничная цена. RUB/кг ÷ 10; без поправки на очистку, заливку, фасовку и отходы. Цена относится к товарной категории; КБЖУ — отдельный справочник USDA, конкретная марка/жирность не подтверждаются ценой. https://mdoy.pro/pict/ds_121/%D0%9D%D0%BE%D0%B2%D0%B0%D1%8F%20%D0%BF%D0%B0%D0%BF%D0%BA%D0%B0%2025-26/%D0%BD%D0%BE%D0%B2%D0%B0%D1%8F%20%D0%BF%D0%B0%D0%BF%D0%BA%D0%B0/%D0%94%D0%A1%2093%20%D0%B4%D0%BE%D0%B3.%20143-44%20%281%29.pdf Использован ориентир по общей товарной категории."
+    },
+    {
+      "code": "ref_oats",
+      "name": "Овсяные хлопья, сухие",
+      "fat": 6.52,
+      "carbs": 67.7,
+      "kcal": 379,
+      "protein": 13.15,
+      "allergenReviewed": true,
+      "allergens": {
+        "GLUTEN": "MAY_CONTAIN"
+      },
+      "source": "USDA FoodData Central SR Legacy, FDC 173904: Cereals, oats, regular and quick, not fortified, dry. https://fdc.nal.usda.gov/food-details/173904/nutrients. Для обычных овсяных хлопьев без подтверждения маркировки учтён возможный контакт со злаками, содержащими глютен.",
+      "price100g": 5.101,
+      "priceEffectiveAt": "2026-11-12T10:50:00Z",
+      "priceSource": "Справочный ориентир: договор 143/44 от 2026-02-02, стр. 15, поз. 59: Хлопья овсяные, 51.01 руб./кг. RUB/кг ÷ 10, без учёта отходов.  https://mdoy.pro/pict/ds_121/%D0%9D%D0%BE%D0%B2%D0%B0%D1%8F%20%D0%BF%D0%B0%D0%BF%D0%BA%D0%B0%2025-26/%D0%BD%D0%BE%D0%B2%D0%B0%D1%8F%20%D0%BF%D0%B0%D0%BF%D0%BA%D0%B0/%D0%94%D0%A1%2093%20%D0%B4%D0%BE%D0%B3.%20143-44%20%281%29.pdf"
+    },
+    {
+      "code": "ref_pasta_dry",
+      "name": "Пшеничные макаронные изделия, сухие",
+      "carbs": 74.67,
+      "kcal": 371,
+      "fat": 1.51,
+      "protein": 13.04,
+      "allergenReviewed": true,
+      "allergens": {
+        "GLUTEN": "CONTAINS"
+      },
+      "source": "USDA FoodData Central SR Legacy, FDC 169736: Pasta, dry, enriched. https://fdc.nal.usda.gov/food-details/169736/nutrients. Группа аллергенов указана по составу продукта.",
+      "price100g": 7.652,
+      "priceEffectiveAt": "2026-11-12T10:50:00Z",
+      "priceSource": "Справочный ориентир: договор 143/44 от 2026-02-02, стр. 12, поз. 11: Изделия макаронные (вермишель), 76.52 руб./кг. RUB/кг ÷ 10, без учёта отходов.  https://mdoy.pro/pict/ds_121/%D0%9D%D0%BE%D0%B2%D0%B0%D1%8F%20%D0%BF%D0%B0%D0%BF%D0%BA%D0%B0%2025-26/%D0%BD%D0%BE%D0%B2%D0%B0%D1%8F%20%D0%BF%D0%B0%D0%BF%D0%BA%D0%B0/%D0%94%D0%A1%2093%20%D0%B4%D0%BE%D0%B3.%20143-44%20%281%29.pdf"
+    },
+    {
+      "code": "ref_split_peas",
+      "name": "Горох лущёный, сухой",
+      "protein": 23.12,
+      "fat": 3.89,
+      "carbs": 61.63,
+      "kcal": 364,
+      "allergenReviewed": true,
+      "allergens": {},
+      "source": "USDA FoodData Central SR Legacy, FDC 172428: Peas, green, split, mature seeds, raw. https://fdc.nal.usda.gov/food-details/172428/nutrients. Группа аллергенов указана по составу продукта.",
+      "price100g": 5.101,
+      "priceEffectiveAt": "2026-11-12T10:50:00Z",
+      "priceSource": "Справочный ориентир: договор 143/44 от 2026-02-02, стр. 12, поз. 6: Горох шлифованный, 51.01 руб./кг. RUB/кг ÷ 10, без учёта отходов.  https://mdoy.pro/pict/ds_121/%D0%9D%D0%BE%D0%B2%D0%B0%D1%8F%20%D0%BF%D0%B0%D0%BF%D0%BA%D0%B0%2025-26/%D0%BD%D0%BE%D0%B2%D0%B0%D1%8F%20%D0%BF%D0%B0%D0%BF%D0%BA%D0%B0/%D0%94%D0%A1%2093%20%D0%B4%D0%BE%D0%B3.%20143-44%20%281%29.pdf"
+    },
+    {
+      "code": "ref_tomato_puree",
+      "name": "Томатное пюре без добавленной соли",
+      "carbs": 8.98,
+      "kcal": 38,
+      "protein": 1.65,
+      "fat": 0.21,
+      "allergenReviewed": true,
+      "allergens": {},
+      "source": "USDA FoodData Central SR Legacy, FDC 170460: Tomato products, canned, puree, without salt added. https://fdc.nal.usda.gov/food-details/170460/nutrients. Группа аллергенов указана по составу продукта.",
+      "price100g": 22.956,
+      "priceEffectiveAt": "2026-11-12T10:50:00Z",
+      "priceSource": "Справочный ориентир: договор 143/44 от 2026-02-02, стр. 14, поз. 39: Паста томатная, 229.56 руб./кг. RUB/кг ÷ 10, без учёта отходов. Цена томатной пасты использована как ориентир для томатного пюре. https://mdoy.pro/pict/ds_121/%D0%9D%D0%BE%D0%B2%D0%B0%D1%8F%20%D0%BF%D0%B0%D0%BF%D0%BA%D0%B0%2025-26/%D0%BD%D0%BE%D0%B2%D0%B0%D1%8F%20%D0%BF%D0%B0%D0%BF%D0%BA%D0%B0/%D0%94%D0%A1%2093%20%D0%B4%D0%BE%D0%B3.%20143-44%20%281%29.pdf"
+    },
+    {
+      "code": "ref_sugar",
+      "name": "Сахар-песок",
+      "protein": 0,
+      "fat": 0,
+      "kcal": 387,
+      "carbs": 99.98,
+      "allergenReviewed": true,
+      "allergens": {},
+      "source": "USDA FoodData Central SR Legacy, FDC 169655: Sugars, granulated. https://fdc.nal.usda.gov/food-details/169655/nutrients. Группа аллергенов указана по составу продукта.",
+      "price100g": 9.043,
+      "priceEffectiveAt": "2026-11-12T10:50:00Z",
+      "priceSource": "Справочный ориентир: договор 143/44 от 2026-02-02, стр. 14, поз. 45: Сахар, 90.43 руб./кг. RUB/кг ÷ 10, без учёта отходов.  https://mdoy.pro/pict/ds_121/%D0%9D%D0%BE%D0%B2%D0%B0%D1%8F%20%D0%BF%D0%B0%D0%BF%D0%BA%D0%B0%2025-26/%D0%BD%D0%BE%D0%B2%D0%B0%D1%8F%20%D0%BF%D0%B0%D0%BF%D0%BA%D0%B0/%D0%94%D0%A1%2093%20%D0%B4%D0%BE%D0%B3.%20143-44%20%281%29.pdf"
+    },
+    {
+      "code": "ref_sour_cream",
+      "name": "Сметана, справочная жирность около 20%",
+      "protein": 2.44,
+      "fat": 19.35,
+      "carbs": 4.63,
+      "kcal": 198,
+      "allergenReviewed": true,
+      "allergens": {
+        "MILK": "CONTAINS"
+      },
+      "source": "USDA FoodData Central SR Legacy, FDC 171257: Cream, sour, cultured. https://fdc.nal.usda.gov/food-details/171257/nutrients. Группа аллергенов указана по составу продукта.",
+      "price100g": 24.621,
+      "priceEffectiveAt": "2026-11-12T10:50:00Z",
+      "priceSource": "Справочный ориентир: договор 143/44 от 2026-02-02, стр. 14, поз. 48: Сметана, 246.21 руб./кг. RUB/кг ÷ 10, без учёта отходов.  https://mdoy.pro/pict/ds_121/%D0%9D%D0%BE%D0%B2%D0%B0%D1%8F%20%D0%BF%D0%B0%D0%BF%D0%BA%D0%B0%2025-26/%D0%BD%D0%BE%D0%B2%D0%B0%D1%8F%20%D0%BF%D0%B0%D0%BF%D0%BA%D0%B0/%D0%94%D0%A1%2093%20%D0%B4%D0%BE%D0%B3.%20143-44%20%281%29.pdf"
+    },
+    {
+      "code": "ref_wheat_bread",
+      "name": "Хлеб пшеничный белый",
+      "fat": 3.33,
+      "carbs": 49.42,
+      "kcal": 266,
+      "protein": 8.85,
+      "allergenReviewed": true,
+      "allergens": {
+        "GLUTEN": "CONTAINS"
+      },
+      "source": "USDA FoodData Central SR Legacy, FDC 174924: Bread, white, commercially prepared (includes soft bread crumbs). https://fdc.nal.usda.gov/food-details/174924/nutrients. Группа аллергенов указана по составу продукта.",
+      "price100g": 9.82,
+      "priceEffectiveAt": "2026-11-12T10:50:00Z",
+      "priceSource": "Справочный ориентир: договор 143/44 от 2026-02-02, стр. 12, поз. 2: Батон, 98.20 руб./кг. RUB/кг ÷ 10, без учёта отходов.  https://mdoy.pro/pict/ds_121/%D0%9D%D0%BE%D0%B2%D0%B0%D1%8F%20%D0%BF%D0%B0%D0%BF%D0%BA%D0%B0%2025-26/%D0%BD%D0%BE%D0%B2%D0%B0%D1%8F%20%D0%BF%D0%B0%D0%BF%D0%BA%D0%B0/%D0%94%D0%A1%2093%20%D0%B4%D0%BE%D0%B3.%20143-44%20%281%29.pdf"
+    },
+    {
+      "code": "ref_cod",
+      "name": "Филе трески без кожи и костей",
+      "protein": 15.27,
+      "fat": 0.41,
+      "kcal": 69,
+      "carbs": 0,
+      "allergenReviewed": true,
+      "allergens": {
+        "FISH": "CONTAINS"
+      },
+      "source": "USDA FoodData Central SR Legacy, FDC 174191: Fish, cod, Pacific, raw (may have been previously frozen). https://fdc.nal.usda.gov/food-details/174191/nutrients. Группа аллергенов указана по составу продукта.",
+      "price100g": 64.926,
+      "priceEffectiveAt": "2026-11-12T10:50:00Z",
+      "priceSource": "Справочный ориентир: договор 143/44 от 2026-02-02, стр. 15, поз. 57: Филе тресковых рыб мороженое, 649.26 руб./кг. RUB/кг ÷ 10, без учёта отходов.  https://mdoy.pro/pict/ds_121/%D0%9D%D0%BE%D0%B2%D0%B0%D1%8F%20%D0%BF%D0%B0%D0%BF%D0%BA%D0%B0%2025-26/%D0%BD%D0%BE%D0%B2%D0%B0%D1%8F%20%D0%BF%D0%B0%D0%BF%D0%BA%D0%B0/%D0%94%D0%A1%2093%20%D0%B4%D0%BE%D0%B3.%20143-44%20%281%29.pdf"
+    },
+    {
+      "code": "ref_pickled_cucumber",
+      "name": "Огурцы консервированные без заливки",
+      "fat": 0.3,
+      "carbs": 2.41,
+      "protein": 0.5,
+      "kcal": 12,
+      "allergenReviewed": true,
+      "allergens": {},
+      "source": "USDA FoodData Central SR Legacy, FDC 168558: Pickles, cucumber, dill or kosher dill. https://fdc.nal.usda.gov/food-details/168558/nutrients. Группа аллергенов указана по составу продукта.",
+      "price100g": 9.119,
+      "priceEffectiveAt": "2026-11-12T10:50:00Z",
+      "priceSource": "Справочный ориентир: договор 143/44 от 2026-02-02, стр. 14, поз. 38: Огурцы консервированные с лимонной кислотой, 91.19 руб./кг. RUB/кг ÷ 10, без учёта отходов.  https://mdoy.pro/pict/ds_121/%D0%9D%D0%BE%D0%B2%D0%B0%D1%8F%20%D0%BF%D0%B0%D0%BF%D0%BA%D0%B0%2025-26/%D0%BD%D0%BE%D0%B2%D0%B0%D1%8F%20%D0%BF%D0%B0%D0%BF%D0%BA%D0%B0/%D0%94%D0%A1%2093%20%D0%B4%D0%BE%D0%B3.%20143-44%20%281%29.pdf"
+    },
+    {
+      "code": "ref_egg_boiled",
+      "name": "Яйцо, сваренное вкрутую, без скорлупы",
+      "kcal": 155,
+      "protein": 12.58,
+      "fat": 10.61,
+      "carbs": 1.12,
+      "allergenReviewed": true,
+      "allergens": {
+        "EGGS": "CONTAINS"
+      },
+      "source": "USDA FoodData Central SR Legacy, FDC 173424: Egg, whole, cooked, hard-boiled. https://fdc.nal.usda.gov/food-details/173424/nutrients. Группа аллергенов указана по составу продукта.",
+      "price100g": 25.5,
+      "priceEffectiveAt": "2026-11-12T10:50:00Z",
+      "priceSource": "Справочный ориентир: договор 143/44 от 02.02.2026, стр. 15, поз. 63: Яйца куриные в скорлупе свежие, 12.75 RUB/шт. Не текущая розничная цена. RUB/шт × 2. Допущение съедобной массы яйца 50 г для расчёта; цена не учитывает различия категорий и скорлупу. Цена относится к товарной категории; КБЖУ — отдельный справочник USDA, конкретная марка/жирность не подтверждаются ценой. https://mdoy.pro/pict/ds_121/%D0%9D%D0%BE%D0%B2%D0%B0%D1%8F%20%D0%BF%D0%B0%D0%BF%D0%BA%D0%B0%2025-26/%D0%BD%D0%BE%D0%B2%D0%B0%D1%8F%20%D0%BF%D0%B0%D0%BF%D0%BA%D0%B0/%D0%94%D0%A1%2093%20%D0%B4%D0%BE%D0%B3.%20143-44%20%281%29.pdf Использован ориентир по общей товарной категории."
+    },
+    {
+      "code": "ref_fruit_jam",
+      "name": "Фруктовый джем, справочное среднее",
+      "protein": 0.37,
+      "fat": 0.07,
+      "carbs": 68.86,
+      "kcal": 278,
+      "allergenReviewed": true,
+      "allergens": {},
+      "source": "USDA FoodData Central SR Legacy, FDC 169641: Jams and preserves. https://fdc.nal.usda.gov/food-details/169641/nutrients. Группа аллергенов указана по составу продукта.",
+      "price100g": 19.64,
+      "priceEffectiveAt": "2026-11-12T10:50:00Z",
+      "priceSource": "Справочный ориентир: договор 143/44 от 2026-02-02, стр. 12, поз. 9: Джем, 196.40 руб./кг. RUB/кг ÷ 10, без учёта отходов.  https://mdoy.pro/pict/ds_121/%D0%9D%D0%BE%D0%B2%D0%B0%D1%8F%20%D0%BF%D0%B0%D0%BF%D0%BA%D0%B0%2025-26/%D0%BD%D0%BE%D0%B2%D0%B0%D1%8F%20%D0%BF%D0%B0%D0%BF%D0%BA%D0%B0/%D0%94%D0%A1%2093%20%D0%B4%D0%BE%D0%B3.%20143-44%20%281%29.pdf"
+    },
+    {
+      "code": "ref_semolina",
+      "name": "Крупа манная, сухая",
+      "protein": 12.68,
+      "fat": 1.05,
+      "carbs": 72.83,
+      "kcal": 360,
+      "allergenReviewed": true,
+      "allergens": {
+        "GLUTEN": "CONTAINS"
+      },
+      "source": "USDA FoodData Central SR Legacy, FDC 168933: Semolina, unenriched. https://fdc.nal.usda.gov/food-details/168933/nutrients. Группа аллергенов указана по составу продукта.",
+      "price100g": 4.846,
+      "priceEffectiveAt": "2026-11-12T10:50:00Z",
+      "priceSource": "Справочный ориентир: договор 143/44 от 2026-02-02, стр. 13, поз. 24: Крупа манная, 48.46 руб./кг. RUB/кг ÷ 10, без учёта отходов.  https://mdoy.pro/pict/ds_121/%D0%9D%D0%BE%D0%B2%D0%B0%D1%8F%20%D0%BF%D0%B0%D0%BF%D0%BA%D0%B0%2025-26/%D0%BD%D0%BE%D0%B2%D0%B0%D1%8F%20%D0%BF%D0%B0%D0%BF%D0%BA%D0%B0/%D0%94%D0%A1%2093%20%D0%B4%D0%BE%D0%B3.%20143-44%20%281%29.pdf"
+    },
+    {
+      "code": "ref_plain_breadcrumbs",
+      "name": "Сухари панировочные пшеничные без добавок",
+      "fat": 5.3,
+      "protein": 13.35,
+      "carbs": 71.98,
+      "kcal": 395,
+      "allergenReviewed": true,
+      "allergens": {
+        "GLUTEN": "CONTAINS"
+      },
+      "source": "USDA FoodData Central SR Legacy, FDC 174928: Bread, crumbs, dry, grated, plain. https://fdc.nal.usda.gov/food-details/174928/nutrients. Группа аллергенов указана по составу продукта.",
+      "price100g": 9.82,
+      "priceEffectiveAt": "2026-11-12T10:50:00Z",
+      "priceSource": "Справочный ориентир: договор 143/44 от 2026-02-02, стр. 12, поз. 2: Батон, 98.20 руб./кг. RUB/кг ÷ 10, без учёта отходов.  https://mdoy.pro/pict/ds_121/%D0%9D%D0%BE%D0%B2%D0%B0%D1%8F%20%D0%BF%D0%B0%D0%BF%D0%BA%D0%B0%2025-26/%D0%BD%D0%BE%D0%B2%D0%B0%D1%8F%20%D0%BF%D0%B0%D0%BF%D0%BA%D0%B0/%D0%94%D0%A1%2093%20%D0%B4%D0%BE%D0%B3.%20143-44%20%281%29.pdf Использован ориентир по общей товарной категории."
+    }
+  ],
+  "tags": [
+    {
+      "code": "home",
+      "name": "Домашняя кухня",
+      "category": "GROUP"
+    },
+    {
+      "code": "catalog_soup",
+      "name": "Супы",
+      "category": "CATALOG_GROUP"
+    },
+    {
+      "code": "catalog_vegetable",
+      "name": "Овощные блюда",
+      "category": "CATALOG_GROUP"
+    },
+    {
+      "code": "catalog_legume",
+      "name": "Бобовые блюда",
+      "category": "CATALOG_GROUP"
+    },
+    {
+      "code": "catalog_grain",
+      "name": "Каши и крупы",
+      "category": "CATALOG_GROUP"
+    },
+    {
+      "code": "catalog_egg",
+      "name": "Блюда из яиц",
+      "category": "CATALOG_GROUP"
+    },
+    {
+      "code": "catalog_meat",
+      "name": "Мясные блюда",
+      "category": "CATALOG_GROUP"
+    },
+    {
+      "code": "catalog_fish",
+      "name": "Рыбные блюда",
+      "category": "CATALOG_GROUP"
+    },
+    {
+      "code": "catalog_sandwich",
+      "name": "Бутерброды",
+      "category": "CATALOG_GROUP"
+    },
+    {
+      "code": "catalog_dairy",
+      "name": "Творожные и молочные блюда",
+      "category": "CATALOG_GROUP"
+    },
+    {
+      "code": "catalog_fruit",
+      "name": "Фруктовые блюда и напитки",
+      "category": "CATALOG_GROUP"
+    }
+  ],
+  "dishes": [
+    {
+      "code": "ref_lunch_fresh_cabbage_soup",
+      "name": "Щи из свежей капусты",
+      "description": "Справочный рецепт по технологической карте. КБЖУ расчётные, стоимость ориентировочная.",
+      "difficulty": 2,
+      "cookMinutes": 45,
+      "yieldGrams": 350,
+      "portionGrams": 350,
+      "kcal": 31.0303,
+      "protein": 0.556,
+      "fat": 1.7636,
+      "carbs": 3.6369,
+      "nutritionBasis": "Техкарта № 1.2а. Первичный PDF: https://shkolagordino-r43.gosweb.gosuslugi.ru/netcat_files/47/2859/10._MR_2.4.0162_19.2.4._Gigiena_detej_i_misya_ogranicheniyami_v_pitanii.pdf ; таблица: https://meganorm.ru/mega_doc/dop1/8/spravochnaya_informatsiya_sanitarno-epidemiologicheskoe/2/mr_2_4_0162-19_2_4_gigiena_detey_i_podrostkov_osobennosti.html#Par4792 . КБЖУ рассчитаны по справочным значениям USDA SR Legacy на массы съедобных продуктов и нормативный готовый выход. Фото похожего блюда: Shchi.jpg. Автор: Victoria Vasilieva. Источник: https://commons.wikimedia.org/wiki/File:Shchi.jpg. На снимке щи с мясом. В рецепте этой карточки мясо отсутствует. Версия Wikimedia Commons шириной 960 пикселей, дополнительной обработки нет. Лицензия: CC BY-SA 2.0 — https://creativecommons.org/licenses/by-sa/2.0/.",
+      "imagePath": "/images/photos/ref_lunch_fresh_cabbage_soup.jpg",
+      "imageAlt": "Фото похожего блюда: Щи из свежей капусты",
+      "imageSource": "Фото похожего блюда: Shchi.jpg. Автор: Victoria Vasilieva. Источник: https://commons.wikimedia.org/wiki/File:Shchi.jpg. На снимке щи с мясом. В рецепте этой карточки мясо отсутствует. Версия Wikimedia Commons шириной 960 пикселей, дополнительной обработки нет.",
+      "imageLicense": "CC BY-SA 2.0 — https://creativecommons.org/licenses/by-sa/2.0/",
+      "primaryFeedType": "LUNCH",
+      "mealTypes": [
+        "LUNCH"
+      ],
+      "ingredients": [
+        {
+          "ingredient": "ref_cabbage",
+          "grams": 69
+        },
+        {
+          "ingredient": "ref_potato",
+          "grams": 35
+        },
+        {
+          "ingredient": "carrot",
+          "grams": 14
+        },
+        {
+          "ingredient": "tomato",
+          "grams": 15.7
+        },
+        {
+          "ingredient": "onion",
+          "grams": 7
+        },
+        {
+          "ingredient": "oil",
+          "grams": 6
+        },
+        {
+          "ingredient": "water",
+          "grams": 309
+        }
+      ],
+      "steps": [
+        "Нашинкуйте капусту, нарежьте картофель и помидоры. Мелко нарежьте морковь и лук.",
+        "Припустите морковь и лук с маслом и частью отмеренной воды.",
+        "Доведите оставшуюся воду с капустой до кипения. Добавьте картофель, коренья и помидоры. Варите на слабом огне до мягкости овощей."
+      ],
+      "tags": [
+        "home",
+        "catalog_soup"
+      ]
+    },
+    {
+      "code": "ref_dinner_potato_carrot_mash",
+      "name": "Картофельное пюре с морковью",
+      "description": "Справочный рецепт по технологической карте. КБЖУ расчётные, стоимость ориентировочная.",
+      "difficulty": 2,
+      "cookMinutes": 35,
+      "yieldGrams": 200,
+      "portionGrams": 200,
+      "kcal": 98.97,
+      "protein": 2.0646,
+      "fat": 3.7639,
+      "carbs": 14.8859,
+      "nutritionBasis": "Техкарта № 7.15. Первичный PDF: https://shkolagordino-r43.gosweb.gosuslugi.ru/netcat_files/47/2859/10._MR_2.4.0162_19.2.4._Gigiena_detej_i_misya_ogranicheniyami_v_pitanii.pdf ; таблица: https://meganorm.ru/mega_doc/dop1/8/spravochnaya_informatsiya_sanitarno-epidemiologicheskoe/2/mr_2_4_0162-19_2_4_gigiena_detey_i_podrostkov_osobennosti.html#Par6519 . КБЖУ рассчитаны по справочным значениям USDA SR Legacy на массы съедобных продуктов и нормативный готовый выход. Фото похожего блюда: Hutspot met stooflap op bord.JPG. Автор: Ellywa. Источник: https://commons.wikimedia.org/wiki/File:Hutspot_met_stooflap_op_bord.JPG. На фото нидерландское картофельно-морковное пюре с луком, подливой и говядиной. Подлива и говядина не входят в рецепт карточки. Оригинальный файл Wikimedia Commons без дополнительной обработки. Лицензия: CC BY-SA 3.0 — https://creativecommons.org/licenses/by-sa/3.0/.",
+      "imagePath": "/images/photos/ref_dinner_potato_carrot_mash.jpg",
+      "imageAlt": "Фото похожего блюда: Картофельное пюре с морковью",
+      "imageSource": "Фото похожего блюда: Hutspot met stooflap op bord.JPG. Автор: Ellywa. Источник: https://commons.wikimedia.org/wiki/File:Hutspot_met_stooflap_op_bord.JPG. На фото нидерландское картофельно-морковное пюре с луком, подливой и говядиной. Подлива и говядина не входят в рецепт карточки. Оригинальный файл Wikimedia Commons без дополнительной обработки.",
+      "imageLicense": "CC BY-SA 3.0 — https://creativecommons.org/licenses/by-sa/3.0/",
+      "primaryFeedType": "DINNER",
+      "mealTypes": [
+        "DINNER"
+      ],
+      "ingredients": [
+        {
+          "ingredient": "ref_potato",
+          "grams": 142
+        },
+        {
+          "ingredient": "ref_milk",
+          "grams": 25
+        },
+        {
+          "ingredient": "carrot",
+          "grams": 39
+        },
+        {
+          "ingredient": "ref_butter",
+          "grams": 8
+        },
+        {
+          "ingredient": "salt",
+          "grams": 0.9
+        }
+      ],
+      "steps": [
+        "Отварите картофель до мягкости и слейте отвар. Нарежьте морковь и припустите с половиной масла.",
+        "Разомните горячий картофель с морковью. Вмешайте горячее молоко, соль и оставшееся масло. Перемешайте и прогрейте."
+      ],
+      "tags": [
+        "home",
+        "catalog_vegetable"
+      ]
+    },
+    {
+      "code": "ref_dinner_braised_carrots",
+      "name": "Морковь, припущенная со сливочным маслом",
+      "description": "Справочный рецепт по технологической карте. КБЖУ расчётные, стоимость ориентировочная.",
+      "difficulty": 2,
+      "cookMinutes": 25,
+      "yieldGrams": 200,
+      "portionGrams": 200,
+      "kcal": 65.585,
+      "protein": 1.0253,
+      "fat": 2.6913,
+      "carbs": 10.3003,
+      "nutritionBasis": "Техкарта № 7.14. Первичный PDF: https://shkolagordino-r43.gosweb.gosuslugi.ru/netcat_files/47/2859/10._MR_2.4.0162_19.2.4._Gigiena_detej_i_misya_ogranicheniyami_v_pitanii.pdf ; таблица: https://meganorm.ru/mega_doc/dop1/8/spravochnaya_informatsiya_sanitarno-epidemiologicheskoe/2/mr_2_4_0162-19_2_4_gigiena_detey_i_podrostkov_osobennosti.html#Par6341 . КБЖУ рассчитаны по справочным значениям USDA SR Legacy на массы съедобных продуктов и нормативный готовый выход. Фото похожего блюда: Sautéed Carrots (12912460873).jpg. Автор: Ryan Snyder. Источник: https://commons.wikimedia.org/wiki/File:Saut%C3%A9ed_Carrots_(12912460873).jpg. Фото похожего блюда. На снимке обжаренная морковь. Версия Wikimedia Commons шириной 960 пикселей, дополнительной обработки нет. Лицензия: CC BY 2.0 — https://creativecommons.org/licenses/by/2.0/.",
+      "imagePath": "/images/photos/ref_dinner_braised_carrots.jpg",
+      "imageAlt": "Фото похожего блюда: Морковь, припущенная со сливочным маслом",
+      "imageSource": "Фото похожего блюда: Sautéed Carrots (12912460873).jpg. Автор: Ryan Snyder. Источник: https://commons.wikimedia.org/wiki/File:Saut%C3%A9ed_Carrots_(12912460873).jpg. Фото похожего блюда. На снимке обжаренная морковь. Версия Wikimedia Commons шириной 960 пикселей, дополнительной обработки нет.",
+      "imageLicense": "CC BY 2.0 — https://creativecommons.org/licenses/by/2.0/",
+      "primaryFeedType": "DINNER",
+      "mealTypes": [
+        "DINNER"
+      ],
+      "ingredients": [
+        {
+          "ingredient": "carrot",
+          "grams": 215
+        },
+        {
+          "ingredient": "water",
+          "grams": 40
+        },
+        {
+          "ingredient": "salt",
+          "grams": 0.5
+        },
+        {
+          "ingredient": "ref_butter",
+          "grams": 6
+        }
+      ],
+      "steps": [
+        "Очистите морковь, промойте и нарежьте небольшими кубиками.",
+        "Добавьте воду, соль и масло. Припустите под крышкой на слабом огне до мягкости."
+      ],
+      "tags": [
+        "home",
+        "catalog_vegetable"
+      ]
+    },
+    {
+      "code": "ref_lunch_carrot_peas",
+      "name": "Морковь, тушённая с зелёным горошком",
+      "description": "Справочный рецепт по технологической карте. КБЖУ расчётные, стоимость ориентировочная.",
+      "difficulty": 2,
+      "cookMinutes": 30,
+      "yieldGrams": 200,
+      "portionGrams": 200,
+      "kcal": 58.755,
+      "protein": 1.8153,
+      "fat": 1.4842,
+      "carbs": 10.3309,
+      "nutritionBasis": "Техкарта № 7.11. Первичный PDF: https://shkolagordino-r43.gosweb.gosuslugi.ru/netcat_files/47/2859/10._MR_2.4.0162_19.2.4._Gigiena_detej_i_misya_ogranicheniyami_v_pitanii.pdf ; таблица: https://meganorm.ru/mega_doc/dop1/8/spravochnaya_informatsiya_sanitarno-epidemiologicheskoe/2/mr_2_4_0162-19_2_4_gigiena_detey_i_podrostkov_osobennosti.html#Par6078 . КБЖУ рассчитаны по справочным значениям USDA SR Legacy на массы съедобных продуктов и нормативный готовый выход. Фото похожего блюда: Boiled peas and carrots in bowl.jpg. Автор: Kapsuglan. Источник: https://commons.wikimedia.org/wiki/File:Boiled_peas_and_carrots_in_bowl.jpg. Фото похожего блюда. Способ приготовления отличается. Версия Wikimedia Commons шириной 960 пикселей, дополнительной обработки нет. Лицензия: CC BY-SA 4.0 — https://creativecommons.org/licenses/by-sa/4.0/.",
+      "imagePath": "/images/photos/ref_lunch_carrot_peas.jpg",
+      "imageAlt": "Фото похожего блюда: Морковь, тушённая с зелёным горошком",
+      "imageSource": "Фото похожего блюда: Boiled peas and carrots in bowl.jpg. Автор: Kapsuglan. Источник: https://commons.wikimedia.org/wiki/File:Boiled_peas_and_carrots_in_bowl.jpg. Фото похожего блюда. Способ приготовления отличается. Версия Wikimedia Commons шириной 960 пикселей, дополнительной обработки нет.",
+      "imageLicense": "CC BY-SA 4.0 — https://creativecommons.org/licenses/by-sa/4.0/",
+      "primaryFeedType": "LUNCH",
+      "mealTypes": [
+        "LUNCH"
+      ],
+      "ingredients": [
+        {
+          "ingredient": "carrot",
+          "grams": 150
+        },
+        {
+          "ingredient": "ref_peas",
+          "grams": 50
+        },
+        {
+          "ingredient": "water",
+          "grams": 100
+        },
+        {
+          "ingredient": "salt",
+          "grams": 0.5
+        },
+        {
+          "ingredient": "ref_butter",
+          "grams": 3
+        }
+      ],
+      "steps": [
+        "Нарежьте морковь и припустите в части отмеренной воды до мягкости. Горошек отделите от заливки.",
+        "Добавьте горошек, оставшуюся воду, соль и масло. Потушите и подавайте тёплым."
+      ],
+      "tags": [
+        "home",
+        "catalog_vegetable"
+      ]
+    },
+    {
+      "code": "ref_snack_green_peas_oil",
+      "name": "Зелёный горошек с подсолнечным маслом",
+      "description": "Справочный рецепт по технологической карте. КБЖУ расчётные, стоимость ориентировочная.",
+      "difficulty": 0,
+      "cookMinutes": 5,
+      "yieldGrams": 70,
+      "portionGrams": 70,
+      "kcal": 138.8571,
+      "protein": 4.0411,
+      "fat": 8.8914,
+      "carbs": 11.5017,
+      "nutritionBasis": "Техкарта № 8.16. Первичный PDF: https://shkolagordino-r43.gosweb.gosuslugi.ru/netcat_files/47/2859/10._MR_2.4.0162_19.2.4._Gigiena_detej_i_misya_ogranicheniyami_v_pitanii.pdf ; таблица: https://meganorm.ru/mega_doc/dop1/8/spravochnaya_informatsiya_sanitarno-epidemiologicheskoe/2/mr_2_4_0162-19_2_4_gigiena_detey_i_podrostkov_osobennosti.html#Par3522 . КБЖУ рассчитаны по справочным значениям USDA SR Legacy на массы съедобных продуктов и нормативный готовый выход. Фото похожего блюда: Boiled green peas.jpg. Автор: Nana Pearls. Источник: https://commons.wikimedia.org/wiki/File:Boiled_green_peas.jpg. Фото похожего блюда. Масло и способ обработки по снимку не определяются. Версия Wikimedia Commons шириной 960 пикселей, дополнительной обработки нет. Лицензия: CC0 1.0 — https://creativecommons.org/publicdomain/zero/1.0/.",
+      "imagePath": "/images/photos/ref_snack_green_peas_oil.jpg",
+      "imageAlt": "Фото похожего блюда: Зелёный горошек с подсолнечным маслом",
+      "imageSource": "Фото похожего блюда: Boiled green peas.jpg. Автор: Nana Pearls. Источник: https://commons.wikimedia.org/wiki/File:Boiled_green_peas.jpg. Фото похожего блюда. Масло и способ обработки по снимку не определяются. Версия Wikimedia Commons шириной 960 пикселей, дополнительной обработки нет.",
+      "imageLicense": "CC0 1.0 — https://creativecommons.org/publicdomain/zero/1.0/",
+      "primaryFeedType": "SNACK",
+      "mealTypes": [
+        "SNACK"
+      ],
+      "ingredients": [
+        {
+          "ingredient": "ref_peas",
+          "grams": 64
+        },
+        {
+          "ingredient": "oil",
+          "grams": 6
+        }
+      ],
+      "steps": [
+        "Отделите горошек от консервной заливки. Отмерьте съедобную часть, добавьте масло и перемешайте перед подачей."
+      ],
+      "tags": [
+        "home",
+        "catalog_legume"
+      ]
+    },
+    {
+      "code": "ref_dinner_beets_white_sauce",
+      "name": "Свёкла в молочном соусе",
+      "description": "Справочный рецепт по технологической карте. КБЖУ расчётные, стоимость ориентировочная.",
+      "difficulty": 2,
+      "cookMinutes": 55,
+      "yieldGrams": 200,
+      "portionGrams": 200,
+      "kcal": 63.95,
+      "protein": 2.279,
+      "fat": 1.6519,
+      "carbs": 10.7778,
+      "nutritionBasis": "Техкарта № 7.18. Первичный PDF: https://shkolagordino-r43.gosweb.gosuslugi.ru/netcat_files/47/2859/10._MR_2.4.0162_19.2.4._Gigiena_detej_i_misya_ogranicheniyami_v_pitanii.pdf ; таблица: https://meganorm.ru/mega_doc/dop1/8/spravochnaya_informatsiya_sanitarno-epidemiologicheskoe/2/mr_2_4_0162-19_2_4_gigiena_detey_i_podrostkov_osobennosti.html#Par6729 . КБЖУ рассчитаны по справочным значениям USDA SR Legacy на массы съедобных продуктов и нормативный готовый выход. Фото похожего блюда: Liat Portal for Foodie Disorder - Moroccan beet salad.jpg. Автор: Liat Portal (HaJunkiyada). Источник: https://commons.wikimedia.org/wiki/File:Liat_Portal_for_Foodie_Disorder_-_Moroccan_beet_salad.jpg. На фото салат из готовой свёклы с зеленью. Молочный соус в рецепте карточки на фото не показан. Версия Wikimedia Commons шириной 960 пикселей, дополнительной обработки нет. Лицензия: CC BY-SA 4.0 — https://creativecommons.org/licenses/by-sa/4.0/.",
+      "imagePath": "/images/photos/ref_dinner_beets_white_sauce.jpg",
+      "imageAlt": "Фото похожего блюда: Свёкла в молочном соусе",
+      "imageSource": "Фото похожего блюда: Liat Portal for Foodie Disorder - Moroccan beet salad.jpg. Автор: Liat Portal (HaJunkiyada). Источник: https://commons.wikimedia.org/wiki/File:Liat_Portal_for_Foodie_Disorder_-_Moroccan_beet_salad.jpg. На фото салат из готовой свёклы с зеленью. Молочный соус в рецепте карточки на фото не показан. Версия Wikimedia Commons шириной 960 пикселей, дополнительной обработки нет.",
+      "imageLicense": "CC BY-SA 4.0 — https://creativecommons.org/licenses/by-sa/4.0/",
+      "primaryFeedType": "DINNER",
+      "mealTypes": [
+        "DINNER"
+      ],
+      "ingredients": [
+        {
+          "ingredient": "ref_beet",
+          "grams": 189
+        },
+        {
+          "ingredient": "ref_milk",
+          "grams": 41
+        },
+        {
+          "ingredient": "ref_butter",
+          "grams": 2
+        },
+        {
+          "ingredient": "ref_flour",
+          "grams": 2
+        }
+      ],
+      "steps": [
+        "Отварите свёклу до мягкости, очистите и нарежьте.",
+        "Размешайте муку с растопленным маслом. Понемногу влейте молоко и прогрейте до загустения.",
+        "Перемешайте свёклу с соусом и потушите под крышкой на слабом огне."
+      ],
+      "tags": [
+        "home",
+        "catalog_vegetable"
+      ]
+    },
+    {
+      "code": "ref_dinner_braised_cabbage_butter",
+      "name": "Белокочанная капуста, припущенная с маслом",
+      "description": "Справочный рецепт по технологической карте. КБЖУ расчётные, стоимость ориентировочная.",
+      "difficulty": 1,
+      "cookMinutes": 25,
+      "yieldGrams": 200,
+      "portionGrams": 200,
+      "kcal": 55.305,
+      "protein": 1.3972,
+      "fat": 3.3509,
+      "carbs": 6.1794,
+      "nutritionBasis": "Техкарта № 7.8. Первичный PDF: https://shkolagordino-r43.gosweb.gosuslugi.ru/netcat_files/47/2859/10._MR_2.4.0162_19.2.4._Gigiena_detej_i_misya_ogranicheniyami_v_pitanii.pdf ; таблица: https://meganorm.ru/mega_doc/dop1/8/spravochnaya_informatsiya_sanitarno-epidemiologicheskoe/2/mr_2_4_0162-19_2_4_gigiena_detey_i_podrostkov_osobennosti.html#Par5988 . КБЖУ рассчитаны по справочным значениям USDA SR Legacy на массы съедобных продуктов и нормативный готовый выход. Фото похожего блюда: Cooked cabbage.jpg. Автор: Pavel Ševela / Wikimedia Commons. Источник: https://commons.wikimedia.org/wiki/File:Cooked_cabbage.jpg. На фото приготовленная белокочанная капуста. Способ приготовления и сливочное масло по фото не определяются. Версия Wikimedia Commons шириной 960 пикселей, дополнительной обработки нет. Лицензия: CC BY-SA 3.0 — https://creativecommons.org/licenses/by-sa/3.0/.",
+      "imagePath": "/images/photos/ref_dinner_braised_cabbage_butter.jpg",
+      "imageAlt": "Фото похожего блюда: Белокочанная капуста, припущенная с маслом",
+      "imageSource": "Фото похожего блюда: Cooked cabbage.jpg. Автор: Pavel Ševela / Wikimedia Commons. Источник: https://commons.wikimedia.org/wiki/File:Cooked_cabbage.jpg. На фото приготовленная белокочанная капуста. Способ приготовления и сливочное масло по фото не определяются. Версия Wikimedia Commons шириной 960 пикселей, дополнительной обработки нет.",
+      "imageLicense": "CC BY-SA 3.0 — https://creativecommons.org/licenses/by-sa/3.0/",
+      "primaryFeedType": "DINNER",
+      "mealTypes": [
+        "DINNER"
+      ],
+      "ingredients": [
+        {
+          "ingredient": "ref_cabbage",
+          "grams": 213
+        },
+        {
+          "ingredient": "ref_butter",
+          "grams": 8
+        },
+        {
+          "ingredient": "salt",
+          "grams": 1
+        }
+      ],
+      "steps": [
+        "Нашинкуйте подготовленную капусту небольшими кусочками.",
+        "Припустите под крышкой в небольшом количестве воды до мягкости.",
+        "Слейте лишнюю жидкость, добавьте соль и сливочное масло."
+      ],
+      "tags": [
+        "home",
+        "catalog_vegetable"
+      ]
+    },
+    {
+      "code": "ref_snack_carrot_apple_puree",
+      "name": "Тёплое пюре из моркови и яблок",
+      "description": "Справочный рецепт по технологической карте. КБЖУ расчётные, стоимость ориентировочная.",
+      "difficulty": 1,
+      "cookMinutes": 25,
+      "yieldGrams": 200,
+      "portionGrams": 200,
+      "kcal": 29.82,
+      "protein": 0.3776,
+      "fat": 0.1195,
+      "carbs": 7.5314,
+      "nutritionBasis": "Техкарта № 7.22. Первичный PDF: https://shkolagordino-r43.gosweb.gosuslugi.ru/netcat_files/47/2859/10._MR_2.4.0162_19.2.4._Gigiena_detej_i_misya_ogranicheniyami_v_pitanii.pdf ; таблица: https://meganorm.ru/mega_doc/dop1/8/spravochnaya_informatsiya_sanitarno-epidemiologicheskoe/2/mr_2_4_0162-19_2_4_gigiena_detey_i_podrostkov_osobennosti.html#Par6917 . КБЖУ рассчитаны по справочным значениям USDA SR Legacy на массы съедобных продуктов и нормативный готовый выход. Фото похожего блюда: Roasted Carrot and Apple Soup (29364253570).jpg. Автор: A Healthier Michigan. Источник: https://commons.wikimedia.org/wiki/File:Roasted_Carrot_and_Apple_Soup_(29364253570).jpg. На фото суп-пюре из моркови и яблок с гарниром. Густота и подача отличаются от рецепта карточки. Версия Wikimedia Commons шириной 960 пикселей, дополнительной обработки нет. Лицензия: CC BY-SA 2.0 — https://creativecommons.org/licenses/by-sa/2.0/.",
+      "imagePath": "/images/photos/ref_snack_carrot_apple_puree.jpg",
+      "imageAlt": "Фото похожего блюда: Тёплое пюре из моркови и яблок",
+      "imageSource": "Фото похожего блюда: Roasted Carrot and Apple Soup (29364253570).jpg. Автор: A Healthier Michigan. Источник: https://commons.wikimedia.org/wiki/File:Roasted_Carrot_and_Apple_Soup_(29364253570).jpg. На фото суп-пюре из моркови и яблок с гарниром. Густота и подача отличаются от рецепта карточки. Версия Wikimedia Commons шириной 960 пикселей, дополнительной обработки нет.",
+      "imageLicense": "CC BY-SA 2.0 — https://creativecommons.org/licenses/by-sa/2.0/",
+      "primaryFeedType": "SNACK",
+      "mealTypes": [
+        "SNACK"
+      ],
+      "ingredients": [
+        {
+          "ingredient": "carrot",
+          "grams": 60
+        },
+        {
+          "ingredient": "ref_apple_peeled",
+          "grams": 73
+        },
+        {
+          "ingredient": "water",
+          "grams": 100
+        }
+      ],
+      "steps": [
+        "Очистите морковь и яблоко, удалите сердцевину яблока. Мелко нарежьте.",
+        "Припустите морковь и яблоко с частью отмеренной воды до мягкости.",
+        "Измельчите до однородности, добавьте оставшуюся воду и прогрейте."
+      ],
+      "tags": [
+        "home",
+        "catalog_vegetable"
+      ]
+    },
+    {
+      "code": "ref_breakfast_steamed_cottage_souffle",
+      "name": "Паровое творожное суфле без сахара",
+      "description": "Справочный рецепт по технологической карте. КБЖУ расчётные, стоимость ориентировочная.",
+      "difficulty": 2,
+      "cookMinutes": 55,
+      "yieldGrams": 85,
+      "portionGrams": 85,
+      "kcal": 120.2118,
+      "protein": 10.5894,
+      "fat": 3.3786,
+      "carbs": 11.3711,
+      "nutritionBasis": "Техкарта № 5.46. Первичный PDF: https://shkolagordino-r43.gosweb.gosuslugi.ru/netcat_files/47/2859/10._MR_2.4.0162_19.2.4._Gigiena_detej_i_misya_ogranicheniyami_v_pitanii.pdf ; таблица: https://meganorm.ru/mega_doc/dop1/8/spravochnaya_informatsiya_sanitarno-epidemiologicheskoe/2/mr_2_4_0162-19_2_4_gigiena_detey_i_podrostkov_osobennosti.html#Par9116 . КБЖУ рассчитаны по справочным значениям USDA SR Legacy на массы съедобных продуктов и нормативный готовый выход. Фото похожего блюда: Запіканка сирна з родзинками 02.jpg. Автор: Berser25. Источник: https://commons.wikimedia.org/wiki/File:%D0%97%D0%B0%D0%BF%D1%96%D0%BA%D0%B0%D0%BD%D0%BA%D0%B0_%D1%81%D0%B8%D1%80%D0%BD%D0%B0_%D0%B7_%D1%80%D0%BE%D0%B4%D0%B7%D0%B8%D0%BD%D0%BA%D0%B0%D0%BC%D0%B8_02.jpg. На снимке запечённый творог с изюмом. Суфле в карточке готовится на пару и без изюма. Версия Wikimedia Commons шириной 960 пикселей, дополнительной обработки нет. Лицензия: CC BY-SA 4.0 — https://creativecommons.org/licenses/by-sa/4.0/.",
+      "imagePath": "/images/photos/ref_breakfast_steamed_cottage_souffle.jpg",
+      "imageAlt": "Фото похожего блюда: Паровое творожное суфле без сахара",
+      "imageSource": "Фото похожего блюда: Запіканка сирна з родзинками 02.jpg. Автор: Berser25. Источник: https://commons.wikimedia.org/wiki/File:%D0%97%D0%B0%D0%BF%D1%96%D0%BA%D0%B0%D0%BD%D0%BA%D0%B0_%D1%81%D0%B8%D1%80%D0%BD%D0%B0_%D0%B7_%D1%80%D0%BE%D0%B4%D0%B7%D0%B8%D0%BD%D0%BA%D0%B0%D0%BC%D0%B8_02.jpg. На снимке запечённый творог с изюмом. Суфле в карточке готовится на пару и без изюма. Версия Wikimedia Commons шириной 960 пикселей, дополнительной обработки нет.",
+      "imageLicense": "CC BY-SA 4.0 — https://creativecommons.org/licenses/by-sa/4.0/",
+      "primaryFeedType": "BREAKFAST",
+      "mealTypes": [
+        "BREAKFAST"
+      ],
+      "ingredients": [
+        {
+          "ingredient": "ref_cottage_nonfat",
+          "grams": 60
+        },
+        {
+          "ingredient": "ref_flour",
+          "grams": 6
+        },
+        {
+          "ingredient": "ref_milk",
+          "grams": 21
+        },
+        {
+          "ingredient": "egg",
+          "grams": 12
+        },
+        {
+          "ingredient": "ref_butter",
+          "grams": 1
+        }
+      ],
+      "steps": [
+        "Протрите творог. Размешайте с желтком, молоком и мукой до однородности.",
+        "Взбейте белок и аккуратно вмешайте его в творожную массу. Переложите в форму, разровняйте и смажьте верх маслом.",
+        "Готовьте на пару 35–45 минут, пока масса не схватится."
+      ],
+      "tags": [
+        "home",
+        "catalog_dairy"
+      ]
+    },
+    {
+      "code": "ref_snack_beet_caviar",
+      "name": "Свекольная икра с луком",
+      "description": "Справочный рецепт по технологической карте. КБЖУ расчётные, стоимость ориентировочная.",
+      "difficulty": 1,
+      "cookMinutes": 55,
+      "yieldGrams": 60,
+      "portionGrams": 60,
+      "kcal": 120.3667,
+      "protein": 1.669,
+      "fat": 8.5063,
+      "carbs": 10.472,
+      "nutritionBasis": "Техкарта № 8.9а. Первичный PDF: https://shkolagordino-r43.gosweb.gosuslugi.ru/netcat_files/47/2859/10._MR_2.4.0162_19.2.4._Gigiena_detej_i_misya_ogranicheniyami_v_pitanii.pdf ; таблица: https://meganorm.ru/mega_doc/dop1/8/spravochnaya_informatsiya_sanitarno-epidemiologicheskoe/2/mr_2_4_0162-19_2_4_gigiena_detey_i_podrostkov_osobennosti.html#Par3244 . КБЖУ рассчитаны по справочным значениям USDA SR Legacy на массы съедобных продуктов и нормативный готовый выход. Фото похожего блюда: Свекольная икра 01.jpg. Автор: Pannet. Источник: https://commons.wikimedia.org/wiki/File:%D0%A1%D0%B2%D0%B5%D0%BA%D0%BE%D0%BB%D1%8C%D0%BD%D0%B0%D1%8F_%D0%B8%D0%BA%D1%80%D0%B0_01.jpg. На снимке свекольная икра. Состав заправки по фотографии не определяется. Версия Wikimedia Commons шириной 960 пикселей, дополнительной обработки нет. Лицензия: CC BY-SA 4.0 — https://creativecommons.org/licenses/by-sa/4.0/.",
+      "imagePath": "/images/photos/ref_snack_beet_caviar.jpg",
+      "imageAlt": "Фото похожего блюда: Свекольная икра с луком",
+      "imageSource": "Фото похожего блюда: Свекольная икра 01.jpg. Автор: Pannet. Источник: https://commons.wikimedia.org/wiki/File:%D0%A1%D0%B2%D0%B5%D0%BA%D0%BE%D0%BB%D1%8C%D0%BD%D0%B0%D1%8F_%D0%B8%D0%BA%D1%80%D0%B0_01.jpg. На снимке свекольная икра. Состав заправки по фотографии не определяется. Версия Wikimedia Commons шириной 960 пикселей, дополнительной обработки нет.",
+      "imageLicense": "CC BY-SA 4.0 — https://creativecommons.org/licenses/by-sa/4.0/",
+      "primaryFeedType": "SNACK",
+      "mealTypes": [
+        "SNACK"
+      ],
+      "ingredients": [
+        {
+          "ingredient": "ref_beet",
+          "grams": 54
+        },
+        {
+          "ingredient": "onion",
+          "grams": 12
+        },
+        {
+          "ingredient": "oil",
+          "grams": 5
+        }
+      ],
+      "steps": [
+        "Отварите свёклу до мягкости, очистите и мелко измельчите.",
+        "Мелко нарежьте лук и пассируйте его в масле. Соедините со свёклой, прогрейте и остудите."
+      ],
+      "tags": [
+        "home",
+        "catalog_vegetable"
+      ]
+    },
+    {
+      "code": "ref_snack_apple_compote_unsweetened",
+      "name": "Яблочный компот без сахара",
+      "description": "Справочный рецепт по технологической карте. КБЖУ расчётные, стоимость ориентировочная.",
+      "difficulty": 1,
+      "cookMinutes": 15,
+      "yieldGrams": 200,
+      "portionGrams": 200,
+      "kcal": 15.6,
+      "protein": 0.078,
+      "fat": 0.051,
+      "carbs": 4.143,
+      "nutritionBasis": "Техкарта № 11.5а. Первичный PDF: https://shkolagordino-r43.gosweb.gosuslugi.ru/netcat_files/47/2859/10._MR_2.4.0162_19.2.4._Gigiena_detej_i_misya_ogranicheniyami_v_pitanii.pdf ; таблица: https://meganorm.ru/mega_doc/dop1/8/spravochnaya_informatsiya_sanitarno-epidemiologicheskoe/2/mr_2_4_0162-19_2_4_gigiena_detey_i_podrostkov_osobennosti.html#Par9216 . КБЖУ рассчитаны по справочным значениям USDA SR Legacy на массы съедобных продуктов и нормативный готовый выход. Фото похожего блюда: Компот - 20261023 105050.jpg. Автор: Mykola Vasylechko / Микола Василечко. Источник: https://commons.wikimedia.org/wiki/File:%D0%9A%D0%BE%D0%BC%D0%BF%D0%BE%D1%82_-_20261023_105050.jpg. На снимке компот из яблок, груш и слив. В рецепте карточки используются только яблоки и вода. Версия Wikimedia Commons шириной 960 пикселей, дополнительной обработки нет. Лицензия: CC BY-SA 4.0 — https://creativecommons.org/licenses/by-sa/4.0/.",
+      "imagePath": "/images/photos/ref_snack_apple_compote_unsweetened.jpg",
+      "imageAlt": "Фото похожего блюда: Яблочный компот без сахара",
+      "imageSource": "Фото похожего блюда: Компот - 20261023 105050.jpg. Автор: Mykola Vasylechko / Микола Василечко. Источник: https://commons.wikimedia.org/wiki/File:%D0%9A%D0%BE%D0%BC%D0%BF%D0%BE%D1%82_-_20261023_105050.jpg. На снимке компот из яблок, груш и слив. В рецепте карточки используются только яблоки и вода. Версия Wikimedia Commons шириной 960 пикселей, дополнительной обработки нет.",
+      "imageLicense": "CC BY-SA 4.0 — https://creativecommons.org/licenses/by-sa/4.0/",
+      "primaryFeedType": "SNACK",
+      "mealTypes": [
+        "SNACK"
+      ],
+      "ingredients": [
+        {
+          "ingredient": "apple",
+          "grams": 60
+        },
+        {
+          "ingredient": "water",
+          "grams": 150
+        }
+      ],
+      "steps": [
+        "Промойте яблоки, удалите сердцевины и нарежьте небольшими дольками.",
+        "Залейте водой, доведите до кипения и варите 5–10 минут. Снимите с огня и дайте настояться."
+      ],
+      "tags": [
+        "home",
+        "catalog_fruit"
+      ]
+    },
+    {
+      "code": "ref_dinner_vegetables_milk_sauce",
+      "name": "Овощи в молочном соусе",
+      "description": "Справочный рецепт по технологической карте. КБЖУ расчётные, стоимость ориентировочная.",
+      "difficulty": 2,
+      "cookMinutes": 40,
+      "yieldGrams": 220,
+      "portionGrams": 220,
+      "kcal": 77.85,
+      "protein": 2.63,
+      "fat": 2.7353,
+      "carbs": 11.2887,
+      "nutritionBasis": "Техкарта № 7.4. Первичный PDF: https://shkolagordino-r43.gosweb.gosuslugi.ru/netcat_files/47/2859/10._MR_2.4.0162_19.2.4._Gigiena_detej_i_misya_ogranicheniyami_v_pitanii.pdf ; таблица: https://meganorm.ru/mega_doc/dop1/8/spravochnaya_informatsiya_sanitarno-epidemiologicheskoe/2/mr_2_4_0162-19_2_4_gigiena_detey_i_podrostkov_osobennosti.html#Par5581 . КБЖУ рассчитаны по справочным значениям USDA SR Legacy на массы съедобных продуктов и нормативный готовый выход. Фото похожего блюда: Savory vegetable casserole layered with carrots, peas, and creamy topping served in a glass dish on a wooden table.jpg. Автор: Shixart1985 / Nenad Stojković. Источник: https://commons.wikimedia.org/wiki/File:Savory_vegetable_casserole_layered_with_carrots%2C_peas%2C_and_creamy_topping_served_in_a_glass_dish_on_a_wooden_table.jpg. На снимке овощная запеканка с морковью, горошком и сливочным слоем. Рецепт карточки предусматривает тушение в молочном соусе. Версия Wikimedia Commons шириной 960 пикселей, дополнительной обработки нет. Лицензия: CC BY 2.0 — https://creativecommons.org/licenses/by/2.0/.",
+      "imagePath": "/images/photos/ref_dinner_vegetables_milk_sauce.jpg",
+      "imageAlt": "Фото похожего блюда: Овощи в молочном соусе",
+      "imageSource": "Фото похожего блюда: Savory vegetable casserole layered with carrots, peas, and creamy topping served in a glass dish on a wooden table.jpg. Автор: Shixart1985 / Nenad Stojković. Источник: https://commons.wikimedia.org/wiki/File:Savory_vegetable_casserole_layered_with_carrots%2C_peas%2C_and_creamy_topping_served_in_a_glass_dish_on_a_wooden_table.jpg. На снимке овощная запеканка с морковью, горошком и сливочным слоем. Рецепт карточки предусматривает тушение в молочном соусе. Версия Wikimedia Commons шириной 960 пикселей, дополнительной обработки нет.",
+      "imageLicense": "CC BY 2.0 — https://creativecommons.org/licenses/by/2.0/",
+      "primaryFeedType": "DINNER",
+      "mealTypes": [
+        "DINNER"
+      ],
+      "ingredients": [
+        {
+          "ingredient": "carrot",
+          "grams": 48
+        },
+        {
+          "ingredient": "ref_potato",
+          "grams": 46
+        },
+        {
+          "ingredient": "ref_peas",
+          "grams": 22
+        },
+        {
+          "ingredient": "ref_cabbage",
+          "grams": 48
+        },
+        {
+          "ingredient": "ref_milk",
+          "grams": 75
+        },
+        {
+          "ingredient": "ref_flour",
+          "grams": 4
+        },
+        {
+          "ingredient": "ref_butter",
+          "grams": 4
+        },
+        {
+          "ingredient": "salt",
+          "grams": 1.2
+        }
+      ],
+      "steps": [
+        "Нарежьте картофель кубиками, отварите и слейте воду. Горошек прогрейте отдельно и дайте жидкости стечь.",
+        "Мелко нарежьте морковь и капусту. Припустите до полуготовности в небольшом количестве воды.",
+        "Подсушите муку, разведите её молоком. Соедините овощи и горошек, добавьте соус, масло и соль. Тушите под крышкой ещё 5–10 минут."
+      ],
+      "tags": [
+        "home",
+        "catalog_vegetable"
+      ]
+    },
+    {
+      "code": "ref_lunch_oat_vegetable_soup",
+      "name": "Овсяный суп с овощами",
+      "description": "Справочный рецепт по технологической карте. КБЖУ расчётные, стоимость ориентировочная.",
+      "difficulty": 1,
+      "cookMinutes": 50,
+      "yieldGrams": 350,
+      "portionGrams": 350,
+      "kcal": 31.9789,
+      "protein": 0.8483,
+      "fat": 0.8666,
+      "carbs": 5.3931,
+      "nutritionBasis": "Техкарта № 1.4а. Первичный PDF: https://shkolagordino-r43.gosweb.gosuslugi.ru/netcat_files/47/2859/10._MR_2.4.0162_19.2.4._Gigiena_detej_i_misya_ogranicheniyami_v_pitanii.pdf ; таблица: https://meganorm.ru/mega_doc/dop1/8/spravochnaya_informatsiya_sanitarno-epidemiologicheskoe/2/mr_2_4_0162-19_2_4_gigiena_detey_i_podrostkov_osobennosti.html#Par5114 . КБЖУ рассчитаны по справочным значениям USDA SR Legacy на массы съедобных продуктов и нормативный готовый выход. Фото похожего блюда: Simple vegetable soup 2009.jpg. Автор: Scott Teresi. Источник: https://commons.wikimedia.org/wiki/File:Simple_vegetable_soup_2009.jpg. На фото овощной суп по другому рецепту. Овсяные хлопья по фото не определяются. Версия Wikimedia Commons шириной 960 пикселей, дополнительной обработки нет. Лицензия: CC BY-SA 2.0 — https://creativecommons.org/licenses/by-sa/2.0/.",
+      "imagePath": "/images/photos/ref_lunch_oat_vegetable_soup.jpg",
+      "imageAlt": "Фото похожего блюда: Овсяный суп с овощами",
+      "imageSource": "Фото похожего блюда: Simple vegetable soup 2009.jpg. Автор: Scott Teresi. Источник: https://commons.wikimedia.org/wiki/File:Simple_vegetable_soup_2009.jpg. На фото овощной суп по другому рецепту. Овсяные хлопья по фото не определяются. Версия Wikimedia Commons шириной 960 пикселей, дополнительной обработки нет.",
+      "imageLicense": "CC BY-SA 2.0 — https://creativecommons.org/licenses/by-sa/2.0/",
+      "primaryFeedType": "LUNCH",
+      "mealTypes": [
+        "LUNCH"
+      ],
+      "ingredients": [
+        {
+          "ingredient": "ref_oats",
+          "grams": 14
+        },
+        {
+          "ingredient": "ref_potato",
+          "grams": 35
+        },
+        {
+          "ingredient": "carrot",
+          "grams": 21
+        },
+        {
+          "ingredient": "onion",
+          "grams": 7
+        },
+        {
+          "ingredient": "tomato",
+          "grams": 15.7
+        },
+        {
+          "ingredient": "oil",
+          "grams": 2
+        },
+        {
+          "ingredient": "salt",
+          "grams": 0.3
+        },
+        {
+          "ingredient": "water",
+          "grams": 309
+        }
+      ],
+      "steps": [
+        "Измельчите морковь, лук и томаты и припустите с отмеренным растительным маслом.",
+        "Варите хлопья в воде 20–30 минут. Добавьте картофель, овощи и соль. Доведите картофель до мягкости."
+      ],
+      "tags": [
+        "home",
+        "catalog_soup"
+      ]
+    },
+    {
+      "code": "ref_breakfast_baked_cheese_pasta",
+      "name": "Запечённый макаронник с сыром",
+      "description": "Справочный рецепт по технологической карте. КБЖУ расчётные, стоимость ориентировочная.",
+      "difficulty": 2,
+      "cookMinutes": 30,
+      "yieldGrams": 180,
+      "portionGrams": 180,
+      "kcal": 189.1,
+      "protein": 7.2847,
+      "fat": 6.4083,
+      "carbs": 25.151,
+      "nutritionBasis": "Техкарта № 6.19. Первичный PDF: https://shkolagordino-r43.gosweb.gosuslugi.ru/netcat_files/47/2859/10._MR_2.4.0162_19.2.4._Gigiena_detej_i_misya_ogranicheniyami_v_pitanii.pdf ; таблица: https://meganorm.ru/mega_doc/dop1/8/spravochnaya_informatsiya_sanitarno-epidemiologicheskoe/2/mr_2_4_0162-19_2_4_gigiena_detey_i_podrostkov_osobennosti.html#Par4586 . КБЖУ рассчитаны по справочным значениям USDA SR Legacy на массы съедобных продуктов и нормативный готовый выход. Фото похожего блюда: Baked macaroni and cheese.jpg. Автор: Scott Veg / Thriving Vegetarian. Источник: https://commons.wikimedia.org/wiki/File:Baked_macaroni_and_cheese.jpg. На фото другая запеканка из макарон с сыром. Состав корочки отличается. Версия Wikimedia Commons шириной 960 пикселей, дополнительной обработки нет. Лицензия: CC BY 2.0 — https://creativecommons.org/licenses/by/2.0/.",
+      "imagePath": "/images/photos/ref_breakfast_baked_cheese_pasta.jpg",
+      "imageAlt": "Фото похожего блюда: Запечённый макаронник с сыром",
+      "imageSource": "Фото похожего блюда: Baked macaroni and cheese.jpg. Автор: Scott Veg / Thriving Vegetarian. Источник: https://commons.wikimedia.org/wiki/File:Baked_macaroni_and_cheese.jpg. На фото другая запеканка из макарон с сыром. Состав корочки отличается. Версия Wikimedia Commons шириной 960 пикселей, дополнительной обработки нет.",
+      "imageLicense": "CC BY 2.0 — https://creativecommons.org/licenses/by/2.0/",
+      "primaryFeedType": "BREAKFAST",
+      "mealTypes": [
+        "BREAKFAST"
+      ],
+      "ingredients": [
+        {
+          "ingredient": "ref_pasta_dry",
+          "grams": 60
+        },
+        {
+          "ingredient": "water",
+          "grams": 360
+        },
+        {
+          "ingredient": "salt",
+          "grams": 1.3
+        },
+        {
+          "ingredient": "ref_butter",
+          "grams": 6
+        },
+        {
+          "ingredient": "ref_cheese",
+          "grams": 21
+        }
+      ],
+      "steps": [
+        "Отварите макароны в подсоленной воде и откиньте на сито. Перемешайте с маслом.",
+        "Натрите сыр, соедините с макаронами и запекайте при 200 °C до румяной корочки."
+      ],
+      "tags": [
+        "home",
+        "catalog_grain"
+      ]
+    },
+    {
+      "code": "ref_lunch_split_pea_potato_soup",
+      "name": "Картофельный суп с лущёным горохом",
+      "description": "Справочный рецепт по технологической карте. КБЖУ расчётные, стоимость ориентировочная.",
+      "difficulty": 2,
+      "cookMinutes": 300,
+      "yieldGrams": 350,
+      "portionGrams": 350,
+      "kcal": 62.9829,
+      "protein": 2.4325,
+      "fat": 1.7353,
+      "carbs": 9.8455,
+      "nutritionBasis": "Техкарта № 1.16. Первичный PDF: https://shkolagordino-r43.gosweb.gosuslugi.ru/netcat_files/47/2859/10._MR_2.4.0162_19.2.4._Gigiena_detej_i_misya_ogranicheniyami_v_pitanii.pdf ; таблица: https://meganorm.ru/mega_doc/dop1/8/spravochnaya_informatsiya_sanitarno-epidemiologicheskoe/2/mr_2_4_0162-19_2_4_gigiena_detey_i_podrostkov_osobennosti.html#Par5310 . КБЖУ рассчитаны по справочным значениям USDA SR Legacy на массы съедобных продуктов и нормативный готовый выход. Фото похожего блюда: Yum! Split Pea Soup and a Grandmother of a Story.jpg. Автор: Alan Levine. Источник: https://commons.wikimedia.org/wiki/File:Yum!_Split_Pea_Soup_and_a_Grandmother_of_a_Story.jpg. На фото гороховый суп по другому рецепту. Карточка описывает картофельный суп без мяса. Версия Wikimedia Commons шириной 960 пикселей, дополнительной обработки нет. Лицензия: CC0 1.0 — https://creativecommons.org/publicdomain/zero/1.0/.",
+      "imagePath": "/images/photos/ref_lunch_split_pea_potato_soup.jpg",
+      "imageAlt": "Фото похожего блюда: Картофельный суп с лущёным горохом",
+      "imageSource": "Фото похожего блюда: Yum! Split Pea Soup and a Grandmother of a Story.jpg. Автор: Alan Levine. Источник: https://commons.wikimedia.org/wiki/File:Yum!_Split_Pea_Soup_and_a_Grandmother_of_a_Story.jpg. На фото гороховый суп по другому рецепту. Карточка описывает картофельный суп без мяса. Версия Wikimedia Commons шириной 960 пикселей, дополнительной обработки нет.",
+      "imageLicense": "CC0 1.0 — https://creativecommons.org/publicdomain/zero/1.0/",
+      "primaryFeedType": "LUNCH",
+      "mealTypes": [
+        "LUNCH"
+      ],
+      "ingredients": [
+        {
+          "ingredient": "carrot",
+          "grams": 14
+        },
+        {
+          "ingredient": "onion",
+          "grams": 5
+        },
+        {
+          "ingredient": "ref_butter",
+          "grams": 6
+        },
+        {
+          "ingredient": "ref_potato",
+          "grams": 88
+        },
+        {
+          "ingredient": "ref_split_peas",
+          "grams": 28
+        },
+        {
+          "ingredient": "water",
+          "grams": 230
+        },
+        {
+          "ingredient": "salt",
+          "grams": 0.5
+        }
+      ],
+      "steps": [
+        "Переберите и промойте горох. Замочите в части отмеренной воды на 3–4 часа.",
+        "Разварите горох. Добавьте картофель и морковь с луком, предварительно припущенные со сливочным маслом.",
+        "Влейте оставшуюся воду, посолите и варите до мягкости картофеля."
+      ],
+      "tags": [
+        "home",
+        "catalog_legume"
+      ]
+    },
+    {
+      "code": "ref_dinner_white_cabbage_tomato",
+      "name": "Тушёная капуста с томатным пюре",
+      "description": "Справочный рецепт по технологической карте. КБЖУ расчётные, стоимость ориентировочная.",
+      "difficulty": 1,
+      "cookMinutes": 35,
+      "yieldGrams": 150,
+      "portionGrams": 150,
+      "kcal": 214.36,
+      "protein": 1.7788,
+      "fat": 20.1552,
+      "carbs": 8.7304,
+      "nutritionBasis": "Техкарта № 7.7а. Первичный PDF: https://shkolagordino-r43.gosweb.gosuslugi.ru/netcat_files/47/2859/10._MR_2.4.0162_19.2.4._Gigiena_detej_i_misya_ogranicheniyami_v_pitanii.pdf ; таблица: https://meganorm.ru/mega_doc/dop1/8/spravochnaya_informatsiya_sanitarno-epidemiologicheskoe/2/mr_2_4_0162-19_2_4_gigiena_detey_i_podrostkov_osobennosti.html#Par5904 . КБЖУ рассчитаны по справочным значениям USDA SR Legacy на массы съедобных продуктов и нормативный готовый выход. Фото похожего блюда: Cooked cabbage.jpg. Автор: Pavel Ševela / Wikimedia Commons. Источник: https://commons.wikimedia.org/wiki/File:Cooked_cabbage.jpg. На фото приготовленная капуста. Томатное пюре и способ приготовления по фотографии не определяются. Версия Wikimedia Commons шириной 960 пикселей, дополнительной обработки нет. Лицензия: CC BY-SA 3.0 — https://creativecommons.org/licenses/by-sa/3.0/.",
+      "imagePath": "/images/photos/ref_dinner_braised_cabbage_butter.jpg",
+      "imageAlt": "Фото похожего блюда: Тушёная капуста с томатным пюре",
+      "imageSource": "Фото похожего блюда: Cooked cabbage.jpg. Автор: Pavel Ševela / Wikimedia Commons. Источник: https://commons.wikimedia.org/wiki/File:Cooked_cabbage.jpg. На фото приготовленная капуста. Томатное пюре и способ приготовления по фотографии не определяются. Версия Wikimedia Commons шириной 960 пикселей, дополнительной обработки нет.",
+      "imageLicense": "CC BY-SA 3.0 — https://creativecommons.org/licenses/by-sa/3.0/",
+      "primaryFeedType": "DINNER",
+      "mealTypes": [
+        "DINNER"
+      ],
+      "ingredients": [
+        {
+          "ingredient": "ref_cabbage",
+          "grams": 184
+        },
+        {
+          "ingredient": "ref_tomato_puree",
+          "grams": 8
+        },
+        {
+          "ingredient": "carrot",
+          "grams": 10
+        },
+        {
+          "ingredient": "onion",
+          "grams": 8
+        },
+        {
+          "ingredient": "oil",
+          "grams": 30
+        },
+        {
+          "ingredient": "water",
+          "grams": 150
+        }
+      ],
+      "steps": [
+        "Мелко нарежьте морковь и лук и припустите с частью воды и масла.",
+        "Нашинкуйте капусту, тушите в оставшейся воде 10–15 минут. Добавьте овощи, томатное пюре и масло. Тушите до мягкости."
+      ],
+      "tags": [
+        "home",
+        "catalog_vegetable"
+      ]
+    },
+    {
+      "code": "ref_lunch_beetroot_soup_vegetarian",
+      "name": "Свекольник с картофелем",
+      "description": "Справочный рецепт по технологической карте. КБЖУ расчётные, стоимость ориентировочная.",
+      "difficulty": 2,
+      "cookMinutes": 60,
+      "yieldGrams": 350,
+      "portionGrams": 350,
+      "kcal": 44.1829,
+      "protein": 0.8236,
+      "fat": 1.5033,
+      "carbs": 7.279,
+      "nutritionBasis": "Техкарта № 1.12. Первичный PDF: https://shkolagordino-r43.gosweb.gosuslugi.ru/netcat_files/47/2859/10._MR_2.4.0162_19.2.4._Gigiena_detej_i_misya_ogranicheniyami_v_pitanii.pdf ; таблица: https://meganorm.ru/mega_doc/dop1/8/spravochnaya_informatsiya_sanitarno-epidemiologicheskoe/2/mr_2_4_0162-19_2_4_gigiena_detey_i_podrostkov_osobennosti.html#Par11618 . КБЖУ рассчитаны по справочным значениям USDA SR Legacy на массы съедобных продуктов и нормативный готовый выход. Фото похожего блюда: Borscht.jpg. Автор: Peter Isotalo (Karmosin). Источник: https://commons.wikimedia.org/wiki/File:Borscht.jpg. На фото вегетарианский борщ с капустой. В рецепте свекольника капусты нет. Версия Wikimedia Commons шириной 960 пикселей, дополнительной обработки нет. Лицензия: CC BY-SA 3.0 — https://creativecommons.org/licenses/by-sa/3.0/.",
+      "imagePath": "/images/photos/ref_lunch_beetroot_soup_vegetarian.jpg",
+      "imageAlt": "Фото похожего блюда: Свекольник с картофелем",
+      "imageSource": "Фото похожего блюда: Borscht.jpg. Автор: Peter Isotalo (Karmosin). Источник: https://commons.wikimedia.org/wiki/File:Borscht.jpg. На фото вегетарианский борщ с капустой. В рецепте свекольника капусты нет. Версия Wikimedia Commons шириной 960 пикселей, дополнительной обработки нет.",
+      "imageLicense": "CC BY-SA 3.0 — https://creativecommons.org/licenses/by-sa/3.0/",
+      "primaryFeedType": "LUNCH",
+      "mealTypes": [
+        "LUNCH"
+      ],
+      "ingredients": [
+        {
+          "ingredient": "ref_beet",
+          "grams": 84
+        },
+        {
+          "ingredient": "carrot",
+          "grams": 24
+        },
+        {
+          "ingredient": "ref_sugar",
+          "grams": 4
+        },
+        {
+          "ingredient": "onion",
+          "grams": 7
+        },
+        {
+          "ingredient": "ref_potato",
+          "grams": 60
+        },
+        {
+          "ingredient": "oil",
+          "grams": 5
+        },
+        {
+          "ingredient": "salt",
+          "grams": 0.4
+        },
+        {
+          "ingredient": "water",
+          "grams": 290
+        }
+      ],
+      "steps": [
+        "Отварите свёклу, очистите и нарежьте. Мелко нарежьте морковь и лук, припустите их с маслом.",
+        "В кипящей воде варите картофель 10–15 минут. Добавьте свёклу, морковь и лук.",
+        "В конце варки добавьте сахар и соль, прогрейте ещё несколько минут."
+      ],
+      "tags": [
+        "home",
+        "catalog_soup"
+      ]
+    },
+    {
+      "code": "ref_dinner_potato_sour_cream",
+      "name": "Картофель, запечённый в сметанном соусе",
+      "description": "Справочный рецепт по технологической карте. КБЖУ расчётные, стоимость ориентировочная.",
+      "difficulty": 2,
+      "cookMinutes": 45,
+      "yieldGrams": 270,
+      "portionGrams": 270,
+      "kcal": 119.2704,
+      "protein": 2.09,
+      "fat": 5.8296,
+      "carbs": 15.2368,
+      "nutritionBasis": "Техкарта № 7.5а. Первичный PDF: https://shkolagordino-r43.gosweb.gosuslugi.ru/netcat_files/47/2859/10._MR_2.4.0162_19.2.4._Gigiena_detej_i_misya_ogranicheniyami_v_pitanii.pdf ; таблица: https://meganorm.ru/mega_doc/dop1/8/spravochnaya_informatsiya_sanitarno-epidemiologicheskoe/2/mr_2_4_0162-19_2_4_gigiena_detey_i_podrostkov_osobennosti.html#Par5687 . КБЖУ рассчитаны по справочным значениям USDA SR Legacy на массы съедобных продуктов и нормативный готовый выход. Фото похожего блюда: Gratin dauphinois.jpg. Автор: Ludovic Péron. Источник: https://commons.wikimedia.org/wiki/File:Gratin_dauphinois.jpg. На фото картофельный гратен. Состав соуса и подача отличаются от рецепта карточки. Версия Wikimedia Commons шириной 960 пикселей, дополнительной обработки нет. Лицензия: CC BY-SA 3.0 — https://creativecommons.org/licenses/by-sa/3.0/.",
+      "imagePath": "/images/photos/ref_dinner_potato_sour_cream.jpg",
+      "imageAlt": "Фото похожего блюда: Картофель, запечённый в сметанном соусе",
+      "imageSource": "Фото похожего блюда: Gratin dauphinois.jpg. Автор: Ludovic Péron. Источник: https://commons.wikimedia.org/wiki/File:Gratin_dauphinois.jpg. На фото картофельный гратен. Состав соуса и подача отличаются от рецепта карточки. Версия Wikimedia Commons шириной 960 пикселей, дополнительной обработки нет.",
+      "imageLicense": "CC BY-SA 3.0 — https://creativecommons.org/licenses/by-sa/3.0/",
+      "primaryFeedType": "DINNER",
+      "mealTypes": [
+        "DINNER"
+      ],
+      "ingredients": [
+        {
+          "ingredient": "ref_potato",
+          "grams": 200
+        },
+        {
+          "ingredient": "salt",
+          "grams": 1.2
+        },
+        {
+          "ingredient": "ref_flour",
+          "grams": 6
+        },
+        {
+          "ingredient": "ref_butter",
+          "grams": 11
+        },
+        {
+          "ingredient": "water",
+          "grams": 55
+        },
+        {
+          "ingredient": "ref_sour_cream",
+          "grams": 34
+        }
+      ],
+      "steps": [
+        "Отварите очищенный картофель в подсоленной воде, обсушите и нарежьте ломтиками.",
+        "Разведите подсушенную муку водой и сметаной. Переложите картофель в смазанную маслом форму, залейте соусом.",
+        "Добавьте оставшееся масло и запекайте при 200 °C до румяной корочки."
+      ],
+      "tags": [
+        "home",
+        "catalog_vegetable"
+      ]
+    },
+    {
+      "code": "ref_dinner_steamed_beef_meatballs",
+      "name": "Паровые тефтели из говядины",
+      "description": "Справочный рецепт по технологической карте. КБЖУ расчётные, стоимость ориентировочная.",
+      "difficulty": 2,
+      "cookMinutes": 45,
+      "yieldGrams": 100,
+      "portionGrams": 100,
+      "kcal": 219.79,
+      "protein": 14.552,
+      "fat": 13.3992,
+      "carbs": 9.5086,
+      "nutritionBasis": "Техкарта № 2.7. Первичный PDF: https://shkolagordino-r43.gosweb.gosuslugi.ru/netcat_files/47/2859/10._MR_2.4.0162_19.2.4._Gigiena_detej_i_misya_ogranicheniyami_v_pitanii.pdf ; таблица: https://meganorm.ru/mega_doc/dop1/8/spravochnaya_informatsiya_sanitarno-epidemiologicheskoe/2/mr_2_4_0162-19_2_4_gigiena_detey_i_podrostkov_osobennosti.html#Par8104 . КБЖУ рассчитаны по справочным значениям USDA SR Legacy на массы съедобных продуктов и нормативный готовый выход. Фото похожего блюда: Tefteli.JPG. Автор: Kagor at Ukrainian Wikipedia. Источник: https://commons.wikimedia.org/wiki/File:Tefteli.JPG. На фото тефтели с гарниром. Карточка описывает паровые тефтели без гарнира. Wikimedia thumbnail downloaded unchanged; CSS object-fit may crop its display. Лицензия: CC BY-SA 3.0 — https://creativecommons.org/licenses/by-sa/3.0.",
+      "imagePath": "/images/photos/food_meat.jpg",
+      "imageAlt": "Фото похожего блюда: Паровые тефтели из говядины",
+      "imageSource": "Фото похожего блюда: Tefteli.JPG. Автор: Kagor at Ukrainian Wikipedia. Источник: https://commons.wikimedia.org/wiki/File:Tefteli.JPG. На фото тефтели с гарниром. Карточка описывает паровые тефтели без гарнира. Wikimedia thumbnail downloaded unchanged; CSS object-fit may crop its display.",
+      "imageLicense": "CC BY-SA 3.0 — https://creativecommons.org/licenses/by-sa/3.0",
+      "primaryFeedType": "DINNER",
+      "mealTypes": [
+        "DINNER"
+      ],
+      "ingredients": [
+        {
+          "ingredient": "ref_beef",
+          "grams": 70
+        },
+        {
+          "ingredient": "ref_wheat_bread",
+          "grams": 13
+        },
+        {
+          "ingredient": "water",
+          "grams": 20
+        },
+        {
+          "ingredient": "onion",
+          "grams": 33
+        },
+        {
+          "ingredient": "salt",
+          "grams": 0.9
+        },
+        {
+          "ingredient": "ref_butter",
+          "grams": 3
+        }
+      ],
+      "steps": [
+        "Замочите пшеничный хлеб без корки. Мелко нарежьте лук, бланшируйте и припустите со сливочным маслом.",
+        "Измельчите говядину, смешайте с хлебом, луком и солью. Сформуйте небольшие шарики.",
+        "Готовьте тефтели на пару 20–25 минут до готовности."
+      ],
+      "tags": [
+        "home",
+        "catalog_meat"
+      ]
+    },
+    {
+      "code": "ref_lunch_rice_beef_pilaf",
+      "name": "Плов с отварной говядиной",
+      "description": "Справочный рецепт по технологической карте. КБЖУ расчётные, стоимость ориентировочная.",
+      "difficulty": 2,
+      "cookMinutes": 95,
+      "yieldGrams": 250,
+      "portionGrams": 250,
+      "kcal": 200.98,
+      "protein": 8.043,
+      "fat": 8.7086,
+      "carbs": 21.6597,
+      "nutritionBasis": "Техкарта № 2.10а. Первичный PDF: https://shkolagordino-r43.gosweb.gosuslugi.ru/netcat_files/47/2859/10._MR_2.4.0162_19.2.4._Gigiena_detej_i_misya_ogranicheniyami_v_pitanii.pdf ; таблица: https://meganorm.ru/mega_doc/dop1/8/spravochnaya_informatsiya_sanitarno-epidemiologicheskoe/2/mr_2_4_0162-19_2_4_gigiena_detey_i_podrostkov_osobennosti.html#Par8410 . КБЖУ рассчитаны по справочным значениям USDA SR Legacy на массы съедобных продуктов и нормативный готовый выход. Фото похожего блюда: Plov.jpg. Автор: Atilin. Источник: https://commons.wikimedia.org/wiki/File:Plov.jpg. На фото плов с мясом на кости. В рецепте карточки используется отварная бескостная говядина. Версия Wikimedia Commons шириной 330 пикселей, дополнительной обработки нет. Лицензия: CC BY-SA 3.0 — https://creativecommons.org/licenses/by-sa/3.0/.",
+      "imagePath": "/images/photos/ref_lunch_rice_beef_pilaf.jpg",
+      "imageAlt": "Фото похожего блюда: Плов с отварной говядиной",
+      "imageSource": "Фото похожего блюда: Plov.jpg. Автор: Atilin. Источник: https://commons.wikimedia.org/wiki/File:Plov.jpg. На фото плов с мясом на кости. В рецепте карточки используется отварная бескостная говядина. Версия Wikimedia Commons шириной 330 пикселей, дополнительной обработки нет.",
+      "imageLicense": "CC BY-SA 3.0 — https://creativecommons.org/licenses/by-sa/3.0/",
+      "primaryFeedType": "LUNCH",
+      "mealTypes": [
+        "LUNCH"
+      ],
+      "ingredients": [
+        {
+          "ingredient": "ref_beef",
+          "grams": 82
+        },
+        {
+          "ingredient": "oil",
+          "grams": 9
+        },
+        {
+          "ingredient": "carrot",
+          "grams": 14
+        },
+        {
+          "ingredient": "onion",
+          "grams": 9
+        },
+        {
+          "ingredient": "salt",
+          "grams": 1.4
+        },
+        {
+          "ingredient": "rice",
+          "grams": 65
+        },
+        {
+          "ingredient": "water",
+          "grams": 137
+        }
+      ],
+      "steps": [
+        "Отварите говядину крупным куском до мягкости и нарежьте. Нарежьте морковь и лук и припустите их с маслом.",
+        "Соедините мясо, овощи и промытый рис. Посолите, залейте отмеренной водой и тушите под крышкой до готовности риса."
+      ],
+      "tags": [
+        "home",
+        "catalog_meat"
+      ]
+    },
+    {
+      "code": "ref_dinner_cod_meatballs",
+      "name": "Фрикадельки из трески",
+      "description": "Справочный рецепт по технологической карте. КБЖУ расчётные, стоимость ориентировочная.",
+      "difficulty": 2,
+      "cookMinutes": 35,
+      "yieldGrams": 100,
+      "portionGrams": 100,
+      "kcal": 103.24,
+      "protein": 14.1273,
+      "fat": 1.6378,
+      "carbs": 6.9836,
+      "nutritionBasis": "Техкарта № 3.4. Первичный PDF: https://shkolagordino-r43.gosweb.gosuslugi.ru/netcat_files/47/2859/10._MR_2.4.0162_19.2.4._Gigiena_detej_i_misya_ogranicheniyami_v_pitanii.pdf ; таблица: https://meganorm.ru/mega_doc/dop1/8/spravochnaya_informatsiya_sanitarno-epidemiologicheskoe/2/mr_2_4_0162-19_2_4_gigiena_detey_i_podrostkov_osobennosti.html#Par7396 . КБЖУ рассчитаны по справочным значениям USDA SR Legacy на массы съедобных продуктов и нормативный готовый выход. Фото похожего блюда: Fish balls.jpg. Автор: Joaquin008. Источник: https://commons.wikimedia.org/wiki/File:Fish_balls.jpg. На фото филиппинские рыбные шарики с румяной корочкой. В карточке фрикадельки из трески отвариваются. Версия Wikimedia Commons шириной 500 пикселей, дополнительной обработки нет. Лицензия: CC BY-SA 4.0 — https://creativecommons.org/licenses/by-sa/4.0/.",
+      "imagePath": "/images/photos/ref_dinner_cod_meatballs.jpg",
+      "imageAlt": "Фото похожего блюда: Фрикадельки из трески",
+      "imageSource": "Фото похожего блюда: Fish balls.jpg. Автор: Joaquin008. Источник: https://commons.wikimedia.org/wiki/File:Fish_balls.jpg. На фото филиппинские рыбные шарики с румяной корочкой. В карточке фрикадельки из трески отвариваются. Версия Wikimedia Commons шириной 500 пикселей, дополнительной обработки нет.",
+      "imageLicense": "CC BY-SA 4.0 — https://creativecommons.org/licenses/by-sa/4.0/",
+      "primaryFeedType": "DINNER",
+      "mealTypes": [
+        "DINNER"
+      ],
+      "ingredients": [
+        {
+          "ingredient": "ref_cod",
+          "grams": 77
+        },
+        {
+          "ingredient": "ref_wheat_bread",
+          "grams": 14
+        },
+        {
+          "ingredient": "water",
+          "grams": 18
+        },
+        {
+          "ingredient": "egg",
+          "grams": 9
+        },
+        {
+          "ingredient": "salt",
+          "grams": 0.4
+        }
+      ],
+      "steps": [
+        "Проверьте, что в филе нет костей. Замочите хлеб в отмеренной воде.",
+        "Измельчите филе вместе с хлебом, добавьте яйцо и соль. Перемешайте и сформуйте фрикадельки.",
+        "Отварите фрикадельки при слабом кипении до готовности."
+      ],
+      "tags": [
+        "home",
+        "catalog_fish"
+      ]
+    },
+    {
+      "code": "ref_lunch_rice_pickle_soup",
+      "name": "Рассольник с рисом",
+      "description": "Справочный рецепт по технологической карте. КБЖУ расчётные, стоимость ориентировочная.",
+      "difficulty": 2,
+      "cookMinutes": 45,
+      "yieldGrams": 350,
+      "portionGrams": 350,
+      "kcal": 33.3257,
+      "protein": 0.5849,
+      "fat": 0.9241,
+      "carbs": 5.7277,
+      "nutritionBasis": "Техкарта № 1.3б. Первичный PDF: https://shkolagordino-r43.gosweb.gosuslugi.ru/netcat_files/47/2859/10._MR_2.4.0162_19.2.4._Gigiena_detej_i_misya_ogranicheniyami_v_pitanii.pdf ; таблица: https://meganorm.ru/mega_doc/dop1/8/spravochnaya_informatsiya_sanitarno-epidemiologicheskoe/2/mr_2_4_0162-19_2_4_gigiena_detey_i_podrostkov_osobennosti.html#Par11512 . КБЖУ рассчитаны по справочным значениям USDA SR Legacy на массы съедобных продуктов и нормативный готовый выход. Фото похожего блюда: Rassolnik.jpg. Автор: A.Savin. Источник: https://commons.wikimedia.org/wiki/File:Rassolnik.jpg. На фото рассольник с солёными огурцами. Вид крупы и состав бульона по фото не определяются. Версия Wikimedia Commons шириной 960 пикселей, дополнительной обработки нет. Лицензия: CC BY-SA 3.0 — https://creativecommons.org/licenses/by-sa/3.0/.",
+      "imagePath": "/images/photos/ref_lunch_rice_pickle_soup.jpg",
+      "imageAlt": "Фото похожего блюда: Рассольник с рисом",
+      "imageSource": "Фото похожего блюда: Rassolnik.jpg. Автор: A.Savin. Источник: https://commons.wikimedia.org/wiki/File:Rassolnik.jpg. На фото рассольник с солёными огурцами. Вид крупы и состав бульона по фото не определяются. Версия Wikimedia Commons шириной 960 пикселей, дополнительной обработки нет.",
+      "imageLicense": "CC BY-SA 3.0 — https://creativecommons.org/licenses/by-sa/3.0/",
+      "primaryFeedType": "LUNCH",
+      "mealTypes": [
+        "LUNCH"
+      ],
+      "ingredients": [
+        {
+          "ingredient": "water",
+          "grams": 315
+        },
+        {
+          "ingredient": "rice",
+          "grams": 14
+        },
+        {
+          "ingredient": "ref_potato",
+          "grams": 36
+        },
+        {
+          "ingredient": "carrot",
+          "grams": 18
+        },
+        {
+          "ingredient": "onion",
+          "grams": 3.5
+        },
+        {
+          "ingredient": "ref_pickled_cucumber",
+          "grams": 21
+        },
+        {
+          "ingredient": "salt",
+          "grams": 0.3
+        },
+        {
+          "ingredient": "oil",
+          "grams": 3
+        }
+      ],
+      "steps": [
+        "Промойте рис, отварите до полуготовности и слейте воду. Припустите лук и морковь с маслом.",
+        "Доведите отмеренную воду до кипения. Варите рис 10–15 минут, затем добавьте картофель и овощи.",
+        "Нарежьте огурцы соломкой и припустите. Добавьте их в суп, посолите и варите до мягкости картофеля."
+      ],
+      "tags": [
+        "home",
+        "catalog_soup"
+      ]
+    },
+    {
+      "code": "ref_lunch_beef_vegetable_stew",
+      "name": "Овощное рагу с отварной говядиной",
+      "description": "Справочный рецепт по технологической карте. КБЖУ расчётные, стоимость ориентировочная.",
+      "difficulty": 2,
+      "cookMinutes": 105,
+      "yieldGrams": 230,
+      "portionGrams": 230,
+      "kcal": 151.6739,
+      "protein": 8.1474,
+      "fat": 8.2356,
+      "carbs": 11.2769,
+      "nutritionBasis": "Техкарта № 2.11. Первичный PDF: https://shkolagordino-r43.gosweb.gosuslugi.ru/netcat_files/47/2859/10._MR_2.4.0162_19.2.4._Gigiena_detej_i_misya_ogranicheniyami_v_pitanii.pdf ; таблица: https://meganorm.ru/mega_doc/dop1/8/spravochnaya_informatsiya_sanitarno-epidemiologicheskoe/2/mr_2_4_0162-19_2_4_gigiena_detey_i_podrostkov_osobennosti.html#Par8516 . КБЖУ рассчитаны по справочным значениям USDA SR Legacy на массы съедобных продуктов и нормативный готовый выход. Фото похожего блюда: Beef stew with potatoes, carrots, celery, and peas - Massachusetts.jpg. Автор: Daderot. Источник: https://commons.wikimedia.org/wiki/File:Beef_stew_with_potatoes%2C_carrots%2C_celery%2C_and_peas_-_Massachusetts.jpg. На фото рагу с сельдереем. Рецепт карточки сельдерей не включает. Версия Wikimedia Commons шириной 960 пикселей, дополнительной обработки нет. Лицензия: CC0 1.0 — https://creativecommons.org/publicdomain/zero/1.0/.",
+      "imagePath": "/images/photos/ref_lunch_beef_vegetable_stew.jpg",
+      "imageAlt": "Фото похожего блюда: Овощное рагу с отварной говядиной",
+      "imageSource": "Фото похожего блюда: Beef stew with potatoes, carrots, celery, and peas - Massachusetts.jpg. Автор: Daderot. Источник: https://commons.wikimedia.org/wiki/File:Beef_stew_with_potatoes%2C_carrots%2C_celery%2C_and_peas_-_Massachusetts.jpg. На фото рагу с сельдереем. Рецепт карточки сельдерей не включает. Версия Wikimedia Commons шириной 960 пикселей, дополнительной обработки нет.",
+      "imageLicense": "CC0 1.0 — https://creativecommons.org/publicdomain/zero/1.0/",
+      "primaryFeedType": "LUNCH",
+      "mealTypes": [
+        "LUNCH"
+      ],
+      "ingredients": [
+        {
+          "ingredient": "ref_beef",
+          "grams": 81
+        },
+        {
+          "ingredient": "onion",
+          "grams": 9
+        },
+        {
+          "ingredient": "carrot",
+          "grams": 35
+        },
+        {
+          "ingredient": "ref_butter",
+          "grams": 8
+        },
+        {
+          "ingredient": "ref_potato",
+          "grams": 91
+        },
+        {
+          "ingredient": "ref_peas",
+          "grams": 18
+        },
+        {
+          "ingredient": "tomato",
+          "grams": 13
+        },
+        {
+          "ingredient": "salt",
+          "grams": 0.9
+        },
+        {
+          "ingredient": "ref_flour",
+          "grams": 4
+        },
+        {
+          "ingredient": "water",
+          "grams": 75
+        }
+      ],
+      "steps": [
+        "Отварите говядину до мягкости и нарежьте. Мелко нарежьте лук и морковь, припустите их с маслом и частью воды.",
+        "Нарежьте картофель кубиками и отварите до полуготовности. Добавьте горошек, томаты, мясо и припущенные овощи.",
+        "Разведите подсушенную муку оставшейся водой. Залейте рагу соусом и тушите до мягкости овощей. Посолите перед окончанием приготовления."
+      ],
+      "tags": [
+        "home",
+        "catalog_meat"
+      ]
+    },
+    {
+      "code": "ref_dinner_boiled_beef_stroganoff",
+      "name": "Бефстроганов из отварной говядины",
+      "description": "Справочный рецепт по технологической карте. КБЖУ расчётные, стоимость ориентировочная.",
+      "difficulty": 2,
+      "cookMinutes": 100,
+      "yieldGrams": 105,
+      "portionGrams": 105,
+      "kcal": 277.6095,
+      "protein": 17.9547,
+      "fat": 19.4751,
+      "carbs": 6.67,
+      "nutritionBasis": "Техкарта № 2.3. Первичный PDF: https://shkolagordino-r43.gosweb.gosuslugi.ru/netcat_files/47/2859/10._MR_2.4.0162_19.2.4._Gigiena_detej_i_misya_ogranicheniyami_v_pitanii.pdf ; таблица: https://meganorm.ru/mega_doc/dop1/8/spravochnaya_informatsiya_sanitarno-epidemiologicheskoe/2/mr_2_4_0162-19_2_4_gigiena_detey_i_podrostkov_osobennosti.html#Par7696 . КБЖУ рассчитаны по справочным значениям USDA SR Legacy на массы съедобных продуктов и нормативный готовый выход. Фото похожего блюда: Boeuf Stroganoff mit Kartoffelgratin und Erbsen.jpg. Автор: Manfred & Barbara Aulbach. Источник: https://commons.wikimedia.org/wiki/File:Boeuf_Stroganoff_mit_Kartoffelgratin_und_Erbsen.jpg. На фото бефстроганов с картофельным гратеном и горошком. Гарнир не входит в рецепт карточки. Версия Wikimedia Commons шириной 960 пикселей, дополнительной обработки нет. Лицензия: CC BY-SA 3.0 — https://creativecommons.org/licenses/by-sa/3.0/.",
+      "imagePath": "/images/photos/ref_dinner_boiled_beef_stroganoff.jpg",
+      "imageAlt": "Фото похожего блюда: Бефстроганов из отварной говядины",
+      "imageSource": "Фото похожего блюда: Boeuf Stroganoff mit Kartoffelgratin und Erbsen.jpg. Автор: Manfred & Barbara Aulbach. Источник: https://commons.wikimedia.org/wiki/File:Boeuf_Stroganoff_mit_Kartoffelgratin_und_Erbsen.jpg. На фото бефстроганов с картофельным гратеном и горошком. Гарнир не входит в рецепт карточки. Версия Wikimedia Commons шириной 960 пикселей, дополнительной обработки нет.",
+      "imageLicense": "CC BY-SA 3.0 — https://creativecommons.org/licenses/by-sa/3.0/",
+      "primaryFeedType": "DINNER",
+      "mealTypes": [
+        "DINNER"
+      ],
+      "ingredients": [
+        {
+          "ingredient": "ref_beef",
+          "grams": 89
+        },
+        {
+          "ingredient": "salt",
+          "grams": 0.9
+        },
+        {
+          "ingredient": "carrot",
+          "grams": 5
+        },
+        {
+          "ingredient": "ref_milk",
+          "grams": 45
+        },
+        {
+          "ingredient": "ref_flour",
+          "grams": 5
+        },
+        {
+          "ingredient": "ref_sour_cream",
+          "grams": 12
+        },
+        {
+          "ingredient": "ref_butter",
+          "grams": 4
+        }
+      ],
+      "steps": [
+        "Отварите говядину, остудите и нарежьте тонкими полосками. Отдельно отварите и протрите морковь.",
+        "Разведите подсушенную муку молоком, прогрейте до загустения и вмешайте сметану.",
+        "Соедините мясо, морковь и соус, добавьте соль и масло. Томите при слабом кипении 10–15 минут."
+      ],
+      "tags": [
+        "home",
+        "catalog_meat"
+      ]
+    },
+    {
+      "code": "ref_dinner_beets_sour_cream",
+      "name": "Свёкла, тушённая в сметанном соусе",
+      "description": "Справочный рецепт по технологической карте. КБЖУ расчётные, стоимость ориентировочная.",
+      "difficulty": 2,
+      "cookMinutes": 65,
+      "yieldGrams": 200,
+      "portionGrams": 200,
+      "kcal": 70.005,
+      "protein": 1.7865,
+      "fat": 2.7614,
+      "carbs": 10.3151,
+      "nutritionBasis": "Техкарта № 7.16. Первичный PDF: https://shkolagordino-r43.gosweb.gosuslugi.ru/netcat_files/47/2859/10._MR_2.4.0162_19.2.4._Gigiena_detej_i_misya_ogranicheniyami_v_pitanii.pdf ; таблица: https://meganorm.ru/mega_doc/dop1/8/spravochnaya_informatsiya_sanitarno-epidemiologicheskoe/2/mr_2_4_0162-19_2_4_gigiena_detey_i_podrostkov_osobennosti.html#Par6622 . КБЖУ рассчитаны по справочным значениям USDA SR Legacy на массы съедобных продуктов и нормативный готовый выход. Фото похожего блюда: Rödbetssallad.jpg. Автор: Frisko. Источник: https://commons.wikimedia.org/wiki/File:R%C3%B6dbetssallad.jpg. На фото шведский свекольный салат со светлой заправкой. Карточка описывает горячее блюдо со сметанным соусом. Версия Wikimedia Commons шириной 960 пикселей, дополнительной обработки нет. Лицензия: Public domain — https://commons.wikimedia.org/wiki/Template:PD-self.",
+      "imagePath": "/images/photos/ref_dinner_beets_sour_cream.jpg",
+      "imageAlt": "Фото похожего блюда: Свёкла, тушённая в сметанном соусе",
+      "imageSource": "Фото похожего блюда: Rödbetssallad.jpg. Автор: Frisko. Источник: https://commons.wikimedia.org/wiki/File:R%C3%B6dbetssallad.jpg. На фото шведский свекольный салат со светлой заправкой. Карточка описывает горячее блюдо со сметанным соусом. Версия Wikimedia Commons шириной 960 пикселей, дополнительной обработки нет.",
+      "imageLicense": "Public domain — https://commons.wikimedia.org/wiki/Template:PD-self",
+      "primaryFeedType": "DINNER",
+      "mealTypes": [
+        "DINNER"
+      ],
+      "ingredients": [
+        {
+          "ingredient": "ref_beet",
+          "grams": 179
+        },
+        {
+          "ingredient": "ref_sour_cream",
+          "grams": 10
+        },
+        {
+          "ingredient": "ref_flour",
+          "grams": 4
+        },
+        {
+          "ingredient": "ref_butter",
+          "grams": 4
+        },
+        {
+          "ingredient": "water",
+          "grams": 36
+        }
+      ],
+      "steps": [
+        "Отварите свёклу в кожуре, очистите и нарежьте небольшими кубиками.",
+        "Разотрите подсушенную муку с маслом и разведите водой. Проварите 7–10 минут, добавьте сметану и доведите до кипения.",
+        "Перемешайте свёклу с соусом и тушите 10–15 минут."
+      ],
+      "tags": [
+        "home",
+        "catalog_vegetable"
+      ]
+    },
+    {
+      "code": "ref_breakfast_gouda_open_sandwich",
+      "name": "Открытый бутерброд с гаудой",
+      "description": "Справочный рецепт по технологической карте. КБЖУ расчётные, стоимость ориентировочная.",
+      "difficulty": 0,
+      "cookMinutes": 5,
+      "yieldGrams": 50,
+      "portionGrams": 50,
+      "kcal": 338.1,
+      "protein": 12.877,
+      "fat": 18.341,
+      "carbs": 30.324,
+      "nutritionBasis": "Техкарта № 3. Источник: https://djvu.online/file/2miinw1zU9AUD ; таблица: Сборник рецептур блюд для питания школьников, 1987, стр. 21 . КБЖУ рассчитаны по справочным значениям USDA SR Legacy на массы съедобных продуктов и нормативный готовый выход. Фото похожего блюда: Open sandwich with cheese, tomatoes and sausages.jpg. Автор: Grain. Источник: https://commons.wikimedia.org/wiki/File:Open_sandwich_with_cheese%2C_tomatoes_and_sausages.jpg. На фото горячий бутерброд с сыром, сосисками, помидором, майонезом и зеленью. В рецепте карточки хлеб с маслом и гаудой. Версия Wikimedia Commons шириной 960 пикселей, дополнительной обработки нет. Лицензия: Public domain (PD-self) — https://commons.wikimedia.org/wiki/Template:PD-self.",
+      "imagePath": "/images/photos/ref_breakfast_gouda_open_sandwich.jpg",
+      "imageAlt": "Фото похожего блюда: Открытый бутерброд с гаудой",
+      "imageSource": "Фото похожего блюда: Open sandwich with cheese, tomatoes and sausages.jpg. Автор: Grain. Источник: https://commons.wikimedia.org/wiki/File:Open_sandwich_with_cheese%2C_tomatoes_and_sausages.jpg. На фото горячий бутерброд с сыром, сосисками, помидором, майонезом и зеленью. В рецепте карточки хлеб с маслом и гаудой. Версия Wikimedia Commons шириной 960 пикселей, дополнительной обработки нет.",
+      "imageLicense": "Public domain (PD-self) — https://commons.wikimedia.org/wiki/Template:PD-self",
+      "primaryFeedType": "BREAKFAST",
+      "mealTypes": [
+        "BREAKFAST"
+      ],
+      "ingredients": [
+        {
+          "ingredient": "ref_cheese",
+          "grams": 15
+        },
+        {
+          "ingredient": "ref_butter",
+          "grams": 5
+        },
+        {
+          "ingredient": "ref_wheat_bread",
+          "grams": 30
+        }
+      ],
+      "steps": [
+        "Отрежьте ломтик пшеничного хлеба и распределите масло. Нарежьте гауду тонкими ломтиками и положите сверху."
+      ],
+      "tags": [
+        "home",
+        "catalog_sandwich"
+      ]
+    },
+    {
+      "code": "ref_snack_jam_open_sandwich",
+      "name": "Бутерброд с фруктовым джемом",
+      "description": "Справочный рецепт по технологической карте. КБЖУ расчётные, стоимость ориентировочная.",
+      "difficulty": 0,
+      "cookMinutes": 5,
+      "yieldGrams": 55,
+      "portionGrams": 55,
+      "kcal": 311.3636,
+      "protein": 5.0391,
+      "fat": 9.2155,
+      "carbs": 52.0018,
+      "nutritionBasis": "Техкарта № 2. Источник: https://djvu.online/file/2miinw1zU9AUD ; таблица: Сборник рецептур блюд для питания школьников, 1987, стр. 21 . КБЖУ рассчитаны по справочным значениям USDA SR Legacy на массы съедобных продуктов и нормативный готовый выход. Фото похожего блюда: Fig jam.jpg. Автор: Stu Spivack. Источник: https://commons.wikimedia.org/wiki/File:Fig_jam.jpg. На фото хлеб с инжирным джемом. В рецепте карточки можно использовать фруктовый джем по вкусу. Версия Wikimedia Commons шириной 500 пикселей, дополнительной обработки нет. Лицензия: CC BY-SA 2.0 — https://creativecommons.org/licenses/by-sa/2.0/.",
+      "imagePath": "/images/photos/ref_snack_jam_open_sandwich.jpg",
+      "imageAlt": "Фото похожего блюда: Бутерброд с фруктовым джемом",
+      "imageSource": "Фото похожего блюда: Fig jam.jpg. Автор: Stu Spivack. Источник: https://commons.wikimedia.org/wiki/File:Fig_jam.jpg. На фото хлеб с инжирным джемом. В рецепте карточки можно использовать фруктовый джем по вкусу. Версия Wikimedia Commons шириной 500 пикселей, дополнительной обработки нет.",
+      "imageLicense": "CC BY-SA 2.0 — https://creativecommons.org/licenses/by-sa/2.0/",
+      "primaryFeedType": "SNACK",
+      "mealTypes": [
+        "SNACK"
+      ],
+      "ingredients": [
+        {
+          "ingredient": "ref_fruit_jam",
+          "grams": 20
+        },
+        {
+          "ingredient": "ref_butter",
+          "grams": 5
+        },
+        {
+          "ingredient": "ref_wheat_bread",
+          "grams": 30
+        }
+      ],
+      "steps": [
+        "Намажьте ломтик пшеничного хлеба сливочным маслом. Сверху распределите фруктовый джем."
+      ],
+      "tags": [
+        "home",
+        "catalog_sandwich"
+      ]
+    },
+    {
+      "code": "ref_snack_egg_open_sandwich",
+      "name": "Бутерброд с варёным яйцом",
+      "description": "Справочный рецепт по технологической карте. КБЖУ расчётные, стоимость ориентировочная.",
+      "difficulty": 0,
+      "cookMinutes": 5,
+      "yieldGrams": 55,
+      "portionGrams": 55,
+      "kcal": 266.6364,
+      "protein": 9.4791,
+      "fat": 13.0482,
+      "carbs": 27.3691,
+      "nutritionBasis": "Техкарта № 4. Источник: https://djvu.online/file/2miinw1zU9AUD ; таблица: Сборник рецептур блюд для питания школьников, 1987, стр. 22 . КБЖУ рассчитаны по справочным значениям USDA SR Legacy на массы съедобных продуктов и нормативный готовый выход. Фото похожего блюда: Slice of bread with egg (2062219074).jpg. Автор: The Next Web. Источник: https://commons.wikimedia.org/wiki/File:Slice_of_bread_with_egg_%282062219074%29.jpg. На фото тост с жареным яйцом, зеленью и соусом. В рецепте карточки используется варёное яйцо. Версия Wikimedia Commons шириной 250 пикселей, дополнительной обработки нет. Лицензия: CC BY-SA 2.0 — https://creativecommons.org/licenses/by-sa/2.0/.",
+      "imagePath": "/images/photos/ref_snack_egg_open_sandwich.jpg",
+      "imageAlt": "Фото похожего блюда: Бутерброд с варёным яйцом",
+      "imageSource": "Фото похожего блюда: Slice of bread with egg (2062219074).jpg. Автор: The Next Web. Источник: https://commons.wikimedia.org/wiki/File:Slice_of_bread_with_egg_%282062219074%29.jpg. На фото тост с жареным яйцом, зеленью и соусом. В рецепте карточки используется варёное яйцо. Версия Wikimedia Commons шириной 250 пикселей, дополнительной обработки нет.",
+      "imageLicense": "CC BY-SA 2.0 — https://creativecommons.org/licenses/by-sa/2.0/",
+      "primaryFeedType": "SNACK",
+      "mealTypes": [
+        "SNACK"
+      ],
+      "ingredients": [
+        {
+          "ingredient": "ref_egg_boiled",
+          "grams": 20
+        },
+        {
+          "ingredient": "ref_butter",
+          "grams": 5
+        },
+        {
+          "ingredient": "ref_wheat_bread",
+          "grams": 30
+        }
+      ],
+      "steps": [
+        "Смажьте пшеничный хлеб маслом. Нарежьте готовое варёное яйцо дольками и разложите по хлебу."
+      ],
+      "tags": [
+        "home",
+        "catalog_sandwich"
+      ]
+    },
+    {
+      "code": "ref_breakfast_egg_milk_curds",
+      "name": "Яичная кашка с молоком",
+      "description": "Справочный рецепт по технологической карте. КБЖУ расчётные, стоимость ориентировочная.",
+      "difficulty": 1,
+      "cookMinutes": 12,
+      "yieldGrams": 105,
+      "portionGrams": 105,
+      "kcal": 166.3333,
+      "protein": 10.81,
+      "fat": 12.3538,
+      "carbs": 2.3724,
+      "nutritionBasis": "Техкарта № 170. Источник: https://djvu.online/file/2miinw1zU9AUD ; таблица: Сборник рецептур блюд для питания школьников, 1987, стр. 98 . КБЖУ рассчитаны по справочным значениям USDA SR Legacy на массы съедобных продуктов и нормативный готовый выход. Фото похожего блюда: Scrambled egg.jpg. Автор: Marc (Marcnajera). Источник: https://commons.wikimedia.org/wiki/File:Scrambled_egg.jpg. На фото скрэмбл с кремовой текстурой. Молоко в составе по снимку не определяется. Версия Wikimedia Commons шириной 960 пикселей, дополнительной обработки нет. Лицензия: CC BY-SA 4.0 — https://creativecommons.org/licenses/by-sa/4.0/.",
+      "imagePath": "/images/photos/ref_breakfast_egg_milk_curds.jpg",
+      "imageAlt": "Фото похожего блюда: Яичная кашка с молоком",
+      "imageSource": "Фото похожего блюда: Scrambled egg.jpg. Автор: Marc (Marcnajera). Источник: https://commons.wikimedia.org/wiki/File:Scrambled_egg.jpg. На фото скрэмбл с кремовой текстурой. Молоко в составе по снимку не определяется. Версия Wikimedia Commons шириной 960 пикселей, дополнительной обработки нет.",
+      "imageLicense": "CC BY-SA 4.0 — https://creativecommons.org/licenses/by-sa/4.0/",
+      "primaryFeedType": "BREAKFAST",
+      "mealTypes": [
+        "BREAKFAST"
+      ],
+      "ingredients": [
+        {
+          "ingredient": "egg",
+          "grams": 80
+        },
+        {
+          "ingredient": "ref_milk",
+          "grams": 40
+        },
+        {
+          "ingredient": "ref_butter",
+          "grams": 5
+        }
+      ],
+      "steps": [
+        "Смешайте яйца с молоком до однородности. Добавьте масло и нагревайте на слабом огне, постоянно перемешивая.",
+        "Когда смесь загустеет и сырых участков не останется, снимите с плиты и подавайте."
+      ],
+      "tags": [
+        "home",
+        "catalog_egg"
+      ]
+    },
+    {
+      "code": "ref_breakfast_fried_egg_butter",
+      "name": "Яичница на сливочном масле",
+      "description": "Справочный рецепт по технологической карте. КБЖУ расчётные, стоимость ориентировочная.",
+      "difficulty": 1,
+      "cookMinutes": 8,
+      "yieldGrams": 40,
+      "portionGrams": 40,
+      "kcal": 232.625,
+      "protein": 12.6662,
+      "fat": 19.6487,
+      "carbs": 0.7275,
+      "nutritionBasis": "Техкарта № 171. Источник: https://djvu.online/file/2miinw1zU9AUD ; таблица: Сборник рецептур блюд для питания школьников, 1987, стр. 99 . КБЖУ рассчитаны по справочным значениям USDA SR Legacy на массы съедобных продуктов и нормативный готовый выход. Фото похожего блюда: Fried egg, sunny side up.jpg. Автор: David Benbennick. Источник: https://commons.wikimedia.org/wiki/File:Fried_egg%2C_sunny_side_up.jpg. На фото яйцо-глазунья. Вид масла по снимку не определяется. Версия Wikimedia Commons шириной 330 пикселей, дополнительной обработки нет. Лицензия: Public domain (PD-self) — https://commons.wikimedia.org/wiki/Template:PD-self.",
+      "imagePath": "/images/photos/ref_breakfast_fried_egg_butter.jpg",
+      "imageAlt": "Фото похожего блюда: Яичница на сливочном масле",
+      "imageSource": "Фото похожего блюда: Fried egg, sunny side up.jpg. Автор: David Benbennick. Источник: https://commons.wikimedia.org/wiki/File:Fried_egg%2C_sunny_side_up.jpg. На фото яйцо-глазунья. Вид масла по снимку не определяется. Версия Wikimedia Commons шириной 330 пикселей, дополнительной обработки нет.",
+      "imageLicense": "Public domain (PD-self) — https://commons.wikimedia.org/wiki/Template:PD-self",
+      "primaryFeedType": "BREAKFAST",
+      "mealTypes": [
+        "BREAKFAST"
+      ],
+      "ingredients": [
+        {
+          "ingredient": "egg",
+          "grams": 40
+        },
+        {
+          "ingredient": "ref_butter",
+          "grams": 5
+        }
+      ],
+      "steps": [
+        "Растопите масло на сковороде. Аккуратно разбейте яйцо, сохранив желток целым.",
+        "Жарьте на среднем огне до схватывания белка и загустения желтка."
+      ],
+      "tags": [
+        "home",
+        "catalog_egg"
+      ]
+    },
+    {
+      "code": "ref_breakfast_carrot_syrniki",
+      "name": "Сырники с морковью и сметаной",
+      "description": "Справочный рецепт по технологической карте. КБЖУ расчётные, стоимость ориентировочная.",
+      "difficulty": 2,
+      "cookMinutes": 35,
+      "yieldGrams": 115,
+      "portionGrams": 115,
+      "kcal": 189.5348,
+      "protein": 8.6548,
+      "fat": 6.8755,
+      "carbs": 23.4175,
+      "nutritionBasis": "Техкарта № 183. Источник: https://djvu.online/file/2miinw1zU9AUD ; таблица: Сборник рецептур блюд для питания школьников, 1987, стр. 103 . КБЖУ рассчитаны по справочным значениям USDA SR Legacy на массы съедобных продуктов и нормативный готовый выход. Фото похожего блюда: Сирники з курагою.jpg. Автор: Samurai2593. Источник: https://commons.wikimedia.org/wiki/File:%D0%A1%D0%B8%D1%80%D0%BD%D0%B8%D0%BA%D0%B8_%D0%B7_%D0%BA%D1%83%D1%80%D0%B0%D0%B3%D0%BE%D1%8E.jpg. На фото сырники с курагой. В рецепте карточки используется морковь. Версия Wikimedia Commons шириной 960 пикселей, дополнительной обработки нет. Лицензия: CC BY-SA 4.0 — https://creativecommons.org/licenses/by-sa/4.0/.",
+      "imagePath": "/images/photos/ref_breakfast_carrot_syrniki.jpg",
+      "imageAlt": "Фото похожего блюда: Сырники с морковью и сметаной",
+      "imageSource": "Фото похожего блюда: Сирники з курагою.jpg. Автор: Samurai2593. Источник: https://commons.wikimedia.org/wiki/File:%D0%A1%D0%B8%D1%80%D0%BD%D0%B8%D0%BA%D0%B8_%D0%B7_%D0%BA%D1%83%D1%80%D0%B0%D0%B3%D0%BE%D1%8E.jpg. На фото сырники с курагой. В рецепте карточки используется морковь. Версия Wikimedia Commons шириной 960 пикселей, дополнительной обработки нет.",
+      "imageLicense": "CC BY-SA 4.0 — https://creativecommons.org/licenses/by-sa/4.0/",
+      "primaryFeedType": "BREAKFAST",
+      "mealTypes": [
+        "BREAKFAST"
+      ],
+      "ingredients": [
+        {
+          "ingredient": "ref_cottage_nonfat",
+          "grams": 70
+        },
+        {
+          "ingredient": "carrot",
+          "grams": 23
+        },
+        {
+          "ingredient": "ref_butter",
+          "grams": 1.5
+        },
+        {
+          "ingredient": "ref_semolina",
+          "grams": 3
+        },
+        {
+          "ingredient": "egg",
+          "grams": 4
+        },
+        {
+          "ingredient": "ref_sugar",
+          "grams": 8
+        },
+        {
+          "ingredient": "ref_flour",
+          "grams": 12
+        },
+        {
+          "ingredient": "oil",
+          "grams": 3
+        },
+        {
+          "ingredient": "ref_sour_cream",
+          "grams": 15
+        }
+      ],
+      "steps": [
+        "Измельчите морковь, припустите со сливочным маслом и манкой, затем остудите.",
+        "Добавьте протёртый творог, яйцо, сахар и часть муки. Сформуйте сырники и обваляйте в оставшейся муке.",
+        "Подрумяньте на растительном масле с обеих сторон и доведите до готовности. Подавайте со сметаной."
+      ],
+      "tags": [
+        "home",
+        "catalog_dairy"
+      ]
+    },
+    {
+      "code": "ref_snack_beet_oil_salad",
+      "name": "Салат из свёклы с растительным маслом",
+      "description": "Справочный рецепт по технологической карте. КБЖУ расчётные, стоимость ориентировочная.",
+      "difficulty": 0,
+      "cookMinutes": 55,
+      "yieldGrams": 70,
+      "portionGrams": 70,
+      "kcal": 103.6857,
+      "protein": 1.518,
+      "fat": 7.3031,
+      "carbs": 9.0137,
+      "nutritionBasis": "Техкарта № 8.7. Первичный PDF: https://shkolagordino-r43.gosweb.gosuslugi.ru/netcat_files/47/2859/10._MR_2.4.0162_19.2.4._Gigiena_detej_i_misya_ogranicheniyami_v_pitanii.pdf ; таблица: https://meganorm.ru/mega_doc/dop1/8/spravochnaya_informatsiya_sanitarno-epidemiologicheskoe/2/mr_2_4_0162-19_2_4_gigiena_detey_i_podrostkov_osobennosti.html#Par2990 . КБЖУ рассчитаны по справочным значениям USDA SR Legacy на массы съедобных продуктов и нормативный готовый выход. Фото похожего блюда: Liat Portal for Foodie Disorder - Moroccan beet salad.jpg. Автор: Liat Portal (HaJunkiyada). Источник: https://commons.wikimedia.org/wiki/File:Liat_Portal_for_Foodie_Disorder_-_Moroccan_beet_salad.jpg. На фото свекольный салат с зеленью. В рецепте карточки используются свёкла и растительное масло. Версия Wikimedia Commons шириной 960 пикселей, дополнительной обработки нет. Лицензия: CC BY-SA 4.0 — https://creativecommons.org/licenses/by-sa/4.0/.",
+      "imagePath": "/images/photos/ref_dinner_beets_white_sauce.jpg",
+      "imageAlt": "Фото похожего блюда: Салат из свёклы с растительным маслом",
+      "imageSource": "Фото похожего блюда: Liat Portal for Foodie Disorder - Moroccan beet salad.jpg. Автор: Liat Portal (HaJunkiyada). Источник: https://commons.wikimedia.org/wiki/File:Liat_Portal_for_Foodie_Disorder_-_Moroccan_beet_salad.jpg. На фото свекольный салат с зеленью. В рецепте карточки используются свёкла и растительное масло. Версия Wikimedia Commons шириной 960 пикселей, дополнительной обработки нет.",
+      "imageLicense": "CC BY-SA 4.0 — https://creativecommons.org/licenses/by-sa/4.0/",
+      "primaryFeedType": "SNACK",
+      "mealTypes": [
+        "SNACK"
+      ],
+      "ingredients": [
+        {
+          "ingredient": "ref_beet",
+          "grams": 66
+        },
+        {
+          "ingredient": "oil",
+          "grams": 5
+        }
+      ],
+      "steps": [
+        "Отварите свёклу в кожуре до мягкости, остудите и очистите.",
+        "Нарежьте свёклу соломкой и заправьте растительным маслом перед подачей."
+      ],
+      "tags": [
+        "home",
+        "catalog_vegetable"
+      ]
+    },
+    {
+      "code": "ref_snack_tomato_dressed_salad",
+      "name": "Салат из свежих помидоров с заправкой",
+      "description": "Справочный рецепт по технологической карте. КБЖУ расчётные, стоимость ориентировочная.",
+      "difficulty": 0,
+      "cookMinutes": 10,
+      "yieldGrams": 70,
+      "portionGrams": 70,
+      "kcal": 81.5929,
+      "protein": 0.7669,
+      "fat": 7.3171,
+      "carbs": 4.104,
+      "nutritionBasis": "Техкарта № 8.13. Первичный PDF: https://shkolagordino-r43.gosweb.gosuslugi.ru/netcat_files/47/2859/10._MR_2.4.0162_19.2.4._Gigiena_detej_i_misya_ogranicheniyami_v_pitanii.pdf ; таблица: https://meganorm.ru/mega_doc/dop1/8/spravochnaya_informatsiya_sanitarno-epidemiologicheskoe/2/mr_2_4_0162-19_2_4_gigiena_detey_i_podrostkov_osobennosti.html#Par10508 . КБЖУ рассчитаны по справочным значениям USDA SR Legacy на массы съедобных продуктов и нормативный готовый выход. Фото похожего блюда: Tomato salad with onion.jpeg. Автор: Petr K. Источник: https://commons.wikimedia.org/wiki/File:Tomato_salad_with_onion.jpeg. На фото салат с луком и перцем. В рецепте карточки помидоры с масляной заправкой. Версия Wikimedia Commons шириной 960 пикселей, дополнительной обработки нет. Лицензия: CC BY-SA 3.0 — https://creativecommons.org/licenses/by-sa/3.0/.",
+      "imagePath": "/images/photos/ref_snack_tomato_dressed_salad.jpg",
+      "imageAlt": "Фото похожего блюда: Салат из свежих помидоров с заправкой",
+      "imageSource": "Фото похожего блюда: Tomato salad with onion.jpeg. Автор: Petr K. Источник: https://commons.wikimedia.org/wiki/File:Tomato_salad_with_onion.jpeg. На фото салат с луком и перцем. В рецепте карточки помидоры с масляной заправкой. Версия Wikimedia Commons шириной 960 пикселей, дополнительной обработки нет.",
+      "imageLicense": "CC BY-SA 3.0 — https://creativecommons.org/licenses/by-sa/3.0/",
+      "primaryFeedType": "SNACK",
+      "mealTypes": [
+        "SNACK"
+      ],
+      "ingredients": [
+        {
+          "ingredient": "tomato",
+          "grams": 61
+        },
+        {
+          "ingredient": "salt",
+          "grams": 0.2
+        },
+        {
+          "ingredient": "oil",
+          "grams": 5
+        },
+        {
+          "ingredient": "ref_sugar",
+          "grams": 0.5
+        }
+      ],
+      "steps": [
+        "Вымойте помидоры, удалите плодоножки и нарежьте тонкими ломтиками.",
+        "Смешайте растительное масло с солью и сахаром. Полейте помидоры перед подачей."
+      ],
+      "tags": [
+        "home",
+        "catalog_vegetable"
+      ]
+    },
+    {
+      "code": "ref_breakfast_vermicelli_cheese",
+      "name": "Вермишель под тёртым сыром",
+      "description": "Справочный рецепт по технологической карте. КБЖУ расчётные, стоимость ориентировочная.",
+      "difficulty": 0,
+      "cookMinutes": 25,
+      "yieldGrams": 120,
+      "portionGrams": 120,
+      "kcal": 181.48,
+      "protein": 7.1825,
+      "fat": 6.7239,
+      "carbs": 22.6916,
+      "nutritionBasis": "Техкарта № 6.9. Первичный PDF: https://shkolagordino-r43.gosweb.gosuslugi.ru/netcat_files/47/2859/10._MR_2.4.0162_19.2.4._Gigiena_detej_i_misya_ogranicheniyami_v_pitanii.pdf ; таблица: https://meganorm.ru/mega_doc/dop1/8/spravochnaya_informatsiya_sanitarno-epidemiologicheskoe/2/mr_2_4_0162-19_2_4_gigiena_detey_i_podrostkov_osobennosti.html#Par4492 . КБЖУ рассчитаны по справочным значениям USDA SR Legacy на массы съедобных продуктов и нормативный готовый выход. Фото похожего блюда: Cheese-Pasta.jpg. Автор: IdeasCoach. Источник: https://commons.wikimedia.org/wiki/File:Cheese-Pasta.jpg. На фото паста другой формы под тёртым сыром. Для рецепта карточки используется вермишель. Версия Wikimedia Commons шириной 960 пикселей, дополнительной обработки нет. Лицензия: CC BY-SA 4.0 — https://creativecommons.org/licenses/by-sa/4.0/.",
+      "imagePath": "/images/photos/ref_breakfast_vermicelli_cheese.jpg",
+      "imageAlt": "Фото похожего блюда: Вермишель под тёртым сыром",
+      "imageSource": "Фото похожего блюда: Cheese-Pasta.jpg. Автор: IdeasCoach. Источник: https://commons.wikimedia.org/wiki/File:Cheese-Pasta.jpg. На фото паста другой формы под тёртым сыром. Для рецепта карточки используется вермишель. Версия Wikimedia Commons шириной 960 пикселей, дополнительной обработки нет.",
+      "imageLicense": "CC BY-SA 4.0 — https://creativecommons.org/licenses/by-sa/4.0/",
+      "primaryFeedType": "BREAKFAST",
+      "mealTypes": [
+        "BREAKFAST"
+      ],
+      "ingredients": [
+        {
+          "ingredient": "ref_pasta_dry",
+          "grams": 36
+        },
+        {
+          "ingredient": "water",
+          "grams": 215
+        },
+        {
+          "ingredient": "salt",
+          "grams": 0.4
+        },
+        {
+          "ingredient": "ref_cheese",
+          "grams": 15.6
+        },
+        {
+          "ingredient": "ref_butter",
+          "grams": 4
+        }
+      ],
+      "steps": [
+        "Отварите вермишель в подсоленной воде до готовности, откиньте на сито и заправьте сливочным маслом.",
+        "Выложите вермишель в форму, посыпьте тёртым сыром и прогрейте 5–10 минут при 200–220 °C."
+      ],
+      "tags": [
+        "home",
+        "catalog_grain"
+      ]
+    },
+    {
+      "code": "ref_lunch_steamed_beef_omelet_roll",
+      "name": "Паровой говяжий рулет с омлетом",
+      "description": "Справочный рецепт по технологической карте. КБЖУ расчётные, стоимость ориентировочная.",
+      "difficulty": 2,
+      "cookMinutes": 55,
+      "yieldGrams": 105,
+      "portionGrams": 105,
+      "kcal": 215.9048,
+      "protein": 15.1571,
+      "fat": 14.1003,
+      "carbs": 6.0688,
+      "nutritionBasis": "Техкарта № 2.9. Первичный PDF: https://shkolagordino-r43.gosweb.gosuslugi.ru/netcat_files/47/2859/10._MR_2.4.0162_19.2.4._Gigiena_detej_i_misya_ogranicheniyami_v_pitanii.pdf ; таблица: https://meganorm.ru/mega_doc/dop1/8/spravochnaya_informatsiya_sanitarno-epidemiologicheskoe/2/mr_2_4_0162-19_2_4_gigiena_detey_i_podrostkov_osobennosti.html#Par8304 . КБЖУ рассчитаны по справочным значениям USDA SR Legacy на массы съедобных продуктов и нормативный готовый выход. Фото похожего блюда: Meatloaf on white plate.jpg. Автор: Roundhere44. Источник: https://commons.wikimedia.org/wiki/File:Meatloaf_on_white_plate.jpg. На фото говяжий мясной хлеб с томатным соусом. В рецепте карточки рулет готовится на пару с начинкой из омлета. Версия Wikimedia Commons шириной 960 пикселей, дополнительной обработки нет. Лицензия: CC0 1.0 — https://creativecommons.org/publicdomain/zero/1.0/.",
+      "imagePath": "/images/photos/ref_lunch_steamed_beef_omelet_roll.jpg",
+      "imageAlt": "Фото похожего блюда: Паровой говяжий рулет с омлетом",
+      "imageSource": "Фото похожего блюда: Meatloaf on white plate.jpg. Автор: Roundhere44. Источник: https://commons.wikimedia.org/wiki/File:Meatloaf_on_white_plate.jpg. На фото говяжий мясной хлеб с томатным соусом. В рецепте карточки рулет готовится на пару с начинкой из омлета. Версия Wikimedia Commons шириной 960 пикселей, дополнительной обработки нет.",
+      "imageLicense": "CC0 1.0 — https://creativecommons.org/publicdomain/zero/1.0/",
+      "primaryFeedType": "LUNCH",
+      "mealTypes": [
+        "LUNCH"
+      ],
+      "ingredients": [
+        {
+          "ingredient": "ref_beef",
+          "grams": 73
+        },
+        {
+          "ingredient": "ref_wheat_bread",
+          "grams": 12
+        },
+        {
+          "ingredient": "water",
+          "grams": 16
+        },
+        {
+          "ingredient": "salt",
+          "grams": 0.8
+        },
+        {
+          "ingredient": "egg",
+          "grams": 8
+        },
+        {
+          "ingredient": "ref_milk",
+          "grams": 8
+        },
+        {
+          "ingredient": "ref_butter",
+          "grams": 3
+        }
+      ],
+      "steps": [
+        "Приготовьте паровой омлет из яйца и молока, затем остудите.",
+        "Измельчите говядину, смешайте с размоченным и отжатым хлебом, солью и сливочным маслом.",
+        "Разложите фарш слоем 1,5–2 см, поместите омлет в середину и сверните рулет. Готовьте на пару примерно 20–25 минут до полной готовности."
+      ],
+      "tags": [
+        "home",
+        "catalog_meat"
+      ]
+    },
+    {
+      "code": "ref_lunch_steamed_beef_rice_sausages",
+      "name": "Паровые сардельки из говядины с рисом",
+      "description": "Справочный рецепт по технологической карте. КБЖУ расчётные, стоимость ориентировочная.",
+      "difficulty": 1,
+      "cookMinutes": 45,
+      "yieldGrams": 100,
+      "portionGrams": 100,
+      "kcal": 224.8,
+      "protein": 18.3382,
+      "fat": 14.4834,
+      "carbs": 3.8304,
+      "nutritionBasis": "Техкарта № 2.21. Первичный PDF: https://shkolagordino-r43.gosweb.gosuslugi.ru/netcat_files/47/2859/10._MR_2.4.0162_19.2.4._Gigiena_detej_i_misya_ogranicheniyami_v_pitanii.pdf ; таблица: https://meganorm.ru/mega_doc/dop1/8/spravochnaya_informatsiya_sanitarno-epidemiologicheskoe/2/mr_2_4_0162-19_2_4_gigiena_detey_i_podrostkov_osobennosti.html#Par8918 . КБЖУ рассчитаны по справочным значениям USDA SR Legacy на массы съедобных продуктов и нормативный готовый выход. Фото похожего блюда: Serbian Ćevapi.jpg. Автор: young shanahan. Источник: https://commons.wikimedia.org/wiki/File:Serbian_%C4%86evapi.jpg. На фото чевапи на гриле и гарнир. Сардельки по рецепту готовятся на пару с рисом в фарше. Версия Wikimedia Commons шириной 960 пикселей, дополнительной обработки нет. Лицензия: CC BY 2.0 — https://creativecommons.org/licenses/by/2.0/.",
+      "imagePath": "/images/photos/ref_lunch_steamed_beef_rice_sausages.jpg",
+      "imageAlt": "Фото похожего блюда: Паровые сардельки из говядины с рисом",
+      "imageSource": "Фото похожего блюда: Serbian Ćevapi.jpg. Автор: young shanahan. Источник: https://commons.wikimedia.org/wiki/File:Serbian_%C4%86evapi.jpg. На фото чевапи на гриле и гарнир. Сардельки по рецепту готовятся на пару с рисом в фарше. Версия Wikimedia Commons шириной 960 пикселей, дополнительной обработки нет.",
+      "imageLicense": "CC BY 2.0 — https://creativecommons.org/licenses/by/2.0/",
+      "primaryFeedType": "LUNCH",
+      "mealTypes": [
+        "LUNCH"
+      ],
+      "ingredients": [
+        {
+          "ingredient": "ref_beef",
+          "grams": 90
+        },
+        {
+          "ingredient": "rice",
+          "grams": 4
+        },
+        {
+          "ingredient": "water",
+          "grams": 8
+        },
+        {
+          "ingredient": "egg",
+          "grams": 10
+        },
+        {
+          "ingredient": "onion",
+          "grams": 6
+        },
+        {
+          "ingredient": "salt",
+          "grams": 0.8
+        }
+      ],
+      "steps": [
+        "Промойте и отварите рис. Измельчите говядину с луком.",
+        "Соедините фарш с рисом, яйцом и солью, вымешайте и сформуйте небольшие сардельки.",
+        "Готовьте на пару под крышкой до полной готовности."
+      ],
+      "tags": [
+        "home",
+        "catalog_meat"
+      ]
+    },
+    {
+      "code": "ref_breakfast_cottage_cheese_halushky",
+      "name": "Творожные галушки со сметаной",
+      "description": "Справочный рецепт по технологической карте. КБЖУ расчётные, стоимость ориентировочная. В адаптации используется нежирный творог вместо полужирного. Технология галушек продолжается на стр. 103.",
+      "difficulty": 1,
+      "cookMinutes": 20,
+      "yieldGrams": 115,
+      "portionGrams": 115,
+      "kcal": 159.7913,
+      "protein": 7.7026,
+      "fat": 3.6474,
+      "carbs": 23.7886,
+      "nutritionBasis": "Техкарта № 181. Источник: https://djvu.online/file/2miinw1zU9AUD ; таблица: Сборник рецептур блюд для питания школьников, 1987, стр. 102 . КБЖУ рассчитаны по справочным значениям USDA SR Legacy на массы съедобных продуктов и нормативный готовый выход. Фото похожего блюда: Pierogi leniwe with yogurt.jpg. Автор: Dieta Trening Suplementacja. Источник: https://commons.wikimedia.org/wiki/File:Pierogi_leniwe_with_yogurt.jpg. На фото польские творожные клёцки с йогуртом. Галушки в карточке нарезают квадратами и подают со сметаной. Версия Wikimedia Commons шириной 960 пикселей, дополнительной обработки нет. Лицензия: CC BY 3.0 — https://creativecommons.org/licenses/by/3.0/.",
+      "imagePath": "/images/photos/ref_breakfast_cottage_cheese_halushky.jpg",
+      "imageAlt": "Фото похожего блюда: Творожные галушки со сметаной",
+      "imageSource": "Фото похожего блюда: Pierogi leniwe with yogurt.jpg. Автор: Dieta Trening Suplementacja. Источник: https://commons.wikimedia.org/wiki/File:Pierogi_leniwe_with_yogurt.jpg. На фото польские творожные клёцки с йогуртом. Галушки в карточке нарезают квадратами и подают со сметаной. Версия Wikimedia Commons шириной 960 пикселей, дополнительной обработки нет.",
+      "imageLicense": "CC BY 3.0 — https://creativecommons.org/licenses/by/3.0/",
+      "primaryFeedType": "BREAKFAST",
+      "mealTypes": [
+        "BREAKFAST"
+      ],
+      "ingredients": [
+        {
+          "ingredient": "ref_cottage_nonfat",
+          "grams": 50
+        },
+        {
+          "ingredient": "egg",
+          "grams": 10
+        },
+        {
+          "ingredient": "ref_flour",
+          "grams": 20
+        },
+        {
+          "ingredient": "ref_sugar",
+          "grams": 8
+        },
+        {
+          "ingredient": "ref_sour_cream",
+          "grams": 15
+        }
+      ],
+      "steps": [
+        "Протрите творог и смешайте с яйцом, сахаром и половиной муки.",
+        "На присыпанной оставшейся мукой поверхности раскатайте тесто до толщины 4–5 мм и нарежьте небольшими квадратами.",
+        "Отварите галушки и подайте со сметаной."
+      ],
+      "tags": [
+        "home",
+        "catalog_dairy"
+      ]
+    },
+    {
+      "code": "ref_lunch_steamed_beef_meatballs",
+      "name": "Паровые фрикадельки из говядины",
+      "description": "Справочный рецепт по технологической карте. КБЖУ расчётные, стоимость ориентировочная.",
+      "difficulty": 1,
+      "cookMinutes": 30,
+      "yieldGrams": 100,
+      "portionGrams": 100,
+      "kcal": 217.84,
+      "protein": 16.8546,
+      "fat": 13.0662,
+      "carbs": 6.9188,
+      "nutritionBasis": "Техкарта № 2.5. Первичный PDF: https://shkolagordino-r43.gosweb.gosuslugi.ru/netcat_files/47/2859/10._MR_2.4.0162_19.2.4._Gigiena_detej_i_misya_ogranicheniyami_v_pitanii.pdf ; таблица: https://meganorm.ru/mega_doc/dop1/8/spravochnaya_informatsiya_sanitarno-epidemiologicheskoe/2/mr_2_4_0162-19_2_4_gigiena_detey_i_podrostkov_osobennosti.html#Par7916 . КБЖУ рассчитаны по справочным значениям USDA SR Legacy на массы съедобных продуктов и нормативный готовый выход. Фото похожего блюда: Baked meatballs.jpg. Автор: Tiia Monto. Источник: https://commons.wikimedia.org/wiki/File:Baked_meatballs.jpg. На фото запечённые фрикадельки. По рецепту карточки говяжьи фрикадельки готовятся на пару. Версия Wikimedia Commons шириной 960 пикселей, дополнительной обработки нет. Лицензия: CC BY-SA 3.0 — https://creativecommons.org/licenses/by-sa/3.0/.",
+      "imagePath": "/images/photos/ref_lunch_steamed_beef_meatballs.jpg",
+      "imageAlt": "Фото похожего блюда: Паровые фрикадельки из говядины",
+      "imageSource": "Фото похожего блюда: Baked meatballs.jpg. Автор: Tiia Monto. Источник: https://commons.wikimedia.org/wiki/File:Baked_meatballs.jpg. На фото запечённые фрикадельки. По рецепту карточки говяжьи фрикадельки готовятся на пару. Версия Wikimedia Commons шириной 960 пикселей, дополнительной обработки нет.",
+      "imageLicense": "CC BY-SA 3.0 — https://creativecommons.org/licenses/by-sa/3.0/",
+      "primaryFeedType": "LUNCH",
+      "mealTypes": [
+        "LUNCH"
+      ],
+      "ingredients": [
+        {
+          "ingredient": "ref_beef",
+          "grams": 84
+        },
+        {
+          "ingredient": "ref_wheat_bread",
+          "grams": 14
+        },
+        {
+          "ingredient": "water",
+          "grams": 18
+        },
+        {
+          "ingredient": "salt",
+          "grams": 1
+        }
+      ],
+      "steps": [
+        "Измельчите говядину и смешайте с размоченным пшеничным хлебом. Ещё раз пропустите через мясорубку, посолите и вымешайте.",
+        "Сформуйте 4–5 небольших фрикаделек на порцию и готовьте на пару 10–15 минут до полной готовности."
+      ],
+      "tags": [
+        "home",
+        "catalog_meat"
+      ]
+    },
+    {
+      "code": "ref_snack_split_pea_puree",
+      "name": "Гороховое пюре со сливочным маслом",
+      "description": "Справочный рецепт по технологической карте. КБЖУ расчётные, стоимость ориентировочная.",
+      "difficulty": 0,
+      "cookMinutes": 75,
+      "yieldGrams": 160,
+      "portionGrams": 160,
+      "kcal": 215.4375,
+      "protein": 10.8906,
+      "fat": 6.8928,
+      "carbs": 28.8928,
+      "nutritionBasis": "Техкарта № 161. Источник: https://djvu.online/file/2miinw1zU9AUD ; таблица: Сборник рецептур блюд для питания школьников, 1987, стр. 94 . КБЖУ рассчитаны по справочным значениям USDA SR Legacy на массы съедобных продуктов и нормативный готовый выход. Фото похожего блюда: Mushy peas with mint sauce.jpg. Автор: Secretlondon. Источник: https://commons.wikimedia.org/wiki/File:Mushy_peas_with_mint_sauce.jpg. На фото гороховое пюре с мятным соусом. В рецепте карточки пюре заправляют сливочным маслом. Версия Wikimedia Commons шириной 500 пикселей, дополнительной обработки нет. Лицензия: CC BY-SA 4.0 — https://creativecommons.org/licenses/by-sa/4.0/.",
+      "imagePath": "/images/photos/ref_snack_split_pea_puree.jpg",
+      "imageAlt": "Фото похожего блюда: Гороховое пюре со сливочным маслом",
+      "imageSource": "Фото похожего блюда: Mushy peas with mint sauce.jpg. Автор: Secretlondon. Источник: https://commons.wikimedia.org/wiki/File:Mushy_peas_with_mint_sauce.jpg. На фото гороховое пюре с мятным соусом. В рецепте карточки пюре заправляют сливочным маслом. Версия Wikimedia Commons шириной 500 пикселей, дополнительной обработки нет.",
+      "imageLicense": "CC BY-SA 4.0 — https://creativecommons.org/licenses/by-sa/4.0/",
+      "primaryFeedType": "SNACK",
+      "mealTypes": [
+        "SNACK"
+      ],
+      "ingredients": [
+        {
+          "ingredient": "ref_split_peas",
+          "grams": 75
+        },
+        {
+          "ingredient": "ref_butter",
+          "grams": 10
+        }
+      ],
+      "steps": [
+        "Промойте лущёный горох и отварите в воде до мягкости.",
+        "Слейте лишний отвар и протрите горох в пюре. Полейте растопленным сливочным маслом при подаче."
+      ],
+      "tags": [
+        "home",
+        "catalog_legume"
+      ]
+    },
+    {
+      "code": "ref_dinner_pea_potato_casserole",
+      "name": "Картофельно-гороховая запеканка со сметаной",
+      "description": "Справочный рецепт по технологической карте. КБЖУ расчётные, стоимость ориентировочная.",
+      "difficulty": 1,
+      "cookMinutes": 95,
+      "yieldGrams": 165,
+      "portionGrams": 165,
+      "kcal": 185.7515,
+      "protein": 6.831,
+      "fat": 7.7041,
+      "carbs": 23.2864,
+      "nutritionBasis": "Техкарта № 162. Источник: https://djvu.online/file/2miinw1zU9AUD ; таблица: Сборник рецептур блюд для питания школьников, 1987, стр. 94 . КБЖУ рассчитаны по справочным значениям USDA SR Legacy на массы съедобных продуктов и нормативный готовый выход. Фото похожего блюда: Potato-gratin.jpg. Автор: Guido Arnold. Источник: https://commons.wikimedia.org/wiki/File:Potato-gratin.jpg. На фото картофельный гратен. Запеканку по рецепту готовят из размятого картофеля и гороха, со сметаной и сухарями. Версия Wikimedia Commons шириной 960 пикселей, дополнительной обработки нет. Лицензия: CC BY-SA 4.0 — https://creativecommons.org/licenses/by-sa/4.0/.",
+      "imagePath": "/images/photos/ref_dinner_pea_potato_casserole.jpg",
+      "imageAlt": "Фото похожего блюда: Картофельно-гороховая запеканка со сметаной",
+      "imageSource": "Фото похожего блюда: Potato-gratin.jpg. Автор: Guido Arnold. Источник: https://commons.wikimedia.org/wiki/File:Potato-gratin.jpg. На фото картофельный гратен. Запеканку по рецепту готовят из размятого картофеля и гороха, со сметаной и сухарями. Версия Wikimedia Commons шириной 960 пикселей, дополнительной обработки нет.",
+      "imageLicense": "CC BY-SA 4.0 — https://creativecommons.org/licenses/by-sa/4.0/",
+      "primaryFeedType": "DINNER",
+      "mealTypes": [
+        "DINNER"
+      ],
+      "ingredients": [
+        {
+          "ingredient": "ref_split_peas",
+          "grams": 34
+        },
+        {
+          "ingredient": "ref_potato",
+          "grams": 75
+        },
+        {
+          "ingredient": "onion",
+          "grams": 14
+        },
+        {
+          "ingredient": "oil",
+          "grams": 7
+        },
+        {
+          "ingredient": "egg",
+          "grams": 7
+        },
+        {
+          "ingredient": "ref_sour_cream",
+          "grams": 18
+        },
+        {
+          "ingredient": "ref_plain_breadcrumbs",
+          "grams": 3
+        }
+      ],
+      "steps": [
+        "Отварите горох и картофель до мягкости. Мелко нарежьте лук и пассеруйте в растительном масле.",
+        "Разомните тёплые горох, картофель и лук, затем вмешайте яйцо и переложите в форму.",
+        "Смажьте поверхность частью сметаны, посыпьте сухарями и запеките до готовности. Подайте с оставшейся сметаной."
+      ],
+      "tags": [
+        "home",
+        "catalog_legume"
+      ]
+    },
+    {
+      "code": "ref_breakfast_curd_semolina_casserole",
+      "name": "Творожная запеканка с манкой и сметаной",
+      "description": "Справочный рецепт по технологической карте. КБЖУ расчётные, стоимость ориентировочная. В адаптации используется нежирный творог. Соль рассчитана по общей норме сборника для запеканок: 10 г на килограмм творога.",
+      "difficulty": 1,
+      "cookMinutes": 45,
+      "yieldGrams": 115,
+      "portionGrams": 115,
+      "kcal": 171.7826,
+      "protein": 10.1916,
+      "fat": 6.3222,
+      "carbs": 18.526,
+      "nutritionBasis": "Техкарта № 188. Источник: https://djvu.online/file/2miinw1zU9AUD ; таблица: Сборник рецептур блюд для питания школьников, 1987, стр. 106 . КБЖУ рассчитаны по справочным значениям USDA SR Legacy на массы съедобных продуктов и нормативный готовый выход. Фото похожего блюда: Varškės apkepas.JPG. Автор: Bearas. Источник: https://commons.wikimedia.org/wiki/File:Var%C5%A1k%C4%97s_apkepas.JPG. На фото похожая творожная запеканка. Наличие манки и пропорции ингредиентов по снимку не определяются. Версия Wikimedia Commons шириной 960 пикселей, дополнительной обработки нет. Лицензия: CC BY-SA 3.0 — https://creativecommons.org/licenses/by-sa/3.0/.",
+      "imagePath": "/images/photos/ref_breakfast_curd_semolina_casserole.jpg",
+      "imageAlt": "Фото похожего блюда: Творожная запеканка с манкой и сметаной",
+      "imageSource": "Фото похожего блюда: Varškės apkepas.JPG. Автор: Bearas. Источник: https://commons.wikimedia.org/wiki/File:Var%C5%A1k%C4%97s_apkepas.JPG. На фото похожая творожная запеканка. Наличие манки и пропорции ингредиентов по снимку не определяются. Версия Wikimedia Commons шириной 960 пикселей, дополнительной обработки нет.",
+      "imageLicense": "CC BY-SA 3.0 — https://creativecommons.org/licenses/by-sa/3.0/",
+      "primaryFeedType": "BREAKFAST",
+      "mealTypes": [
+        "BREAKFAST"
+      ],
+      "ingredients": [
+        {
+          "ingredient": "ref_cottage_nonfat",
+          "grams": 93
+        },
+        {
+          "ingredient": "ref_semolina",
+          "grams": 7
+        },
+        {
+          "ingredient": "water",
+          "grams": 7
+        },
+        {
+          "ingredient": "ref_sugar",
+          "grams": 7
+        },
+        {
+          "ingredient": "egg",
+          "grams": 3
+        },
+        {
+          "ingredient": "oil",
+          "grams": 3
+        },
+        {
+          "ingredient": "ref_plain_breadcrumbs",
+          "grams": 3
+        },
+        {
+          "ingredient": "ref_sour_cream",
+          "grams": 18
+        },
+        {
+          "ingredient": "salt",
+          "grams": 0.93
+        }
+      ],
+      "steps": [
+        "Заварите манную крупу водой и дайте ей остыть. Протрите творог, затем смешайте его с манкой, яйцом, сахаром и солью.",
+        "Смажьте форму маслом и посыпьте панировочными сухарями. Распределите творожную массу слоем 3–4 см и смажьте поверхность частью сметаны.",
+        "Запекайте 20–30 минут до румяной корочки. Нарежьте на порции и подайте с оставшейся сметаной."
+      ],
+      "tags": [
+        "home",
+        "catalog_dairy"
+      ]
+    },
+    {
+      "code": "ref_breakfast_curd_carrot_casserole",
+      "name": "Творожно-морковная запеканка со сметаной",
+      "description": "Справочный рецепт по технологической карте. КБЖУ расчётные, стоимость ориентировочная. В адаптации используется нежирный творог. Вода для манки и соль рассчитаны по нормам сборника для творожных запеканок.",
+      "difficulty": 1,
+      "cookMinutes": 50,
+      "yieldGrams": 115,
+      "portionGrams": 115,
+      "kcal": 165.2,
+      "protein": 7.5227,
+      "fat": 6.8584,
+      "carbs": 18.5792,
+      "nutritionBasis": "Техкарта № 189. Источник: https://djvu.online/file/2miinw1zU9AUD ; таблица: Сборник рецептур блюд для питания школьников, 1987, стр. 106 . КБЖУ рассчитаны по справочным значениям USDA SR Legacy на массы съедобных продуктов и нормативный готовый выход. Фото похожего блюда: Varškės apkepas.JPG. Автор: Bearas. Источник: https://commons.wikimedia.org/wiki/File:Var%C5%A1k%C4%97s_apkepas.JPG. На фото похожая творожная запеканка. Морковь, которую добавляют по рецепту карточки, на снимке не видна. Версия Wikimedia Commons шириной 960 пикселей, дополнительной обработки нет. Лицензия: CC BY-SA 3.0 — https://creativecommons.org/licenses/by-sa/3.0/.",
+      "imagePath": "/images/photos/ref_breakfast_curd_semolina_casserole.jpg",
+      "imageAlt": "Фото похожего блюда: Творожно-морковная запеканка со сметаной",
+      "imageSource": "Фото похожего блюда: Varškės apkepas.JPG. Автор: Bearas. Источник: https://commons.wikimedia.org/wiki/File:Var%C5%A1k%C4%97s_apkepas.JPG. На фото похожая творожная запеканка. Морковь, которую добавляют по рецепту карточки, на снимке не видна. Версия Wikimedia Commons шириной 960 пикселей, дополнительной обработки нет.",
+      "imageLicense": "CC BY-SA 3.0 — https://creativecommons.org/licenses/by-sa/3.0/",
+      "primaryFeedType": "BREAKFAST",
+      "mealTypes": [
+        "BREAKFAST"
+      ],
+      "ingredients": [
+        {
+          "ingredient": "ref_cottage_nonfat",
+          "grams": 55
+        },
+        {
+          "ingredient": "ref_semolina",
+          "grams": 7
+        },
+        {
+          "ingredient": "water",
+          "grams": 7
+        },
+        {
+          "ingredient": "egg",
+          "grams": 4
+        },
+        {
+          "ingredient": "ref_sugar",
+          "grams": 7
+        },
+        {
+          "ingredient": "carrot",
+          "grams": 18
+        },
+        {
+          "ingredient": "ref_milk",
+          "grams": 18
+        },
+        {
+          "ingredient": "oil",
+          "grams": 3
+        },
+        {
+          "ingredient": "ref_plain_breadcrumbs",
+          "grams": 3
+        },
+        {
+          "ingredient": "ref_sour_cream",
+          "grams": 18
+        },
+        {
+          "ingredient": "salt",
+          "grams": 0.55
+        }
+      ],
+      "steps": [
+        "Нашинкуйте морковь и потушите в молоке до мягкости. Заварите манку водой и остудите.",
+        "Смешайте протёртый творог с морковью, манкой, яйцом, сахаром и солью.",
+        "Смажьте форму маслом и посыпьте сухарями. Выложите творожную массу, смажьте частью сметаны и запеките до готовности. Подайте с оставшейся сметаной."
+      ],
+      "tags": [
+        "home",
+        "catalog_dairy"
+      ]
+    },
+    {
+      "code": "ref_breakfast_bread_butter",
+      "name": "Пшеничный хлеб со сливочным маслом",
+      "description": "Справочный рецепт по технологической карте. КБЖУ расчётные, стоимость ориентировочная.",
+      "difficulty": 0,
+      "cookMinutes": 3,
+      "yieldGrams": 40,
+      "portionGrams": 40,
+      "kcal": 378.75,
+      "protein": 6.85,
+      "fat": 22.775,
+      "carbs": 37.08,
+      "nutritionBasis": "Техкарта № 1. Источник: https://djvu.online/file/2miinw1zU9AUD ; таблица: Сборник рецептур блюд для питания школьников, 1987, стр. 21 . КБЖУ рассчитаны по справочным значениям USDA SR Legacy на массы съедобных продуктов и нормативный готовый выход. Фото похожего блюда: Bread and butter.jpg. Автор: stu_spivack. Источник: https://commons.wikimedia.org/wiki/File:Bread_and_butter.jpg. На фото хлеб и сливочное масло поданы отдельно. Версия Wikimedia Commons шириной 960 пикселей, дополнительной обработки нет. Лицензия: CC BY-SA 2.0 — https://creativecommons.org/licenses/by-sa/2.0/.",
+      "imagePath": "/images/photos/ref_breakfast_bread_butter.jpg",
+      "imageAlt": "Фото похожего блюда: Пшеничный хлеб со сливочным маслом",
+      "imageSource": "Фото похожего блюда: Bread and butter.jpg. Автор: stu_spivack. Источник: https://commons.wikimedia.org/wiki/File:Bread_and_butter.jpg. На фото хлеб и сливочное масло поданы отдельно. Версия Wikimedia Commons шириной 960 пикселей, дополнительной обработки нет.",
+      "imageLicense": "CC BY-SA 2.0 — https://creativecommons.org/licenses/by-sa/2.0/",
+      "primaryFeedType": "BREAKFAST",
+      "mealTypes": [
+        "BREAKFAST"
+      ],
+      "ingredients": [
+        {
+          "ingredient": "ref_butter",
+          "grams": 10
+        },
+        {
+          "ingredient": "ref_wheat_bread",
+          "grams": 30
+        }
+      ],
+      "steps": [
+        "Нарежьте пшеничный хлеб ломтиками. Намажьте ломтик сливочным маслом."
+      ],
+      "tags": [
+        "home",
+        "catalog_sandwich"
+      ]
+    },
+    {
+      "code": "ref_snack_cabbage_carrot_apple_salad",
+      "name": "Капустный салат с морковью и яблоком",
+      "description": "Справочный рецепт по технологической карте. КБЖУ расчётные, стоимость ориентировочная. В технологическом описании упоминается лимонная кислота без нормы закладки. В адаптации использованы ингредиенты из таблицы.",
+      "difficulty": 0,
+      "cookMinutes": 15,
+      "yieldGrams": 70,
+      "portionGrams": 70,
+      "kcal": 107.1,
+      "protein": 1.488,
+      "fat": 7.2986,
+      "carbs": 10.5854,
+      "nutritionBasis": "Техкарта № 8.11. Первичный PDF: https://shkolagordino-r43.gosweb.gosuslugi.ru/netcat_files/47/2859/10._MR_2.4.0162_19.2.4._Gigiena_detej_i_misya_ogranicheniyami_v_pitanii.pdf ; таблица: https://meganorm.ru/mega_doc/dop1/8/spravochnaya_informatsiya_sanitarno-epidemiologicheskoe/2/mr_2_4_0162-19_2_4_gigiena_detey_i_podrostkov_osobennosti.html#Par10410 . КБЖУ рассчитаны по справочным значениям USDA SR Legacy на массы съедобных продуктов и нормативный готовый выход. Фото похожего блюда: 2015-12-20 Spitzkohlsalat mit Möhren anagoria.JPG. Автор: Anagoria. Источник: https://commons.wikimedia.org/wiki/File:2015-12-20_Spitzkohlsalat_mit_M%C3%B6hren_anagoria.JPG. На фото коулслоу из капусты и моркови. В рецепте карточки добавляют яблоко и заправляют растительным маслом. Версия Wikimedia Commons шириной 960 пикселей, дополнительной обработки нет. Лицензия: CC BY 3.0 — https://creativecommons.org/licenses/by/3.0/.",
+      "imagePath": "/images/photos/ref_snack_cabbage_carrot_apple_salad.jpg",
+      "imageAlt": "Фото похожего блюда: Капустный салат с морковью и яблоком",
+      "imageSource": "Фото похожего блюда: 2015-12-20 Spitzkohlsalat mit Möhren anagoria.JPG. Автор: Anagoria. Источник: https://commons.wikimedia.org/wiki/File:2015-12-20_Spitzkohlsalat_mit_M%C3%B6hren_anagoria.JPG. На фото коулслоу из капусты и моркови. В рецепте карточки добавляют яблоко и заправляют растительным маслом. Версия Wikimedia Commons шириной 960 пикселей, дополнительной обработки нет.",
+      "imageLicense": "CC BY 3.0 — https://creativecommons.org/licenses/by/3.0/",
+      "primaryFeedType": "SNACK",
+      "mealTypes": [
+        "SNACK"
+      ],
+      "ingredients": [
+        {
+          "ingredient": "ref_cabbage",
+          "grams": 72
+        },
+        {
+          "ingredient": "salt",
+          "grams": 0.3
+        },
+        {
+          "ingredient": "carrot",
+          "grams": 10
+        },
+        {
+          "ingredient": "ref_apple_peeled",
+          "grams": 10
+        },
+        {
+          "ingredient": "ref_sugar",
+          "grams": 1
+        },
+        {
+          "ingredient": "oil",
+          "grams": 5
+        }
+      ],
+      "steps": [
+        "Тонко нашинкуйте капусту, разотрите с солью и отожмите лишний сок.",
+        "Нарежьте или натрите морковь и очищенное яблоко. Соедините с капустой, добавьте сахар и растительное масло, перемешайте."
+      ],
+      "tags": [
+        "home",
+        "catalog_vegetable"
+      ]
+    },
+    {
+      "code": "ref_lunch_cabbage_potato_borscht",
+      "name": "Овощной борщ с капустой и картофелем",
+      "description": "Справочный рецепт по технологической карте. КБЖУ расчётные, стоимость ориентировочная.",
+      "difficulty": 1,
+      "cookMinutes": 55,
+      "yieldGrams": 350,
+      "portionGrams": 350,
+      "kcal": 40.24,
+      "protein": 0.6145,
+      "fat": 2.0584,
+      "carbs": 5.2452,
+      "nutritionBasis": "Техкарта № 1.1. Первичный PDF: https://shkolagordino-r43.gosweb.gosuslugi.ru/netcat_files/47/2859/10._MR_2.4.0162_19.2.4._Gigiena_detej_i_misya_ogranicheniyami_v_pitanii.pdf ; таблица: https://meganorm.ru/mega_doc/dop1/8/spravochnaya_informatsiya_sanitarno-epidemiologicheskoe/2/mr_2_4_0162-19_2_4_gigiena_detey_i_podrostkov_osobennosti.html#Par11198 . КБЖУ рассчитаны по справочным значениям USDA SR Legacy на массы съедобных продуктов и нормативный готовый выход. Фото похожего блюда: Borscht served.jpg. Автор: liz west. Источник: https://commons.wikimedia.org/wiki/File:Borscht_served.jpg. На фото борщ подан со сметаной и укропом. В карточке борщ готовят без этих добавок. Версия Wikimedia Commons шириной 960 пикселей, дополнительной обработки нет. Лицензия: CC BY 2.0 — https://creativecommons.org/licenses/by/2.0/.",
+      "imagePath": "/images/photos/ref_lunch_cabbage_potato_borscht.jpg",
+      "imageAlt": "Фото похожего блюда: Овощной борщ с капустой и картофелем",
+      "imageSource": "Фото похожего блюда: Borscht served.jpg. Автор: liz west. Источник: https://commons.wikimedia.org/wiki/File:Borscht_served.jpg. На фото борщ подан со сметаной и укропом. В карточке борщ готовят без этих добавок. Версия Wikimedia Commons шириной 960 пикселей, дополнительной обработки нет.",
+      "imageLicense": "CC BY 2.0 — https://creativecommons.org/licenses/by/2.0/",
+      "primaryFeedType": "LUNCH",
+      "mealTypes": [
+        "LUNCH"
+      ],
+      "ingredients": [
+        {
+          "ingredient": "ref_beet",
+          "grams": 56
+        },
+        {
+          "ingredient": "ref_cabbage",
+          "grams": 28
+        },
+        {
+          "ingredient": "ref_potato",
+          "grams": 28
+        },
+        {
+          "ingredient": "carrot",
+          "grams": 17.5
+        },
+        {
+          "ingredient": "onion",
+          "grams": 14
+        },
+        {
+          "ingredient": "oil",
+          "grams": 7
+        },
+        {
+          "ingredient": "ref_sugar",
+          "grams": 3.5
+        },
+        {
+          "ingredient": "salt",
+          "grams": 0.4
+        },
+        {
+          "ingredient": "water",
+          "grams": 280
+        }
+      ],
+      "steps": [
+        "Мелко нарежьте лук и морковь и пассеруйте в растительном масле. Свёклу нарежьте и потушите отдельно до мягкости.",
+        "В кипящую воду положите нашинкованную капусту. Когда вода снова закипит, добавьте картофель и варите 10–15 минут.",
+        "Добавьте пассерованные овощи и свёклу. Доведите до готовности, за 5–10 минут до конца добавьте соль и сахар."
+      ],
+      "tags": [
+        "home",
+        "catalog_soup"
+      ]
+    },
+    {
+      "code": "ref_snack_carrot_apple_sour_cream_salad",
+      "name": "Морковный салат с яблоком и сметаной",
+      "description": "Справочный рецепт по технологической карте. КБЖУ расчётные, стоимость ориентировочная. Количество ингредиентов пересчитано с нормативной закладки на 1 кг готового салата.",
+      "difficulty": 0,
+      "cookMinutes": 10,
+      "yieldGrams": 150,
+      "portionGrams": 150,
+      "kcal": 74.49,
+      "protein": 1.0225,
+      "fat": 3.0925,
+      "carbs": 11.6831,
+      "nutritionBasis": "Техкарта № 48. Источник: https://djvu.online/file/2miinw1zU9AUD ; таблица: Сборник рецептур блюд для питания школьников, 1987, стр. 37 . КБЖУ рассчитаны по справочным значениям USDA SR Legacy на массы съедобных продуктов и нормативный готовый выход. Фото похожего блюда: Carottes râpées.JPG. Автор: Guillaume Paumier. Источник: https://commons.wikimedia.org/wiki/File:Carottes_r%C3%A2p%C3%A9es.JPG. На фото тёртая морковь. По рецепту к ней добавляют яблоко, сахар и сметану. Версия Wikimedia Commons шириной 960 пикселей, дополнительной обработки нет. Лицензия: CC BY-SA 3.0 — https://creativecommons.org/licenses/by-sa/3.0/.",
+      "imagePath": "/images/photos/ref_snack_carrot_apple_sour_cream_salad.jpg",
+      "imageAlt": "Фото похожего блюда: Морковный салат с яблоком и сметаной",
+      "imageSource": "Фото похожего блюда: Carottes râpées.JPG. Автор: Guillaume Paumier. Источник: https://commons.wikimedia.org/wiki/File:Carottes_r%C3%A2p%C3%A9es.JPG. На фото тёртая морковь. По рецепту к ней добавляют яблоко, сахар и сметану. Версия Wikimedia Commons шириной 960 пикселей, дополнительной обработки нет.",
+      "imageLicense": "CC BY-SA 3.0 — https://creativecommons.org/licenses/by-sa/3.0/",
+      "primaryFeedType": "SNACK",
+      "mealTypes": [
+        "SNACK"
+      ],
+      "ingredients": [
+        {
+          "ingredient": "carrot",
+          "grams": 97.5
+        },
+        {
+          "ingredient": "apple",
+          "grams": 30
+        },
+        {
+          "ingredient": "ref_sugar",
+          "grams": 3
+        },
+        {
+          "ingredient": "ref_sour_cream",
+          "grams": 22.5
+        }
+      ],
+      "steps": [
+        "Очистите морковь и натрите её или нарежьте тонкой соломкой.",
+        "Удалите сердцевину яблока и нарежьте его тонкими ломтиками. Смешайте с морковью и сахаром, заправьте сметаной."
+      ],
+      "tags": [
+        "home",
+        "catalog_vegetable"
+      ]
+    },
+    {
+      "code": "ref_breakfast_syrniki_jam",
+      "name": "Творожные сырники с джемом",
+      "description": "Справочный рецепт по технологической карте. КБЖУ расчётные, стоимость ориентировочная. В адаптации используется нежирный творог и джем вместо варенья. Соль рассчитана по общей норме сборника.",
+      "difficulty": 1,
+      "cookMinutes": 25,
+      "yieldGrams": 115,
+      "portionGrams": 115,
+      "kcal": 194.2,
+      "protein": 9.6358,
+      "fat": 3.2037,
+      "carbs": 31.533,
+      "nutritionBasis": "Техкарта № 182. Источник: https://djvu.online/file/2miinw1zU9AUD ; таблица: Сборник рецептур блюд для питания школьников, 1987, стр. 103 . КБЖУ рассчитаны по справочным значениям USDA SR Legacy на массы съедобных продуктов и нормативный готовый выход. Фото похожего блюда: Сирники з курагою.jpg. Автор: Samurai2593. Источник: https://commons.wikimedia.org/wiki/File:%D0%A1%D0%B8%D1%80%D0%BD%D0%B8%D0%BA%D0%B8_%D0%B7_%D0%BA%D1%83%D1%80%D0%B0%D0%B3%D0%BE%D1%8E.jpg. На фото сырники с курагой. В карточке сырники готовят без кураги и подают с джемом. Версия Wikimedia Commons шириной 960 пикселей, дополнительной обработки нет. Лицензия: CC BY-SA 4.0 — https://creativecommons.org/licenses/by-sa/4.0/.",
+      "imagePath": "/images/photos/ref_breakfast_carrot_syrniki.jpg",
+      "imageAlt": "Фото похожего блюда: Творожные сырники с джемом",
+      "imageSource": "Фото похожего блюда: Сирники з курагою.jpg. Автор: Samurai2593. Источник: https://commons.wikimedia.org/wiki/File:%D0%A1%D0%B8%D1%80%D0%BD%D0%B8%D0%BA%D0%B8_%D0%B7_%D0%BA%D1%83%D1%80%D0%B0%D0%B3%D0%BE%D1%8E.jpg. На фото сырники с курагой. В карточке сырники готовят без кураги и подают с джемом. Версия Wikimedia Commons шириной 960 пикселей, дополнительной обработки нет.",
+      "imageLicense": "CC BY-SA 4.0 — https://creativecommons.org/licenses/by-sa/4.0/",
+      "primaryFeedType": "BREAKFAST",
+      "mealTypes": [
+        "BREAKFAST"
+      ],
+      "ingredients": [
+        {
+          "ingredient": "ref_cottage_nonfat",
+          "grams": 90
+        },
+        {
+          "ingredient": "ref_flour",
+          "grams": 13
+        },
+        {
+          "ingredient": "egg",
+          "grams": 3
+        },
+        {
+          "ingredient": "ref_sugar",
+          "grams": 10
+        },
+        {
+          "ingredient": "oil",
+          "grams": 3
+        },
+        {
+          "ingredient": "ref_fruit_jam",
+          "grams": 15
+        },
+        {
+          "ingredient": "salt",
+          "grams": 0.9
+        }
+      ],
+      "steps": [
+        "Смешайте протёртый творог с яйцом, сахаром, солью и большей частью муки.",
+        "Сформуйте сырники, обваляйте в оставшейся муке и обжарьте с двух сторон. Доведите до готовности в духовке за 5–7 минут.",
+        "Подайте с фруктовым джемом."
+      ],
+      "tags": [
+        "home",
+        "catalog_dairy"
+      ]
+    },
+    {
+      "code": "ref_breakfast_baked_apple_curd",
+      "name": "Печёные яблоки с творожной начинкой",
+      "description": "Справочный рецепт по технологической карте. КБЖУ расчётные, стоимость ориентировочная. Использован выход запечённых яблок без соуса. В начинке нежирный творог.",
+      "difficulty": 1,
+      "cookMinutes": 35,
+      "yieldGrams": 120,
+      "portionGrams": 120,
+      "kcal": 124.9083,
+      "protein": 6.5957,
+      "fat": 0.8669,
+      "carbs": 23.5963,
+      "nutritionBasis": "Техкарта № 346. Источник: https://djvu.online/file/2miinw1zU9AUD ; таблица: Сборник рецептур блюд для питания школьников, 1987, стр. 191 . КБЖУ рассчитаны по справочным значениям USDA SR Legacy на массы съедобных продуктов и нормативный готовый выход. Фото похожего блюда: Baked apple 02.JPG. Автор: Andrey Korzun. Источник: https://commons.wikimedia.org/wiki/File:Baked_apple_02.JPG. На фото печёное яблоко с черносливом и мёдом. В карточке половинки яблока запекают с творожной начинкой. Версия Wikimedia Commons шириной 960 пикселей, дополнительной обработки нет. Лицензия: CC BY-SA 4.0 — https://creativecommons.org/licenses/by-sa/4.0/.",
+      "imagePath": "/images/photos/ref_breakfast_baked_apple_curd.jpg",
+      "imageAlt": "Фото похожего блюда: Печёные яблоки с творожной начинкой",
+      "imageSource": "Фото похожего блюда: Baked apple 02.JPG. Автор: Andrey Korzun. Источник: https://commons.wikimedia.org/wiki/File:Baked_apple_02.JPG. На фото печёное яблоко с черносливом и мёдом. В карточке половинки яблока запекают с творожной начинкой. Версия Wikimedia Commons шириной 960 пикселей, дополнительной обработки нет.",
+      "imageLicense": "CC BY-SA 4.0 — https://creativecommons.org/licenses/by-sa/4.0/",
+      "primaryFeedType": "BREAKFAST",
+      "mealTypes": [
+        "BREAKFAST"
+      ],
+      "ingredients": [
+        {
+          "ingredient": "ref_apple_peeled",
+          "grams": 70
+        },
+        {
+          "ingredient": "ref_cottage_nonfat",
+          "grams": 65
+        },
+        {
+          "ingredient": "egg",
+          "grams": 8
+        },
+        {
+          "ingredient": "ref_sugar",
+          "grams": 15
+        }
+      ],
+      "steps": [
+        "Очистите яблоко, разрежьте пополам и удалите сердцевину.",
+        "Смешайте протёртый творог с яйцом и сахаром. Наполните половинки начинкой, положите в слегка смоченную водой форму и запеките до мягкости яблок и полной готовности начинки."
+      ],
+      "tags": [
+        "home",
+        "catalog_fruit"
+      ]
+    },
+    {
+      "code": "ref_snack_baked_apple_sugar",
+      "name": "Печёное яблоко с сахаром",
+      "description": "Справочный рецепт по технологической карте. КБЖУ расчётные, стоимость ориентировочная.",
+      "difficulty": 0,
+      "cookMinutes": 25,
+      "yieldGrams": 75,
+      "portionGrams": 75,
+      "kcal": 151.04,
+      "protein": 0.2392,
+      "fat": 0.1564,
+      "carbs": 39.3665,
+      "nutritionBasis": "Техкарта № 345. Источник: https://djvu.online/file/2miinw1zU9AUD ; таблица: Сборник рецептур блюд для питания школьников, 1987, стр. 191 . КБЖУ рассчитаны по справочным значениям USDA SR Legacy на массы съедобных продуктов и нормативный готовый выход. Фото похожего блюда: Bratäpfel 1.JPG. Автор: Brücke-Osteuropa. Источник: https://commons.wikimedia.org/wiki/File:Brat%C3%A4pfel_1.JPG. На фото печёные яблоки с начинкой. В рецепте карточки используется сахар без других добавок. Версия Wikimedia Commons шириной 960 пикселей, дополнительной обработки нет. Лицензия: CC BY-SA 3.0 — https://creativecommons.org/licenses/by-sa/3.0/.",
+      "imagePath": "/images/photos/ref_snack_baked_apple_sugar.jpg",
+      "imageAlt": "Фото похожего блюда: Печёное яблоко с сахаром",
+      "imageSource": "Фото похожего блюда: Bratäpfel 1.JPG. Автор: Brücke-Osteuropa. Источник: https://commons.wikimedia.org/wiki/File:Brat%C3%A4pfel_1.JPG. На фото печёные яблоки с начинкой. В рецепте карточки используется сахар без других добавок. Версия Wikimedia Commons шириной 960 пикселей, дополнительной обработки нет.",
+      "imageLicense": "CC BY-SA 3.0 — https://creativecommons.org/licenses/by-sa/3.0/",
+      "primaryFeedType": "SNACK",
+      "mealTypes": [
+        "SNACK"
+      ],
+      "ingredients": [
+        {
+          "ingredient": "apple",
+          "grams": 69
+        },
+        {
+          "ingredient": "ref_sugar",
+          "grams": 20
+        }
+      ],
+      "steps": [
+        "Вымойте яблоко и удалите сердцевину, оставив кожицу. Наполните углубление половиной сахара.",
+        "Положите яблоко в форму с небольшим количеством воды и запекайте 15–20 минут до мягкости. Измельчите оставшийся сахар в пудру и посыпьте яблоко перед подачей."
+      ],
+      "tags": [
+        "home",
+        "catalog_fruit"
+      ]
+    },
+    {
+      "code": "ref_snack_fresh_sliced_tomato",
+      "name": "Свежие помидоры ломтиками",
+      "description": "Справочный рецепт по технологической карте. КБЖУ расчётные, стоимость ориентировочная.",
+      "difficulty": 0,
+      "cookMinutes": 5,
+      "yieldGrams": 70,
+      "portionGrams": 70,
+      "kcal": 18,
+      "protein": 0.88,
+      "fat": 0.2,
+      "carbs": 3.89,
+      "nutritionBasis": "Техкарта № 8.1. Первичный PDF: https://shkolagordino-r43.gosweb.gosuslugi.ru/netcat_files/47/2859/10._MR_2.4.0162_19.2.4._Gigiena_detej_i_misya_ogranicheniyami_v_pitanii.pdf ; таблица: https://meganorm.ru/mega_doc/dop1/8/spravochnaya_informatsiya_sanitarno-epidemiologicheskoe/2/mr_2_4_0162-19_2_4_gigiena_detey_i_podrostkov_osobennosti.html#Par2671 . КБЖУ рассчитаны по справочным значениям USDA SR Legacy на массы съедобных продуктов и нормативный готовый выход. Фото похожего блюда: Tomatoes plain and sliced.jpg. Автор: FoeNyx. Источник: https://commons.wikimedia.org/wiki/File:Tomatoes_plain_and_sliced.jpg. На фото целый помидор и два разреза. Для подачи помидоры нарезают ломтиками. Версия Wikimedia Commons шириной 250 пикселей, дополнительной обработки нет. Лицензия: CC BY-SA 3.0 — https://creativecommons.org/licenses/by-sa/3.0/.",
+      "imagePath": "/images/photos/ref_snack_fresh_sliced_tomato.jpg",
+      "imageAlt": "Фото похожего блюда: Свежие помидоры ломтиками",
+      "imageSource": "Фото похожего блюда: Tomatoes plain and sliced.jpg. Автор: FoeNyx. Источник: https://commons.wikimedia.org/wiki/File:Tomatoes_plain_and_sliced.jpg. На фото целый помидор и два разреза. Для подачи помидоры нарезают ломтиками. Версия Wikimedia Commons шириной 250 пикселей, дополнительной обработки нет.",
+      "imageLicense": "CC BY-SA 3.0 — https://creativecommons.org/licenses/by-sa/3.0/",
+      "primaryFeedType": "SNACK",
+      "mealTypes": [
+        "SNACK"
+      ],
+      "ingredients": [
+        {
+          "ingredient": "tomato",
+          "grams": 70
+        }
+      ],
+      "steps": [
+        "Вымойте помидоры и нарежьте ломтиками. Подайте свежими."
+      ],
+      "tags": [
+        "home",
+        "catalog_vegetable"
+      ]
+    },
+    {
+      "code": "ref_dinner_butter_vermicelli",
+      "name": "Отварная вермишель со сливочным маслом",
+      "description": "Справочный рецепт по технологической карте. КБЖУ расчётные, стоимость ориентировочная.",
+      "difficulty": 0,
+      "cookMinutes": 18,
+      "yieldGrams": 190,
+      "portionGrams": 190,
+      "kcal": 145.7895,
+      "protein": 4.4834,
+      "fat": 2.6511,
+      "carbs": 25.5466,
+      "nutritionBasis": "Техкарта № 6.8а. Первичный PDF: https://shkolagordino-r43.gosweb.gosuslugi.ru/netcat_files/47/2859/10._MR_2.4.0162_19.2.4._Gigiena_detej_i_misya_ogranicheniyami_v_pitanii.pdf ; таблица: https://meganorm.ru/mega_doc/dop1/8/spravochnaya_informatsiya_sanitarno-epidemiologicheskoe/2/mr_2_4_0162-19_2_4_gigiena_detey_i_podrostkov_osobennosti.html#Par4304 . КБЖУ рассчитаны по справочным значениям USDA SR Legacy на массы съедобных продуктов и нормативный готовый выход. Фото похожего блюда: Spaghetti, cooked, with butter and Parmesan.jpg. Автор: Bodhi Peace. Источник: https://commons.wikimedia.org/wiki/File:Spaghetti,_cooked,_with_butter_and_Parmesan.jpg. На фото спагетти со сливочным маслом и пармезаном. В рецепте используется вермишель без сыра. Версия Wikimedia Commons шириной 960 пикселей, дополнительной обработки нет. Лицензия: CC BY-SA 4.0 — https://creativecommons.org/licenses/by-sa/4.0/.",
+      "imagePath": "/images/photos/ref_dinner_butter_vermicelli.jpg",
+      "imageAlt": "Фото похожего блюда: Отварная вермишель со сливочным маслом",
+      "imageSource": "Фото похожего блюда: Spaghetti, cooked, with butter and Parmesan.jpg. Автор: Bodhi Peace. Источник: https://commons.wikimedia.org/wiki/File:Spaghetti,_cooked,_with_butter_and_Parmesan.jpg. На фото спагетти со сливочным маслом и пармезаном. В рецепте используется вермишель без сыра. Версия Wikimedia Commons шириной 960 пикселей, дополнительной обработки нет.",
+      "imageLicense": "CC BY-SA 4.0 — https://creativecommons.org/licenses/by-sa/4.0/",
+      "primaryFeedType": "DINNER",
+      "mealTypes": [
+        "DINNER"
+      ],
+      "ingredients": [
+        {
+          "ingredient": "ref_pasta_dry",
+          "grams": 65
+        },
+        {
+          "ingredient": "water",
+          "grams": 390
+        },
+        {
+          "ingredient": "salt",
+          "grams": 0.5
+        },
+        {
+          "ingredient": "ref_butter",
+          "grams": 5
+        }
+      ],
+      "steps": [
+        "Доведите подсоленную воду до кипения. Засыпьте вермишель и варите до готовности.",
+        "Откиньте вермишель на дуршлаг, затем перемешайте со сливочным маслом и подайте горячей."
+      ],
+      "tags": [
+        "home",
+        "catalog_grain"
+      ]
+    },
+    {
+      "code": "ref_breakfast_hard_boiled_egg",
+      "name": "Яйцо вкрутую",
+      "description": "Справочный рецепт по технологической карте. КБЖУ расчётные, стоимость ориентировочная. В сборнике выход указан в штуках. Масса съедобной части 40 г взята из технологической карты № 4.1 МР 2.4.0162-19.",
+      "difficulty": 0,
+      "cookMinutes": 15,
+      "yieldGrams": 40,
+      "portionGrams": 40,
+      "kcal": 143,
+      "protein": 12.56,
+      "fat": 9.51,
+      "carbs": 0.72,
+      "nutritionBasis": "Техкарта № 169. Источник: https://djvu.online/file/2miinw1zU9AUD ; таблица: Сборник рецептур блюд для питания школьников, 1987, стр. 98 . КБЖУ рассчитаны по справочным значениям USDA SR Legacy на массы съедобных продуктов и нормативный готовый выход. Фото похожего блюда: Hard boiled egg.jpg. Автор: Bev Sykes. Источник: https://commons.wikimedia.org/wiki/File:Hard_boiled_egg.jpg. На фото разрез яйца, сваренного вкрутую. Версия Wikimedia Commons шириной 250 пикселей, дополнительной обработки нет. Лицензия: CC BY 2.0 — https://creativecommons.org/licenses/by/2.0/.",
+      "imagePath": "/images/photos/ref_breakfast_hard_boiled_egg.jpg",
+      "imageAlt": "Фото похожего блюда: Яйцо вкрутую",
+      "imageSource": "Фото похожего блюда: Hard boiled egg.jpg. Автор: Bev Sykes. Источник: https://commons.wikimedia.org/wiki/File:Hard_boiled_egg.jpg. На фото разрез яйца, сваренного вкрутую. Версия Wikimedia Commons шириной 250 пикселей, дополнительной обработки нет.",
+      "imageLicense": "CC BY 2.0 — https://creativecommons.org/licenses/by/2.0/",
+      "primaryFeedType": "BREAKFAST",
+      "mealTypes": [
+        "BREAKFAST"
+      ],
+      "ingredients": [
+        {
+          "ingredient": "egg",
+          "grams": 40
+        }
+      ],
+      "steps": [
+        "Опустите яйцо в кипящую воду и варите 8–10 минут после повторного закипания, до плотного желтка.",
+        "Переложите яйцо в холодную воду, затем очистите и подайте."
+      ],
+      "tags": [
+        "home",
+        "catalog_egg"
+      ]
+    },
+    {
+      "code": "ref_lunch_pan_fried_cabbage_egg",
+      "name": "Жареная капуста с яйцом",
+      "description": "Справочный рецепт по технологической карте. КБЖУ расчётные, стоимость ориентировочная. Выбран вариант с белокочанной капустой и яйцом. Способ приготовления описан на стр. 74.",
+      "difficulty": 1,
+      "cookMinutes": 20,
+      "yieldGrams": 170,
+      "portionGrams": 170,
+      "kcal": 71.5412,
+      "protein": 3.0135,
+      "fat": 4.0992,
+      "carbs": 6.9104,
+      "nutritionBasis": "Техкарта № 128. Источник: https://djvu.online/file/2miinw1zU9AUD ; таблица: Сборник рецептур блюд для питания школьников, 1987, стр. 73 . КБЖУ рассчитаны по справочным значениям USDA SR Legacy на массы съедобных продуктов и нормативный готовый выход. Фото похожего блюда: Cooked cabbage.jpg. Автор: Pavel Ševela / Wikimedia Commons. Источник: https://commons.wikimedia.org/wiki/File:Cooked_cabbage.jpg. На фото приготовленная белокочанная капуста. По рецепту карточки капусту обжаривают и доводят в духовке с яйцом. Версия Wikimedia Commons шириной 960 пикселей, дополнительной обработки нет. Лицензия: CC BY-SA 3.0 — https://creativecommons.org/licenses/by-sa/3.0/.",
+      "imagePath": "/images/photos/ref_dinner_braised_cabbage_butter.jpg",
+      "imageAlt": "Фото похожего блюда: Жареная капуста с яйцом",
+      "imageSource": "Фото похожего блюда: Cooked cabbage.jpg. Автор: Pavel Ševela / Wikimedia Commons. Источник: https://commons.wikimedia.org/wiki/File:Cooked_cabbage.jpg. На фото приготовленная белокочанная капуста. По рецепту карточки капусту обжаривают и доводят в духовке с яйцом. Версия Wikimedia Commons шириной 960 пикселей, дополнительной обработки нет.",
+      "imageLicense": "CC BY-SA 3.0 — https://creativecommons.org/licenses/by-sa/3.0/",
+      "primaryFeedType": "LUNCH",
+      "mealTypes": [
+        "LUNCH"
+      ],
+      "ingredients": [
+        {
+          "ingredient": "ref_cabbage",
+          "grams": 200
+        },
+        {
+          "ingredient": "ref_butter",
+          "grams": 6
+        },
+        {
+          "ingredient": "egg",
+          "grams": 20
+        }
+      ],
+      "steps": [
+        "Разогрейте духовку и поставьте воду кипятиться. Нарежьте капусту небольшими квадратами и отварите 5–10 минут. Откиньте на дуршлаг.",
+        "Обжарьте капусту в сливочном масле в форме или сковороде для духовки. Залейте взбитым яйцом и доведите в духовке до полного схватывания яйца, примерно 3–5 минут."
+      ],
+      "tags": [
+        "home",
+        "catalog_vegetable"
+      ]
+    }
+  ]
+}

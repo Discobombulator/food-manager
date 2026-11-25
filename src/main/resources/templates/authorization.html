@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title th:text="${registration ? 'Создать аккаунт · По вкусу' : 'Войти · По вкусу'}">По вкусу</title>
+    <link rel="stylesheet" href="/page-assets/account.css">
+    <script src="/page-assets/account.js" defer></script>
+</head>
+<body>
+<main>
+    <a th:replace="~{fragments/navigation :: brand}"></a>
+    <h1 th:text="${registration ? 'Создать аккаунт' : 'Войти'}">Войти</h1>
+    <form method="post" th:attr="data-endpoint=${registration ? 'register' : 'login'}">
+        <label for="login">Логин</label>
+        <input id="login" name="login" autocomplete="username" required pattern="[A-Za-z0-9_]{3,32}" maxlength="32">
+        <label for="password">Пароль</label>
+        <input id="password" name="password" type="password" required minlength="12" maxlength="128"
+               th:autocomplete="${registration ? 'new-password' : 'current-password'}">
+        <button type="submit" th:text="${registration ? 'Создать аккаунт' : 'Войти'}">Войти</button>
+        <p id="status" role="alert"></p>
+    </form>
+    <a th:if="${registration}" href="/login">Уже есть аккаунт</a>
+    <a th:unless="${registration}" href="/register">Создать аккаунт</a>
+</main>
+</body>
+</html>

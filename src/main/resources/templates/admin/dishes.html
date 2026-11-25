@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Управление блюдами · По вкусу</title>
+    <link rel="stylesheet" href="/page-assets/account.css">
+</head>
+<body>
+<main class="collection-page">
+    <nav aria-label="Каталог">
+        <a href="/discover">К подбору</a>
+        <a href="/admin/catalog/import">Импорт каталога</a>
+        <a href="/admin/ingredients">Ингредиенты</a>
+        <a href="/admin/dishes/coverage">Наполнение каталога</a>
+    </nav>
+    <h1>Управление блюдами</h1>
+    <a href="/admin/dishes/new">Создать блюдо</a>
+    <form method="get" action="/admin/dishes">
+        <label>Название или код <input name="q" maxlength="160" th:value="${query}"></label>
+        <button type="submit">Найти</button>
+    </form>
+    <p th:if="${result.items().isEmpty()}">Блюда не найдены.</p>
+    <ul>
+        <li th:each="dish : ${result.items()}">
+            <a th:href="@{/admin/dishes/{id}(id=${dish.id()})}" th:text="${dish.name()}"></a>
+            <span th:text="${dish.code()}"></span>
+            <span th:text="${dish.state() == 'DRAFT' ? 'Черновик' : (dish.active() ? 'В каталоге' : 'Вне каталога')}"></span>
+        </li>
+    </ul>
+    <nav aria-label="Страницы каталога">
+        <a th:if="${page > 0}" th:href="@{/admin/dishes(q=${query},page=${page - 1})}">Назад</a>
+        <a th:if="${result.more()}" th:href="@{/admin/dishes(q=${query},page=${page + 1})}">Дальше</a>
+    </nav>
+</main>
+</body>
+</html>

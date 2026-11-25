@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Профиль · По вкусу</title>
+    <link rel="stylesheet" href="/page-assets/account.css">
+</head>
+<body>
+<main class="collection-page">
+    <header th:replace="~{fragments/navigation :: header('profile')}"></header>
+    <h1>Профиль</h1>
+    <p role="status" th:if="${notice != null}" th:text="${notice}"></p>
+    <p role="alert" th:if="${problem != null}" th:text="${problem}"></p>
+    <h2>Личные данные</h2>
+    <form method="post" th:action="@{/profile}">
+        <label for="name">Имя</label>
+        <input id="name" name="name" th:value="${details != null ? details.name : profile.name}" maxlength="80" required>
+        <label for="heightCm">Рост, см</label>
+        <input id="heightCm" name="heightCm" type="number" min="50" max="260" step="0.1"
+               th:value="${details != null ? details.heightCm : profile.heightCm}">
+        <label for="weightKg">Вес, кг</label>
+        <input id="weightKg" name="weightKg" type="number" min="10" max="500" step="0.01"
+               th:value="${details != null ? details.weightKg : profile.weightKg}">
+        <button type="submit">Сохранить личные данные</button>
+    </form>
+    <h2>Пищевые настройки</h2>
+    <form method="post" th:action="@{/settings}">
+        <th:block th:replace="~{:: food-settings(${profile.allergenIds}, ${profile.excludedIngredientIds}, ${profile.preferenceTagIds})}"></th:block>
+        <button type="submit">Сохранить настройки</button>
+    </form>
+    <template th:remove="all">
+      <th:block th:fragment="food-settings(allergens, ingredients, preferences)">
+        <fieldset>
+            <legend>Аллергии</legend>
+            <label th:each="item : ${options.allergenIds}">
+                <input type="checkbox" name="allergenIds" th:value="${item.id}" th:checked="${allergens.contains(item.id)}">
+                <span th:text="${item.name}"></span>
+            </label>
+        </fieldset>
+        <fieldset>
+            <legend>Исключённые ингредиенты</legend>
+            <label th:each="item : ${options.excludedIngredientIds}">
+                <input type="checkbox" name="excludedIngredientIds" th:value="${item.id}" th:checked="${ingredients.contains(item.id)}">
+                <span th:text="${item.name}"></span>
+            </label>
+        </fieldset>
+        <fieldset>
+            <legend>Предпочтения</legend>
+            <label th:each="item : ${options.preferenceTagIds}">
+                <input type="checkbox" name="preferenceTagIds" th:value="${item.id}" th:checked="${preferences.contains(item.id)}">
+                <span th:text="${item.name}"></span>
+            </label>
+        </fieldset>
+      </th:block>
+    </template>
+    <details>
+        <summary>Удаление аккаунта</summary>
+        <p>Профиль, реакции и рационы будут удалены.</p>
+        <form method="post" th:action="@{/profile/delete}">
+            <label for="currentPassword">Текущий пароль</label>
+            <input id="currentPassword" name="currentPassword" type="password" autocomplete="current-password"
+                   required minlength="12" maxlength="128">
+            <button type="submit">Удалить аккаунт</button>
+        </form>
+    </details>
+</main>
+</body>
+</html>

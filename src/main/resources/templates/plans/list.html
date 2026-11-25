@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Мои рационы · По вкусу</title>
+    <link rel="stylesheet" href="/page-assets/account.css">
+</head>
+<body>
+<main class="collection-page">
+    <header th:replace="~{fragments/navigation :: header('plans')}"></header>
+    <h1>Мои рационы</h1>
+    <form method="post" th:action="@{/plans/generate}">
+        <input type="hidden" name="requestKey" th:value="${requestKey}">
+        <label for="startDate">Дата начала</label>
+        <input id="startDate" name="startDate" type="date" th:min="${today}" th:value="${today}" required>
+        <label for="daysCount">Количество дней</label>
+        <input id="daysCount" name="daysCount" type="number" min="1" max="7" value="7" required>
+        <button type="submit" th:disabled="${!readiness.canGenerate}">Собрать рацион</button>
+    </form>
+    <p th:unless="${readiness.canGenerate}">Отметьте понравившиеся блюда для каждого приёма пищи в <a href="/discover">подборе</a>.</p>
+    <p th:if="${page.items.isEmpty()}">Рационов пока нет.</p>
+    <ul>
+        <li th:each="plan : ${page.items}">
+            <a th:href="@{/plans/{id}(id=${plan.id})}"
+               th:text="|${plan.startDate} · дней: ${plan.daysCount}|">Открыть рацион</a>
+            <span th:text="${plan.state == 'SAVED' ? ' · Сохранён' : ' · Черновик'}"></span>
+        </li>
+    </ul>
+    <a th:if="${page.nextCursor != null}" th:href="@{/plans(cursor=${page.nextCursor})}">Следующая страница</a>
+</main>
+</body>
+</html>
