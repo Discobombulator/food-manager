@@ -18,6 +18,9 @@ const schemas = {
         traceId: uuid
     }),
     Nutrition: object({kcal: decimal, protein: decimal, fat: decimal, carbs: decimal}),
+    SessionStatus: {type: 'object', required: ['mode'], properties: {
+        mode: {type: 'string', enum: ['GUEST', 'USER']}, onboardingCompleted: {type: 'boolean'}
+    }},
     Csrf: object({csrfToken: str, headerName: str}),
     Credentials: object({
         login: {...str, pattern: '^[a-zA-Z0-9_]{3,32}$'},
@@ -138,20 +141,23 @@ schemas.GuestReaction = object({discoveryKey, state: {...count, enum: [1, 2, 3]}
 schemas.GuestImport = object({
     requestKey: uuid,
     expiresAt: {...revision, minimum: 1, description: 'Срок действия, Unix-секунды'},
-    reactions: {...arr(ref('GuestReaction')), minItems: 1, maxItems: 512}
-});
+    reactions: {...arr(ref('GuestReaction')), minItems: 1, maxItems: 512, deprecated: true},
+    packedReactions: {...arr({type: 'integer', minimum: 5, maximum: 4294967295}), minItems: 1, maxItems: 512}
+}, ['requestKey', 'expiresAt']);
+schemas.GuestImport.oneOf = [{required: ['packedReactions']}, {required: ['reactions']}];
 schemas.GuestImportReport = object({
     added: count, existing: count, rejected: count,
     reasons: object({unknown: count, inactive: count, ineligible: count})
 });
 const feedRequest = {
-    cursor: nullable(str), limit: {...count, minimum: 1, maximum: 50},
+    cursor: nullable(str), limit: {...count, minimum: 1, maximum: 50, default: 20},
     lastDisplayedType: nullable(meal)
 };
 schemas.FeedRequest = object({
     ...feedRequest, seed: {...str, pattern: '^[0-9a-f]{32}$'}, guestExpiresAt: {...revision, minimum: 1},
-    reactions: {...arr(ref('GuestReaction')), maxItems: 512}
-}, ['limit']);
+    reactions: {...arr(ref('GuestReaction')), maxItems: 512, deprecated: true},
+    packedReactions: {...arr({type: 'integer', minimum: 5, maximum: 4294967295}), maxItems: 512}
+}, []);
 const feedResponse = {
     algorithmVersion: str, catalogRevision: revision, nextCursor: nullable(str), resumeCursor: str,
     availableTypes: arr(meal), exhausted: {type: 'boolean'}, emptyReason: nullable(str)
@@ -280,19 +286,21 @@ function endpoint(method, path, summary, result, request, status = '200', parame
     return op;
 }
 
+endpoint('get', '/auth/status', 'Проверить состояние сессии', 'SessionStatus', null, '200', [], true);
 endpoint('get', '/auth/csrf', 'Получить CSRF-токен', 'Csrf', null, '200', [], true);
 const discovery = endpoint('post', '/discovery/feed', 'Страница гостевой ленты или ленты аккаунта', null, 'FeedRequest', '200', [], true);
 discovery.security = [{session: []}, {}];
 discovery.parameters = [];
-discovery.description = 'Для гостя обязательны seed и guestExpiresAt в Unix-секундах. Для аккаунта реакции читаются из БД. resumeCursor перечитывает ту же позицию, cursorAfter продолжает после конкретной карточки. lastDisplayedType учитывается при новом обходе.';
+discovery.description = 'Тело запроса ограничено 16 КиБ. Для гостя обязательны seed и guestExpiresAt в Unix-секундах. packedReactions содержит discoveryKey × 4 + state и передаётся без reactions. Для аккаунта реакции читаются из БД. resumeCursor перечитывает ту же позицию, cursorAfter продолжает после конкретной карточки. lastDisplayedType учитывается при новом обходе.';
 discovery.responses['200'].content = json({oneOf: [ref('GuestFeed'), ref('AccountFeed')]});
-for (const [status, message] of [['409', 'FEED_CHANGED: лента изменилась, начать новый обход'], ['410', 'GUEST_EXPIRED: срок гостевого выбора истёк'], ['429', 'Превышен лимит гостевых запросов']])
+for (const [status, message] of [['413', 'Превышен предел 16 КиБ'], ['409', 'FEED_CHANGED: лента изменилась, начать новый обход'], ['410', 'GUEST_STATE_EXPIRED: срок гостевого выбора истёк'], ['429', 'Превышен лимит гостевых запросов']])
     discovery.responses[status] = {description: message, content: json(ref('Error'))};
-endpoint('get', '/discovery/dishes/{id}', 'Прочитать доступный гостю рецепт', 'Dish', null, '200', [], true);
+endpoint('get', '/discovery/dishes/{id}', 'Прочитать опубликованный рецепт с учётом ограничений профиля', 'Dish', null, '200', [], true);
 const guestImport = endpoint('post', '/me/discovery/import-guest', 'Перенести гостевые реакции в аккаунт', 'GuestImportReport', 'GuestImport');
-guestImport.description = 'Повтор идентичного запроса с тем же requestKey возвращает сохранённый результат. После потери ответа повторите исходный запрос с исходным ключом.';
+guestImport.description = 'Тело запроса ограничено 16 КиБ. Передайте только одно поле выбора: packedReactions или reactions. Повтор идентичного запроса с тем же requestKey возвращает сохранённый результат. После потери ответа повторите исходный запрос с исходным ключом.';
+guestImport.responses['413'] = {description: 'Превышен предел 16 КиБ', content: json(ref('Error'))};
 guestImport.responses['409'] = {description: 'IDEMPOTENCY_CONFLICT: ключ использован для другого набора', content: json(ref('Error'))};
-guestImport.responses['410'] = {description: 'GUEST_EXPIRED: срок гостевого выбора истёк', content: json(ref('Error'))};
+guestImport.responses['410'] = {description: 'GUEST_STATE_EXPIRED: срок гостевого выбора истёк', content: json(ref('Error'))};
 const operator = (...args) => {
     const operation = endpoint(...args);
     operation.tags = ['Каталог · OPERATOR'];

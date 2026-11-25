@@ -2,7 +2,7 @@ package ru.foodmanager;
 
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.runner.ApplicationContextRunner;
-import ru.foodmanager.api.TestDatabaseGuard;
+import ru.foodmanager.validation.TestDatabaseGuard;
 
 import static org.assertj.core.api.Assertions.assertThat;
 

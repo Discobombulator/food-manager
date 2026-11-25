@@ -101,7 +101,7 @@ test("failed load can retry; 429 waits; failed reaction retains the card", async
         route.abort("failed"),
     );
     await page.getByRole("button", {name: "Нравится", exact: true}).click();
-    await expect(page.getByRole("alert")).toContainText("Нет соединения");
+    await expect(page.getByRole("alert")).toContainText("Не удалось связаться с сервером");
     await expect(page.locator("#dish-name")).toHaveText(old);
     await expect(
         page.getByRole("button", {name: "Нравится", exact: true}),

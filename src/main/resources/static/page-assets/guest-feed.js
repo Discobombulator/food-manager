@@ -52,8 +52,8 @@ async function renewIfExpired() {
         const {state} = readGuest();
         persistent = saveGuest(state);
         updateGuest(state);
-        notice.textContent = persistent ? "Срок хранения гостевого выбора истёк."
-            : "Срок хранения истёк. Cookie недоступны, новый выбор хранится только в этой вкладке.";
+        notice.textContent = persistent ? "Гостевые данные за последние 3 дня очищены."
+            : "Гостевые данные за последние 3 дня очищены. Сохранение отключено браузером; после закрытия страницы выбор исчезнет.";
         if (persistent) channel?.postMessage("changed");
         return true;
     });
@@ -116,7 +116,7 @@ async function load() {
     const body = account ? {cursor: cursor ?? null, lastDisplayedType: lastType ?? null, limit: feedPageSize} : {
         seed: snapshot.seed, guestExpiresAt: snapshot.expiresAt, cursor: cursor ?? null,
         lastDisplayedType: lastType ?? null, limit: feedPageSize,
-        reactions: [...snapshot.choices].map(([discoveryKey, state]) => ({discoveryKey, state})),
+        packedReactions: [...snapshot.choices].map(([discoveryKey, state]) => discoveryKey * 4 + state),
     };
     try {
         let page;
@@ -215,7 +215,7 @@ async function choose(choice) {
             lastType = selected.primaryFeedType;
             updateGuest(next);
             if (persistent) channel?.postMessage("changed");
-            else notice.textContent = "Cookie недоступны. Выбор сохранится только в этой вкладке.";
+            else notice.textContent = "Сохранение отключено браузером; после закрытия страницы выбор исчезнет.";
             return true;
         });
         if (changed) await load();
@@ -249,7 +249,7 @@ element("open-recipe").addEventListener("click", async () => {
     fillList("recipe-steps", []);
     dialog.showModal();
     try {
-        const result = await request((account ? "/dishes/" : "/discovery/dishes/") + dish.id);
+        const result = await request("/discovery/dishes/" + dish.id);
         if (!dialog.open || generation !== requestGeneration) return;
         element("recipe-description").textContent = result.description;
         fillList("recipe-ingredients", result.ingredients.map(item => `${item.name} — ${+item.grams} г`));
@@ -319,7 +319,7 @@ if (!account) await lock(() => {
     persistent = saveGuest(initial.state);
     updateGuest(initial.state);
     if (initial.reset) notice.textContent = "Гостевой выбор сброшен.";
-    else if (!persistent) notice.textContent = "Cookie недоступны. Выбор сохранится только в этой вкладке.";
+    else if (!persistent) notice.textContent = "Сохранение отключено браузером; после закрытия страницы выбор исчезнет.";
     else if (!navigator.locks) notice.textContent = "Одновременный выбор в нескольких вкладках может перезаписать решение.";
 });
 else setupTransfer();
@@ -346,7 +346,7 @@ function showTransfer(snapshot) {
     panel.hidden = false;
     const expiry = setTimeout(() => {
         panel.hidden = true;
-        notice.textContent = "Срок хранения гостевого выбора истёк.";
+        notice.textContent = "Гостевые данные за последние 3 дня очищены.";
     }, Math.max(0, snapshot.expiresAt * 1000 - Date.now()));
     async function finish(message, discarded = false) {
         const cleared = await clearGuest(snapshot);
@@ -367,7 +367,10 @@ function showTransfer(snapshot) {
             const hash = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(snapshot.seed + JSON.stringify(payload)));
             const hex = Array.from(new Uint8Array(hash).slice(0, 16), byte => byte.toString(16).padStart(2, "0")).join("");
             const requestKey = [hex.slice(0, 8), hex.slice(8, 12), hex.slice(12, 16), hex.slice(16, 20), hex.slice(20)].join("-");
-            const report = await request("/me/discovery/import-guest", {...payload, requestKey});
+            const packedReactions = reactions.map(({discoveryKey, state}) => discoveryKey * 4 + state);
+            const report = await request("/me/discovery/import-guest", {
+                expiresAt: snapshot.expiresAt, packedReactions, requestKey,
+            });
             const reasons = [
                 [report.reasons.unknown, "не найдены в каталоге"],
                 [report.reasons.inactive, "сняты с публикации"],

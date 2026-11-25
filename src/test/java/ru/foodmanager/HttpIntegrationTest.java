@@ -11,7 +11,7 @@ import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.context.DynamicPropertyRegistry;
 import org.springframework.test.context.DynamicPropertySource;
-import ru.foodmanager.catalog.CatalogImportService;
+import ru.foodmanager.service.CatalogImportService;
 
 import java.net.CookieManager;
 import java.net.CookiePolicy;
@@ -40,17 +40,17 @@ class HttpIntegrationTest {
     @Autowired
     CatalogImportService importer;
     @Autowired
-    ru.foodmanager.catalog.CatalogRepository catalog;
+    ru.foodmanager.repository.CatalogRepository catalog;
     @Autowired
-    ru.foodmanager.planning.PlanningService planning;
+    ru.foodmanager.service.PlanningService planning;
     @Autowired
-    ru.foodmanager.identity.AccountService accounts;
+    ru.foodmanager.service.AccountService accounts;
     @Autowired
-    ru.foodmanager.profile.ProfileService profiles;
+    ru.foodmanager.service.ProfileService profiles;
     @Autowired
-    ru.foodmanager.discovery.DiscoveryService discovery;
+    ru.foodmanager.service.ReactionService reactions;
     @Autowired
-    ru.foodmanager.api.SchemaContractValidator schemaValidator;
+    ru.foodmanager.validation.SchemaContractValidator schemaValidator;
     private HttpClient client;
     private String token;
 
@@ -81,6 +81,102 @@ class HttpIntegrationTest {
         builder.header("Content-Type", "application/json").method(method,
                 body == null ? HttpRequest.BodyPublishers.noBody() : HttpRequest.BodyPublishers.ofString(body));
         return client.send(builder.build(), HttpResponse.BodyHandlers.ofString());
+    }
+
+    @Test
+    void operatorDraftCrudRollsBackInvalidIngredientsAndRejectsStaleEdits() throws Exception {
+        csrf();
+        String login = "draft_" + UUID.randomUUID().toString().replace("-", "").substring(0, 20);
+        String credentials = json.writeValueAsString(Map.of("login", login, "password", "local test password 123"));
+        assertThat(request("POST", "/auth/register", credentials, true).statusCode()).isEqualTo(201);
+        jdbc.update("UPDATE users SET role='OPERATOR' WHERE login=?", login);
+        assertThat(request("POST", "/auth/login", credentials, true).statusCode()).isEqualTo(200);
+        csrf();
+
+        UUID ingredient = jdbc.queryForObject("SELECT id FROM ingredients WHERE active ORDER BY id LIMIT 1", UUID.class);
+        var recipe = (com.fasterxml.jackson.databind.node.ObjectNode) json.readTree("""
+                {"name":"Контрольный черновик","description":"","difficulty":1,"cookMinutes":15,
+                 "yieldGrams":200,"portionGrams":100,"kcal":100,"protein":3,"fat":3,"carbs":5,
+                 "nutritionBasis":"","imagePath":"","imageAlt":"","imageSource":"","imageLicense":"",
+                 "mealTypes":["LUNCH"],"primaryFeedType":"LUNCH","steps":["Первый шаг"],"tagIds":[]}
+                """);
+        var amounts = recipe.putArray("ingredients");
+        var amount = amounts.addObject().put("grams", 200);
+        amount.put("ingredientId", UUID.randomUUID().toString());
+        String code = login;
+        String path = "/admin/dishes";
+
+        var invalid = request("POST", path, json.writeValueAsString(Map.of("code", code, "recipe", recipe)), true);
+        assertThat(invalid.statusCode()).as(invalid.body()).isEqualTo(400);
+        assertThat(json.readTree(invalid.body()).get("code").asText()).isEqualTo("INVALID_INGREDIENT");
+        assertThat(jdbc.queryForObject("SELECT count(*) FROM dishes WHERE code=?", Integer.class, code)).isZero();
+
+        amount.put("ingredientId", ingredient.toString());
+        var created = request("POST", path, json.writeValueAsString(Map.of("code", code, "recipe", recipe)), true);
+        assertThat(created.statusCode()).as(created.body()).isEqualTo(201);
+        var draft = json.readTree(created.body());
+        String dish = path + "/" + draft.get("dishId").asText();
+        String version = dish + "/versions/" + draft.at("/version/id").asText();
+        assertThat(json.readTree(request("GET", dish, null, false).body()).at("/versions/0/state").asText()).isEqualTo("DRAFT");
+
+        recipe.putArray("steps").add("Исправленный шаг");
+        var replaced = request("PUT", version + "?lockVersion=0", json.writeValueAsString(recipe), true);
+        assertThat(replaced.statusCode()).as(replaced.body()).isEqualTo(200);
+        assertThat(json.readTree(replaced.body()).get("lockVersion").asLong()).isEqualTo(1L);
+        assertThat(request("PUT", version + "?lockVersion=0", json.writeValueAsString(recipe), true).statusCode()).isEqualTo(409);
+        assertThat(request("DELETE", version + "?lockVersion=1", null, true).statusCode()).isEqualTo(204);
+        assertThat(json.readTree(request("GET", dish, null, false).body()).get("versions")).isEmpty();
+        jdbc.update("DELETE FROM dishes WHERE code=?", code);
+    }
+
+    @Test
+    void guestFeedAcceptsMaximumPackedSelectionAndRejectsInvalidBodies() throws Exception {
+        var body = new HashMap<String, Object>(Map.of(
+                "seed", "0123456789abcdef0123456789abcdef", "limit", 1,
+                "guestExpiresAt", Instant.now().plusSeconds(3600).getEpochSecond()));
+        var reactions = java.util.stream.LongStream.rangeClosed(1073741312L, 1073741823L)
+                .map(key -> key * 4 + 3).boxed().toList();
+        body.put("packedReactions", reactions);
+        var accepted = request("POST", "/discovery/feed", json.writeValueAsString(body), false);
+        assertThat(accepted.statusCode()).as(accepted.body()).isEqualTo(200);
+        assertThat(json.readTree(accepted.body()).get("items")).isNotEmpty();
+
+        body.remove("limit");
+        var defaultPage = request("POST", "/discovery/feed", json.writeValueAsString(body), false);
+        assertThat(defaultPage.statusCode()).as(defaultPage.body()).isEqualTo(200);
+        assertThat(json.readTree(defaultPage.body()).get("items")).isNotEmpty();
+
+        body.put("packedReactions", List.of(8));
+        var invalid = request("POST", "/discovery/feed", json.writeValueAsString(body), false);
+        assertThat(invalid.statusCode()).isEqualTo(400);
+        assertThat(json.readTree(invalid.body()).get("code").asText()).isEqualTo("INVALID_GUEST_STATE");
+
+        body.put("packedReactions", List.of(5));
+        body.put("guestExpiresAt", Instant.now().minusSeconds(1).getEpochSecond());
+        var expired = request("POST", "/discovery/feed", json.writeValueAsString(body), false);
+        assertThat(expired.statusCode()).isEqualTo(410);
+        assertThat(json.readTree(expired.body()).get("code").asText()).isEqualTo("GUEST_STATE_EXPIRED");
+
+        var oversized = request("POST", "/discovery/feed", json.writeValueAsString(body) + " ".repeat(16384), false);
+        assertThat(oversized.statusCode()).isEqualTo(413);
+    }
+
+    @Test
+    void reportsSessionStatusWithoutCreatingGuestSession() throws Exception {
+        var guest = request("GET", "/auth/status", null, false);
+        assertThat(guest.statusCode()).isEqualTo(200);
+        assertThat(json.readTree(guest.body())).isEqualTo(json.readTree("""
+                {"mode":"GUEST"}
+                """));
+        assertThat(guest.headers().allValues("Set-Cookie")).isEmpty();
+        assertThat(guest.headers().firstValue("Cache-Control").orElse("")).contains("no-store");
+
+        account();
+        var user = request("GET", "/auth/status", null, false);
+        assertThat(user.statusCode()).isEqualTo(200);
+        assertThat(json.readTree(user.body())).isEqualTo(json.readTree("""
+                {"mode":"USER","onboardingCompleted":true}
+                """));
     }
 
     private void account() throws Exception {
@@ -322,7 +418,11 @@ class HttpIntegrationTest {
         assertThat(favorites).hasSize(1);
         assertThat(favorites.get(0).get("id").asText()).isEqualTo(secondId);
         assertThat(request("DELETE", "/dishes/" + secondId + "/reaction", null, true).statusCode()).isEqualTo(204);
-        assertThat(json.readTree(request("POST", path, body, true).body())).isEqualTo(report);
+        String packed = json.writeValueAsString(Map.of("requestKey", key, "expiresAt", expires, "packedReactions", List.of(
+                first.get("discoveryKey").asLong() * 4 + 3,
+                second.get("discoveryKey").asLong() * 4 + 3,
+                1073741823L * 4 + 2)));
+        assertThat(json.readTree(request("POST", path, packed, true).body())).isEqualTo(report);
         assertThat(json.readTree(request("GET", "/favorites", null, false).body()).get("items")).isEmpty();
         String changed = body.replace(Long.toString(expires), Long.toString(expires + 1));
         assertThat(request("POST", path, changed, true).statusCode()).isEqualTo(409);
@@ -405,7 +505,7 @@ class HttpIntegrationTest {
                     .hasMessageContaining("user_profiles.name").hasMessageContaining("required=true");
             new org.springframework.boot.test.context.runner.ApplicationContextRunner()
                     .withBean(JdbcTemplate.class, () -> jdbc).withBean(ObjectMapper.class, () -> json)
-                    .withUserConfiguration(ru.foodmanager.api.SchemaContractValidator.class)
+                    .withUserConfiguration(ru.foodmanager.validation.SchemaContractValidator.class)
                     .run(context -> {
                         assertThat(context).hasFailed();
                         assertThat(context.getStartupFailure()).hasRootCauseInstanceOf(IllegalStateException.class)
@@ -438,6 +538,7 @@ class HttpIntegrationTest {
             assertThat(json.readTree(guestDetail.body()).get("allergens").toString())
                     .contains("\"name\":\"Тест возможных следов\"", "\"presence\":\"MAY_CONTAIN\"");
             assertThat(settings(List.of(allergen.toString())).statusCode()).isEqualTo(200);
+            assertThat(request("GET", "/discovery/dishes/" + plan.at("/items/0/dishId").asText(), null, false).statusCode()).isEqualTo(404);
             var feed = json.readTree(request("GET", "/dishes/feed?limit=50", null, false).body()).get("items");
             for (var dish : feed)
                 assertThat(jdbc.queryForObject("SELECT count(*) FROM dish_ingredients WHERE dish_version_id=? AND ingredient_id=?", Integer.class, UUID.fromString(dish.get("versionId").asText()), ingredient)).isZero();
@@ -633,20 +734,20 @@ class HttpIntegrationTest {
         var world = catalog.load(Instant.now());
         var active = world.current().values().stream().filter(r -> r.active()).toList();
         assertThat(active).hasSize(100);
-        assertThat(active.stream().map(ru.foodmanager.catalog.CatalogRepository.Recipe::imagePath).distinct()).hasSize(14);
+        assertThat(active.stream().map(ru.foodmanager.repository.CatalogRepository.Recipe::imagePath).distinct()).hasSize(14);
         for (var recipe : active) {
             assertThat(recipe.imagePath()).startsWith("/images/photos/");
             assertThat(recipe.imageAlt()).startsWith("Фото похожего блюда");
             assertThat(recipe.nutritionBasis()).contains("Автор:", "Лицензия:", "https://commons.wikimedia.org/");
         }
-        for (var meal : ru.foodmanager.planning.PlanGenerator.MealType.values())
+        for (var meal : ru.foodmanager.model.MealType.values())
             assertThat(active.stream().filter(r -> r.mealTypes().contains(meal)).count()).isGreaterThanOrEqualTo(20);
         UUID user = accounts.register("test_" + UUID.randomUUID().toString().replace("-", "").substring(0, 20), "long password for tests");
         profiles.update(user, "Каталог 100", null, null);
         profiles.settings(user, Set.of(), Set.of(), Set.of(), true);
-        for (var meal : ru.foodmanager.planning.PlanGenerator.MealType.values()) {
+        for (var meal : ru.foodmanager.model.MealType.values()) {
             var r = active.stream().filter(x -> x.mealTypes().contains(meal)).findFirst().orElseThrow();
-            discovery.react(user, r.dishId(), "LIKE", null);
+            reactions.react(user, r.dishId(), "LIKE", null);
         }
         var generated = planning.generate(user, LocalDate.now(ZoneId.of("Asia/Yekaterinburg")), 7, UUID.randomUUID()).view();
         assertThat(generated.items()).hasSize(28);

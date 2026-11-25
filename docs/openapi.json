@@ -16,6 +16,36 @@
     }
   ],
   "paths": {
+    "/auth/status": {
+      "get": {
+        "summary": "Проверить состояние сессии",
+        "operationId": "get_auth_status",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Успешно",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SessionStatus"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Ошибка с code и traceId",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "security": []
+      }
+    },
     "/auth/csrf": {
       "get": {
         "summary": "Получить CSRF-токен",
@@ -80,7 +110,17 @@
             }
           },
           "410": {
-            "description": "GUEST_EXPIRED: срок гостевого выбора истёк",
+            "description": "GUEST_STATE_EXPIRED: срок гостевого выбора истёк",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Превышен предел 16 КиБ",
             "content": {
               "application/json": {
                 "schema": {
@@ -126,12 +166,12 @@
             }
           }
         },
-        "description": "Для гостя обязательны seed и guestExpiresAt в Unix-секундах. Для аккаунта реакции читаются из БД. resumeCursor перечитывает ту же позицию, cursorAfter продолжает после конкретной карточки. lastDisplayedType учитывается при новом обходе."
+        "description": "Тело запроса ограничено 16 КиБ. Для гостя обязательны seed и guestExpiresAt в Unix-секундах. packedReactions содержит discoveryKey × 4 + state и передаётся без reactions. Для аккаунта реакции читаются из БД. resumeCursor перечитывает ту же позицию, cursorAfter продолжает после конкретной карточки. lastDisplayedType учитывается при новом обходе."
       }
     },
     "/discovery/dishes/{id}": {
       "get": {
-        "summary": "Прочитать доступный гостю рецепт",
+        "summary": "Прочитать опубликованный рецепт с учётом ограничений профиля",
         "operationId": "get_discovery_dishes__id_",
         "parameters": [
           {
@@ -206,7 +246,17 @@
             }
           },
           "410": {
-            "description": "GUEST_EXPIRED: срок гостевого выбора истёк",
+            "description": "GUEST_STATE_EXPIRED: срок гостевого выбора истёк",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Превышен предел 16 КиБ",
             "content": {
               "application/json": {
                 "schema": {
@@ -236,7 +286,7 @@
             }
           }
         },
-        "description": "Повтор идентичного запроса с тем же requestKey возвращает сохранённый результат. После потери ответа повторите исходный запрос с исходным ключом."
+        "description": "Тело запроса ограничено 16 КиБ. Передайте только одно поле выбора: packedReactions или reactions. Повтор идентичного запроса с тем же requestKey возвращает сохранённый результат. После потери ответа повторите исходный запрос с исходным ключом."
       }
     },
     "/admin/dishes": {
@@ -2485,6 +2535,24 @@
           }
         }
       },
+      "SessionStatus": {
+        "type": "object",
+        "required": [
+          "mode"
+        ],
+        "properties": {
+          "mode": {
+            "type": "string",
+            "enum": [
+              "GUEST",
+              "USER"
+            ]
+          },
+          "onboardingCompleted": {
+            "type": "boolean"
+          }
+        }
+      },
       "Csrf": {
         "type": "object",
         "required": [
@@ -3257,8 +3325,7 @@
         "type": "object",
         "required": [
           "requestKey",
-          "expiresAt",
-          "reactions"
+          "expiresAt"
         ],
         "properties": {
           "requestKey": {
@@ -3277,9 +3344,32 @@
               "$ref": "#/components/schemas/GuestReaction"
             },
             "minItems": 1,
+            "maxItems": 512,
+            "deprecated": true
+          },
+          "packedReactions": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "minimum": 5,
+              "maximum": 4294967295
+            },
+            "minItems": 1,
             "maxItems": 512
           }
-        }
+        },
+        "oneOf": [
+          {
+            "required": [
+              "packedReactions"
+            ]
+          },
+          {
+            "required": [
+              "reactions"
+            ]
+          }
+        ]
       },
       "GuestImportReport": {
         "type": "object",
@@ -3328,9 +3418,7 @@
       },
       "FeedRequest": {
         "type": "object",
-        "required": [
-          "limit"
-        ],
+        "required": [],
         "properties": {
           "cursor": {
             "type": "string",
@@ -3339,7 +3427,8 @@
           "limit": {
             "type": "integer",
             "minimum": 1,
-            "maximum": 50
+            "maximum": 50,
+            "default": 20
           },
           "lastDisplayedType": {
             "type": "string",
@@ -3364,6 +3453,16 @@
             "type": "array",
             "items": {
               "$ref": "#/components/schemas/GuestReaction"
+            },
+            "maxItems": 512,
+            "deprecated": true
+          },
+          "packedReactions": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "minimum": 5,
+              "maximum": 4294967295
             },
             "maxItems": 512
           }

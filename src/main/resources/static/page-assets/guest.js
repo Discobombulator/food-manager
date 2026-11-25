@@ -7,8 +7,21 @@ function fresh() {
     return { createdAt, expiresAt: createdAt + lifetime, seed, choices: new Map() };
 }
 function cookieValue() {
-    return document.cookie.split("; ").find(item => item.startsWith(cookieName + "="))
-        ?.slice(cookieName.length + 1);
+    try {
+        return document.cookie.split("; ").find(item => item.startsWith(cookieName + "="))
+            ?.slice(cookieName.length + 1);
+    } catch {
+        return undefined;
+    }
+}
+
+function writeCookie(value) {
+    try {
+        document.cookie = value;
+        return true;
+    } catch {
+        return false;
+    }
 }
 export function readGuest() {
     const value = cookieValue();
@@ -44,7 +57,8 @@ export function readGuest() {
     }
 }
 export function saveGuest(state) {
-    if (state.choices.size > 512 || state.expiresAt <= now())
+    const remainingSeconds = state.expiresAt - now();
+    if (state.choices.size > 512 || remainingSeconds <= 0)
         return false;
     const entries = [...state.choices].sort(([a], [b]) => a - b);
     if (entries.some(([key, choice]) => !Number.isSafeInteger(key) || key < 1 || key > 1073741823 ||
@@ -55,9 +69,10 @@ export function saveGuest(state) {
     entries.forEach(([key, choice], index) => view.setUint32(index * 4, key * 4 + choice));
     const encoded = btoa(String.fromCharCode(...bytes)).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
     const value = `1.${state.createdAt}.${state.expiresAt}.${state.seed}.${encoded}`;
-    document.cookie = `${cookieName}=${value}; Path=/; Expires=${new Date(state.expiresAt * 1000).toUTCString()}; SameSite=Lax` +
+    const cookie = `${cookieName}=${value}; Path=/; Max-Age=${remainingSeconds}; Expires=${new Date(state.expiresAt * 1000).toUTCString()}; SameSite=Lax` +
         (location.protocol === "https:" ? "; Secure" : "");
-    return cookieValue() === value;
+    if (new TextEncoder().encode(cookie).length > 3500) return false;
+    return writeCookie(cookie) && cookieValue() === value;
 }
 export async function clearGuest(expected) {
     const clear = () => {
@@ -66,9 +81,9 @@ export async function clearGuest(expected) {
             current.choices.size !== expected.choices.size ||
             [...expected.choices].some(([key, choice]) => current.choices.get(key) !== choice))
             return false;
-        document.cookie = `${cookieName}=; Path=/; Max-Age=0; SameSite=Lax` +
+        const deletion = `${cookieName}=; Path=/; Max-Age=0; SameSite=Lax` +
             (location.protocol === "https:" ? "; Secure" : "");
-        return !cookieValue();
+        return writeCookie(deletion) && !cookieValue();
     };
     return navigator.locks ? navigator.locks.request(cookieName, clear) : clear();
 }

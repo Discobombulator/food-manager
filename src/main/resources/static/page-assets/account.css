@@ -19,7 +19,8 @@ input { border: 1px solid #819184; }
 button { background: #294b38; color: white; border: 0; cursor: pointer; }
 button:disabled { opacity: .65; cursor: wait; }
 a { color: #285438; }
-nav { display: flex; flex-wrap: wrap; gap: .8rem; }
+nav { display: flex; flex-wrap: wrap; align-items: center; gap: .8rem; }
+nav > #sign-out { margin: 0; }
 #status:empty { display: none; }
 .collection-page { max-width: 52rem; margin-top: 1rem; }
 .collection-card { display: grid; grid-template-columns: minmax(5rem, 9rem) 1fr; gap: 1rem; padding: 1rem 0; border-bottom: 1px solid #d5dbd0; }

@@ -13,7 +13,7 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.context.DynamicPropertyRegistry;
 import org.springframework.test.context.DynamicPropertySource;
-import ru.foodmanager.identity.AccountService;
+import ru.foodmanager.service.AccountService;
 
 import java.util.ArrayList;
 import java.util.UUID;
