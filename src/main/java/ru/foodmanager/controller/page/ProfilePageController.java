@@ -126,11 +126,11 @@ public class ProfilePageController {
         UUID user = UUID.fromString(principal.getName());
         if (errors.hasErrors()) {
             response.setStatus(HttpServletResponse.SC_BAD_REQUEST);
-            model.addAttribute("problem", "Укажите текущий пароль.");
+            model.addAttribute("problem", "Укажите адрес электронной почты и текущий пароль.");
             return render(user, model);
         }
         try {
-            accounts.delete(user, body.currentPassword());
+            accounts.delete(user, body.email(), body.currentPassword());
         } catch (ApiException e) {
             response.setStatus(e.status().value());
             model.addAttribute("problem", e.getMessage());

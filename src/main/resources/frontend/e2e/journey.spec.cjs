@@ -29,8 +29,8 @@ test("registration → profile → choices → plan → portion → save → sho
     await page
         .getByRole("link", {name: "Создать аккаунт", exact: true})
         .click();
-    const login = "browser_" + Date.now();
-    await page.getByLabel("Логин").fill(login);
+    const email = "browser_" + Date.now() + "@example.com";
+    await page.getByLabel("Электронная почта").fill(email);
     await page
         .getByLabel("Пароль", {exact: true})
         .fill("browser test password 123");
@@ -40,7 +40,7 @@ test("registration → profile → choices → plan → portion → save → sho
     await expect(
         page.getByText("Аккаунт создан.", {exact: false}),
     ).toBeVisible();
-    await page.getByLabel("Логин").fill(login);
+    await page.getByLabel("Электронная почта").fill(email);
     await page.getByLabel("Пароль", {exact: true}).fill("browser test password 123");
     await page.getByRole("button", {name: "Войти", exact: true}).click();
     await expect(
@@ -97,7 +97,7 @@ test("registration → profile → choices → plan → portion → save → sho
             .toBe("native-session-sentinel");
     }
     await page.getByRole("link", {name: "Войти", exact: true}).click();
-    await page.getByLabel("Логин").fill(login);
+    await page.getByLabel("Электронная почта").fill(email);
     await page.getByLabel("Пароль", {exact: true}).fill("browser test password 123");
     await page.getByRole("button", {name: "Войти", exact: true}).click();
     await expect(page.locator("main[data-mode=account]")).toBeVisible();

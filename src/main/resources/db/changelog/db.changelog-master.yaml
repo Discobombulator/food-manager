@@ -9,3 +9,25 @@ databaseChangeLog:
         - sqlFile:
             path: catalog-diversity-tags.sql
             relativeToChangelogFile: true
+  - changeSet:
+      id: delegated-authentication
+      author: food-manager
+      changes:
+        - dropNotNullConstraint:
+            tableName: users
+            columnName: password_hash
+            columnDataType: varchar(255)
+  - changeSet:
+      id: drop-food-manager-password-hash
+      author: food-manager
+      changes:
+        - dropColumn:
+            tableName: users
+            columnName: password_hash
+  - changeSet:
+      id: drop-food-manager-login
+      author: food-manager
+      changes:
+        - dropColumn:
+            tableName: users
+            columnName: login

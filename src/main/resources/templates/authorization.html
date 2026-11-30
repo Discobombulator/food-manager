@@ -12,8 +12,8 @@
     <a th:replace="~{fragments/navigation :: brand}"></a>
     <h1 th:text="${registration ? 'Создать аккаунт' : 'Войти'}">Войти</h1>
     <form method="post" th:attr="data-endpoint=${registration ? 'register' : 'login'}">
-        <label for="login">Логин</label>
-        <input id="login" name="login" autocomplete="username" required pattern="[A-Za-z0-9_]{3,32}" maxlength="32">
+        <label for="email">Электронная почта</label>
+        <input id="email" name="email" type="email" autocomplete="username" required maxlength="254">
         <label for="password">Пароль</label>
         <input id="password" name="password" type="password" required minlength="12" maxlength="128"
                th:autocomplete="${registration ? 'new-password' : 'current-password'}">

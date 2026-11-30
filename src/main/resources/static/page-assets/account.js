@@ -16,7 +16,7 @@ form.addEventListener("submit", async event => {
         const response = await fetch("/api/v1/auth/" + form.dataset.endpoint, {
             method: "POST",
             headers: {"Content-Type": "application/json", [headerName]: csrfToken},
-            body: JSON.stringify({login: values.get("login"), password: values.get("password")}),
+            body: JSON.stringify({email: values.get("email"), password: values.get("password")}),
             signal,
         });
         if (!response.ok) {
@@ -33,4 +33,4 @@ form.addEventListener("submit", async event => {
 });
 
 if (new URLSearchParams(location.search).has("registered"))
-    status.textContent = "Аккаунт создан. Войдите с вашим логином и паролем.";
+    status.textContent = "Аккаунт создан. Войдите с вашей электронной почтой и паролем.";

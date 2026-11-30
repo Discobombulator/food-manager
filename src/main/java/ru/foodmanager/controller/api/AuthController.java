@@ -5,7 +5,8 @@ import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.NotNull;
-import jakarta.validation.constraints.Pattern;
+import jakarta.validation.constraints.Email;
+import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Size;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
@@ -60,18 +61,18 @@ public class AuthController {
     @PostMapping("/register")
     ResponseEntity<Map<String, UUID>> register(@Valid @RequestBody Credentials credentials, HttpServletRequest request) {
         limiter.registration(request.getRemoteAddr());
-        UUID id = accounts.register(credentials.login(), credentials.password());
+        UUID id = accounts.register(credentials.email(), credentials.password());
         return ResponseEntity.created(URI.create("/api/v1/me")).body(Map.of("id", id));
     }
 
     @PostMapping("/login")
     AccountService.Account login(@Valid @RequestBody Credentials credentials,
                                  HttpServletRequest request, HttpServletResponse response) {
-        var permit = limiter.beginLogin(credentials.login(), request.getRemoteAddr());
+        var permit = limiter.beginLogin(credentials.email(), request.getRemoteAddr());
         AccountService.Account account;
         boolean failed = false;
         try {
-            account = accounts.authenticate(credentials.login(), credentials.password());
+            account = accounts.authenticate(credentials.email(), credentials.password());
         } catch (ru.foodmanager.exception.ApiException e) {
             failed = e.code().equals("INVALID_CREDENTIALS");
             throw e;
@@ -90,7 +91,7 @@ public class AuthController {
     }
 
     public record Credentials(
-            @NotNull(message = "Укажите логин") @Pattern(regexp = "[a-zA-Z0-9_]{3,32}", message = "Логин: 3–32 латинских буквы, цифры или _") String login,
+            @NotBlank(message = "Укажите адрес электронной почты") @Email(message = "Укажите корректный адрес электронной почты") @Size(max = 254) String email,
             @NotNull(message = "Укажите пароль") @Size(min = 12, max = 128, message = "Пароль должен содержать от 12 до 128 символов") String password) {
     }
 

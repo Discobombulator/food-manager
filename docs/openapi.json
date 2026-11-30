@@ -1284,7 +1284,7 @@
         }
       },
       "delete": {
-        "summary": "Удалить аккаунт и все его сессии",
+        "summary": "Удалить профиль и завершить все его сессии",
         "operationId": "delete_me",
         "parameters": [
           {
@@ -1319,9 +1319,15 @@
               "schema": {
                 "type": "object",
                 "required": [
+                  "email",
                   "currentPassword"
                 ],
                 "properties": {
+                  "email": {
+                    "type": "string",
+                    "format": "email",
+                    "maxLength": 254
+                  },
                   "currentPassword": {
                     "type": "string",
                     "minLength": 12,
@@ -2571,13 +2577,14 @@
       "Credentials": {
         "type": "object",
         "required": [
-          "login",
+          "email",
           "password"
         ],
         "properties": {
-          "login": {
+          "email": {
             "type": "string",
-            "pattern": "^[a-zA-Z0-9_]{3,32}$"
+            "format": "email",
+            "maxLength": 254
           },
           "password": {
             "type": "string",

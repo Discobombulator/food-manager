@@ -30,11 +30,6 @@ public class ProfileService {
         return changes;
     }
 
-    @Transactional
-    public void initialize(UUID user) {
-        profiles.save(new UserProfileEntity(user));
-    }
-
     @Transactional(readOnly = true, isolation = Isolation.REPEATABLE_READ)
     public Profile get(UUID user) {
         return profileView(profile(user));

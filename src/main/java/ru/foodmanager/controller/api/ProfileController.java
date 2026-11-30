@@ -42,7 +42,7 @@ public class ProfileController {
 
     @DeleteMapping
     ResponseEntity<Void> delete(Principal p, @Valid @RequestBody DeleteAccount body, HttpServletRequest request) {
-        accounts.delete(UUID.fromString(p.getName()), body.currentPassword());
+        accounts.delete(UUID.fromString(p.getName()), body.email(), body.currentPassword());
         var session = request.getSession(false);
         if (session != null) session.invalidate();
         SecurityContextHolder.clearContext();
@@ -61,6 +61,6 @@ public class ProfileController {
                            @NotNull Boolean onboardingCompleted) {
     }
 
-    public record DeleteAccount(@NotNull @Size(min = 12, max = 128) String currentPassword) {
+    public record DeleteAccount(@NotBlank @Email @Size(max = 254) String email, @NotNull @Size(min = 12, max = 128) String currentPassword) {
     }
 }

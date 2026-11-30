@@ -1,13 +1,12 @@
 \set
 ON_ERROR_STOP on
 BEGIN;
-INSERT INTO users
-VALUES ('10000000-0000-0000-0000-000000000001', 'schema_test_a', 'test_hash', 'USER', now()),
-       ('10000000-0000-0000-0000-000000000002', 'schema_test_b', 'test_hash', 'USER', now());
+INSERT INTO users(id)
+VALUES ('10000000-0000-0000-0000-000000000001'),
+       ('10000000-0000-0000-0000-000000000002');
 INSERT INTO user_profiles(user_id)
-SELECT id
-FROM users
-WHERE login LIKE 'schema_test_%';
+VALUES ('10000000-0000-0000-0000-000000000001'),
+       ('10000000-0000-0000-0000-000000000002');
 INSERT INTO ingredients(id, code, name, kcal_100g, protein_100g, fat_100g, carbs_100g, nutrition_source,
                         allergen_reviewed)
 VALUES ('20000000-0000-0000-0000-000000000001', 'schema_ingredient', 'Тестовый продукт', 300, 10, 5, 50,
@@ -63,10 +62,10 @@ EXCEPTION 'Published ingredient mutated';
 EXCEPTION WHEN check_violation THEN NULL;
 END;
 BEGIN
-INSERT INTO users(id, login, password_hash)
-VALUES (gen_random_uuid(), 'schema_test_a', 'test');
+INSERT INTO users(id)
+VALUES ('10000000-0000-0000-0000-000000000001');
 RAISE
-EXCEPTION 'Duplicate login accepted';
+EXCEPTION 'Duplicate user ID accepted';
 EXCEPTION WHEN unique_violation THEN NULL;
 END;
 END $$;
@@ -169,13 +168,13 @@ END;
 END $$;
 DELETE
 FROM users
-WHERE login = 'schema_test_a';
+WHERE id = '10000000-0000-0000-0000-000000000001';
 DO
 $$
 BEGIN
  IF EXISTS (SELECT 1 FROM meal_plan_items WHERE id='70000000-0000-0000-0000-000000000001')
  OR EXISTS (SELECT 1 FROM plan_item_ingredients WHERE item_id='70000000-0000-0000-0000-000000000001')
- OR NOT EXISTS (SELECT 1 FROM users WHERE login='schema_test_b')
+ OR NOT EXISTS (SELECT 1 FROM users WHERE id='10000000-0000-0000-0000-000000000002')
  OR NOT EXISTS (SELECT 1 FROM meal_plan_items WHERE id='70000000-0000-0000-0000-000000000002')
  OR NOT EXISTS (SELECT 1 FROM dishes WHERE code='schema_dish') THEN
   RAISE EXCEPTION 'Incorrect deletion cascade';

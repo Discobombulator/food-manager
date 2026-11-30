@@ -1,0 +1,3 @@
+[submodule "autentigo"]
+	path = autentigo
+	url = git@github.com:ASHGOLDOFFICIAL/autentigo.git

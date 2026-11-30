@@ -55,13 +55,15 @@
       </th:block>
     </template>
     <details>
-        <summary>Удаление аккаунта</summary>
-        <p>Профиль, реакции и рационы будут удалены.</p>
+        <summary>Удаление профиля</summary>
+        <p>Профиль, реакции и рационы будут удалены. При следующем входе будет создан новый профиль.</p>
         <form method="post" th:action="@{/profile/delete}">
+            <label for="email">Электронная почта</label>
+            <input id="email" name="email" type="email" autocomplete="username" required maxlength="254">
             <label for="currentPassword">Текущий пароль</label>
             <input id="currentPassword" name="currentPassword" type="password" autocomplete="current-password"
                    required minlength="12" maxlength="128">
-            <button type="submit">Удалить аккаунт</button>
+            <button type="submit">Удалить профиль</button>
         </form>
     </details>
 </main>

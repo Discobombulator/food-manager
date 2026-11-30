@@ -23,7 +23,7 @@ const schemas = {
     }},
     Csrf: object({csrfToken: str, headerName: str}),
     Credentials: object({
-        login: {...str, pattern: '^[a-zA-Z0-9_]{3,32}$'},
+        email: {...str, format: 'email', maxLength: 254},
         password: {...str, minLength: 12, maxLength: 128, format: 'password'}
     }),
     Account: object({id: uuid, name: str, onboardingCompleted: {type: 'boolean'}}),
@@ -331,7 +331,8 @@ endpoint('post', '/auth/logout', 'Выйти', null, null, '204');
 endpoint('get', '/me', 'Прочитать профиль', 'Profile');
 endpoint('put', '/me/profile', 'Изменить имя/рост/вес', 'Profile', 'ProfileDetails');
 endpoint('put', '/me/food-settings', 'Атомарно заменить пищевые настройки', 'SettingsResult', 'FoodSettings');
-endpoint('delete', '/me', 'Удалить аккаунт и все его сессии', null, object({
+endpoint('delete', '/me', 'Удалить профиль и завершить все его сессии', null, object({
+    email: {...str, format: 'email', maxLength: 254},
     currentPassword: {
         ...str,
         minLength: 12,

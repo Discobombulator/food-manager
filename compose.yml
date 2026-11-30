@@ -6,7 +6,7 @@ x-logging: &logging
     max-file: "3"
 services:
   db:
-    image: postgres:17.9-alpine
+    image: docker.io/library/postgres:17.9-alpine
     restart: unless-stopped
     environment:
       POSTGRES_DB: food_manager
@@ -15,21 +15,18 @@ services:
       APP_DB_PASSWORD: ${DB_PASSWORD:?Set DB_PASSWORD in .env}
     volumes:
       - postgres_data:/var/lib/postgresql/data
-    configs:
-      - source: postgres_init
-        target: /docker-entrypoint-initdb.d/10-app-role.sh
+      - ./src/tools/containers/postgres-init.sh:/docker-entrypoint-initdb.d/10-app-role.sh:ro
     healthcheck:
-      test: [ "CMD-SHELL", "pg_isready -U postgres -d food_manager" ]
+      test: [ "CMD-SHELL", "pg_isready -h 127.0.0.1 -U postgres -d food_manager" ]
       interval: 5s
       timeout: 3s
       retries: 20
-    cpuset: "0,1"
     cpus: 2.0
     mem_limit: 1536m
     logging: *logging
   app:
     build: .
-    image: food-manager-app:local
+    image: localhost/food-manager-app:local
     restart: unless-stopped
     init: true
     read_only: true
@@ -42,6 +39,7 @@ services:
       SPRING_DATASOURCE_HIKARI_CONNECTION_TIMEOUT: 3000
       SERVER_SERVLET_SESSION_COOKIE_NAME: FOOD_MANAGER_DOCKER_SESSION
       SERVER_FORWARD_HEADERS_STRATEGY: none
+      AUTH_AUTENTIGO_URL: http://autentigo:8080
       HEALTH_INTERNAL_PROBES: "true"
       CATALOG_DEMO_ENABLED: ${CATALOG_DEMO_ENABLED:-true}
       DISCOVERY_GUEST_DISCOVERY_ENABLED: ${DISCOVERY_GUEST_DISCOVERY_ENABLED:-true}
@@ -50,19 +48,23 @@ services:
     depends_on:
       db:
         condition: service_healthy
+      autentigo:
+        condition: service_started
+    networks:
+      - default
+      - auth
     healthcheck:
       test: [ "CMD-SHELL", "wget -q -T 3 -O /dev/null http://127.0.0.1:8080/internal/ready" ]
       interval: 5s
       timeout: 4s
       start_period: 30s
       retries: 12
-    cpuset: "0,1"
     cpus: 2.0
     mem_limit: 2048m
     logging: *logging
   proxy:
-    image: nginx:1.28-alpine
-    entrypoint: [ "nginx", "-g", "daemon off;" ]
+    image: docker.io/library/nginx:1.28-alpine
+    entrypoint: [ "/bin/sh", "/usr/local/bin/start-nginx.sh" ]
     user: "101:101"
     restart: unless-stopped
     read_only: true
@@ -72,6 +74,7 @@ services:
       - "127.0.0.1:${APP_PORT:-8081}:8080"
     volumes:
       - ./nginx.conf:/etc/nginx/nginx.conf:ro
+      - ./src/tools/containers/start-nginx.sh:/usr/local/bin/start-nginx.sh:ro
     depends_on:
       app:
         condition: service_healthy
@@ -81,17 +84,54 @@ services:
       interval: 10s
       timeout: 4s
       retries: 6
-    cpuset: "0,1"
     cpus: 2.0
     mem_limit: 128m
     logging: *logging
+  autentigo:
+    build: ./autentigo
+    image: localhost/food-manager-autentigo:local
+    restart: unless-stopped
+    environment:
+      APP_PORT: "8080"
+      JAVA_TOOL_OPTIONS: -Dlogback.configurationFile=/etc/autentigo/logback.xml
+      POSTGRES_URL: jdbc:postgresql://autentigo-db:5432/autentigo
+      POSTGRES_USER: autentigo
+      POSTGRES_PASSWORD: ${AUTENTIGO_DB_PASSWORD:?Set AUTENTIGO_DB_PASSWORD in .env}
+      JWT_ISSUER: ${AUTENTIGO_JWT_ISSUER:-autentigo}
+      JWT_PRIVATE_KEY_PEM: ${AUTENTIGO_JWT_PRIVATE_KEY_PEM:?Set AUTENTIGO_JWT_PRIVATE_KEY_PEM in .env}
+      JWT_PUBLIC_KEY_PEM: ${AUTENTIGO_JWT_PUBLIC_KEY_PEM:?Set AUTENTIGO_JWT_PUBLIC_KEY_PEM in .env}
+      SMTP_HOST: ${AUTENTIGO_SMTP_HOST:-}
+      SMTP_PORT: ${AUTENTIGO_SMTP_PORT:-587}
+      SMTP_USERNAME: ${AUTENTIGO_SMTP_USERNAME:-}
+      SMTP_PASSWORD: ${AUTENTIGO_SMTP_PASSWORD:-}
+      SMTP_FROM_ADDRESS: ${AUTENTIGO_SMTP_FROM_ADDRESS:-}
+    volumes:
+      - ./src/tools/containers/autentigo-logback.xml:/etc/autentigo/logback.xml:ro
+    networks:
+      - auth
+    depends_on:
+      autentigo-db:
+        condition: service_healthy
+    logging: *logging
+  autentigo-db:
+    image: docker.io/library/postgres:17.9-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: autentigo
+      POSTGRES_USER: autentigo
+      POSTGRES_PASSWORD: ${AUTENTIGO_DB_PASSWORD:?Set AUTENTIGO_DB_PASSWORD in .env}
+    volumes:
+      - autentigo_data:/var/lib/postgresql/data
+    networks:
+      - auth
+    healthcheck:
+      test: [ "CMD-SHELL", "pg_isready -h 127.0.0.1 -U autentigo -d autentigo" ]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    logging: *logging
 volumes:
   postgres_data:
-configs:
-  postgres_init:
-    content: |
-      #!/bin/sh
-      psql -v ON_ERROR_STOP=1 --username "$$POSTGRES_USER" --dbname postgres --set=app_password="$$APP_DB_PASSWORD" <<'SQL'
-      CREATE ROLE food_manager LOGIN NOSUPERUSER NOCREATEDB NOCREATEROLE PASSWORD :'app_password';
-      ALTER DATABASE food_manager OWNER TO food_manager;
-      SQL
+  autentigo_data:
+networks:
+  auth:

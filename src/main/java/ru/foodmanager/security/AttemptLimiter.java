@@ -5,6 +5,9 @@ import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Component;
 import ru.foodmanager.exception.ApiException;
 
+import java.nio.charset.StandardCharsets;
+import java.security.MessageDigest;
+import java.security.NoSuchAlgorithmException;
 import java.time.Clock;
 import java.time.Duration;
 import java.time.Instant;
@@ -17,6 +20,7 @@ import java.util.*;
 public class AttemptLimiter {
     private final Map<String, Window> windows = new HashMap<>();
     private final Clock clock;
+    private final String loginKeySalt = UUID.randomUUID().toString();
     private final Map<String, Bucket> discoveryBuckets = new HashMap<>();
     private Instant nextDiscoveryCleanup = Instant.MIN;
     @Value("${limits.login-per-account:5}")
@@ -37,13 +41,23 @@ public class AttemptLimiter {
         this.clock = clock;
     }
 
-    public synchronized Permit beginLogin(String login, String ip) {
-        String l = "login:" + login.toLowerCase(Locale.ROOT), i = "ip:" + ip;
+    public synchronized Permit beginLogin(String email, String ip) {
+        String l = "login:" + loginKey(email), i = "ip:" + ip;
         check(l, accountMax, Duration.ofMinutes(15));
         check(i, ipMax, Duration.ofMinutes(15));
         windows.get(l).active()[0]++;
         windows.get(i).active()[0]++;
         return new Permit(l, i);
+    }
+
+    private String loginKey(String email) {
+        try {
+            var digest = MessageDigest.getInstance("SHA-256");
+            digest.update(loginKeySalt.getBytes(StandardCharsets.UTF_8));
+            return HexFormat.of().formatHex(digest.digest(email.strip().toLowerCase(Locale.ROOT).getBytes(StandardCharsets.UTF_8)));
+        } catch (NoSuchAlgorithmException e) {
+            throw new IllegalStateException(e);
+        }
     }
 
     public synchronized void finishLogin(Permit p, boolean failed) {

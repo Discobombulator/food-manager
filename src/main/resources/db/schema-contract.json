@@ -48,18 +48,8 @@
       "required": true,
       "generated": ""
     },
-    "login": {
-      "type": "character varying(32)",
-      "required": true,
-      "generated": ""
-    },
     "created_at": {
       "type": "timestamp with time zone",
-      "required": true,
-      "generated": ""
-    },
-    "password_hash": {
-      "type": "character varying(255)",
       "required": true,
       "generated": ""
     }

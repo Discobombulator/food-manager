@@ -10,8 +10,8 @@
 Подробнее: [источники и ограничения](docs/catalog-sources.md). Отдельные 12 демонстрационных рецептов сохранены для
 тестов.
 
-Цель первого выпуска каталога 1.2 — 150 блюд: по 38 завтраков и перекусов, по 37 обедов и ужинов.
-Текущие счётчики и распределение по группам доступны оператору на странице `/admin/dishes/coverage`.
+*Цель первого выпуска каталога 1.2 — 150 блюд: по 38 завтраков и перекусов, по 37 обедов и ужинов.
+Текущие счётчики и распределение по группам доступны оператору на странице `/admin/dishes/coverage`.*
 
 Сведения об источниках и текущем наполнении приведены в [отчёте каталога](docs/catalog-sources.md).
 
@@ -26,15 +26,47 @@
 Copy-Item .env.example .env
 ```
 
-После настройки сборка и запуск выполняются одной командой из корня проекта:
+Загрузите подмодуль и добавьте в корневой `.env` параметры `AUTENTIGO_*` из `.env.example`. Укажите пароль
+базы Autentigo, настройки SMTP и ключи JWT (EC P-256, закрытый ключ PKCS#8, открытый ключ SPKI). Пример генерации ключей
+есть в `autentigo/justfile`. Вставьте содержимое PEM в `.env`, записав переводы строк как `\n`. Сборка и запуск из корня проекта:
 
 ```sh
+git submodule update --init autentigo
 docker compose up -d --build
 ```
 
 Откройте http://localhost:8081/ после запуска контейнеров. PostgreSQL сохраняет данные в Docker-томе. Liquibase применяет
-миграции при старте приложения. В PowerShell первый запуск можно также выполнить через
-`./src/tools/scripts/start-docker.ps1`: этот скрипт сам создаёт `.env` со случайными паролями.
+миграции при старте приложения. После настройки Autentigo запуск в PowerShell также доступен через
+`./src/tools/scripts/start-docker.ps1`.
+
+Регистрация и вход используют адрес электронной почты. Autentigo хранит учётные данные в собственной базе PostgreSQL.
+Food Manager хранит UUID из Autentigo, профиль, роль и веб-сессии. Профиль создаётся при первом успешном входе.
+Существующие профили сохраняются по UUID. Для входа в старую учётную запись Autentigo используйте её служебный адрес
+вида `<UUID>@foodmanager.invalid` и прежний пароль. Такие адреса не получают письма для сброса пароля.
+Порт Autentigo доступен только контейнерам сети `auth`. Удаление профиля завершает веб-сессии и удаляет данные
+Food Manager. При следующем входе с тем же аккаунтом Autentigo создаётся новый профиль.
+
+### Podman на Linux
+
+Используйте те же `.env` и подмодуль Autentigo, что и при запуске с Docker. Нужны rootless Podman и провайдер
+`docker-compose` (он входит в `nix develop` на Linux). Из корня проекта:
+
+```sh
+systemctl --user start podman.socket
+nix develop --command sh src/tools/scripts/start-podman.sh
+```
+
+Скрипт собирает образы через Podman и запускает тот же `compose.yml` через сокет Podman. Для просмотра состояния и логов
+войдите в `nix develop` и выполните:
+
+```sh
+export DOCKER_HOST="unix://${XDG_RUNTIME_DIR}/podman/podman.sock"
+docker-compose ps
+docker-compose logs -f
+```
+
+Docker и Podman используют отдельные тома PostgreSQL. Для запуска обоих стеков одновременно задайте другой `APP_PORT`
+для Podman. Команда `docker-compose down` останавливает стек и сохраняет тома.
 
 ### Запуск на Windows без Docker
 
@@ -43,6 +75,7 @@ IDE/Maven описан ниже. Из корня проекта: `.\src\tools\sc
 автоматически); после изменения кода — `.\src\tools\scripts\start-local.ps1 -Build`. Открыть http://localhost:8080/.
 Скрипт выбирает JDK 21, читает актуальный application.yml прямо из исходников и не подключает .env. Остановка — Ctrl+C.
 Для другого локального порта: -Port 8081.
+Для регистрации и входа при запуске без Docker задайте `AUTH_AUTENTIGO_URL` с адресом запущенного Autentigo.
 
 Личный application.yml исключён из Git, его текущее содержимое сохранено. После чистого клонирования скрипт создаёт его
 из application.example.yml и просит заполнить локальный пароль перед первым запуском. Для запуска из IDE сначала
@@ -192,5 +225,5 @@ catalog.builtin-path=classpath:catalog/demo.json. Не запускать эти
 - `src/main/resources/db` — миграции БД.
 - Dockerfile, compose.yml, nginx.conf и .env.example находятся в корне.
 - `src/tools/scripts` содержит команды запуска, проверки и импорта. В `src/tools/content` хранятся источники каталога.
-  Настройка роли PostgreSQL для Docker описана в `compose.yml` в секции `configs`.
+  Роль PostgreSQL создаётся при инициализации базы скриптом `src/tools/containers/postgres-init.sh`.
 - `.cache` и `target` — игнорируемые локальные данные и результаты сборки.

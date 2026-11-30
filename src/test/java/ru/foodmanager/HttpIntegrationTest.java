@@ -11,6 +11,10 @@ import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.context.DynamicPropertyRegistry;
 import org.springframework.test.context.DynamicPropertySource;
+import org.springframework.test.context.bean.override.mockito.MockitoBean;
+import org.springframework.http.HttpStatus;
+import ru.foodmanager.exception.ApiException;
+import ru.foodmanager.service.AutentigoClient;
 import ru.foodmanager.service.CatalogImportService;
 
 import java.net.CookieManager;
@@ -26,6 +30,9 @@ import java.util.*;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
+import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.ArgumentMatchers.anyString;
+import static org.mockito.Mockito.doAnswer;
 
 @SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT)
 @ActiveProfiles("test")
@@ -51,6 +58,8 @@ class HttpIntegrationTest {
     ru.foodmanager.service.ReactionService reactions;
     @Autowired
     ru.foodmanager.validation.SchemaContractValidator schemaValidator;
+    @MockitoBean
+    AutentigoClient autentigo;
     private HttpClient client;
     private String token;
 
@@ -67,6 +76,22 @@ class HttpIntegrationTest {
 
     @BeforeEach
     void browser() {
+        record Identity(UUID id, String password) {}
+        var credentials = new java.util.concurrent.ConcurrentHashMap<String, Identity>();
+        doAnswer(call -> {
+            var identity = new Identity(UUID.randomUUID(), call.getArgument(1));
+            if (credentials.putIfAbsent(call.getArgument(0), identity) != null) {
+                throw new ApiException(HttpStatus.CONFLICT, "EMAIL_TAKEN", "Этот адрес электронной почты уже используется");
+            }
+            return identity.id();
+        }).when(autentigo).register(anyString(), anyString());
+        doAnswer(call -> {
+            var identity = credentials.get(call.getArgument(0));
+            if (identity == null || !identity.password().equals(call.getArgument(1))) {
+                throw new ApiException(HttpStatus.UNAUTHORIZED, "INVALID_CREDENTIALS", "Неверный адрес электронной почты или пароль");
+            }
+            return identity.id();
+        }).when(autentigo).verify(anyString(), anyString());
         client = HttpClient.newBuilder().cookieHandler(new CookieManager(null, CookiePolicy.ACCEPT_ALL)).build();
     }
 
@@ -86,10 +111,14 @@ class HttpIntegrationTest {
     @Test
     void operatorDraftCrudRollsBackInvalidIngredientsAndRejectsStaleEdits() throws Exception {
         csrf();
-        String login = "draft_" + UUID.randomUUID().toString().replace("-", "").substring(0, 20);
-        String credentials = json.writeValueAsString(Map.of("login", login, "password", "local test password 123"));
-        assertThat(request("POST", "/auth/register", credentials, true).statusCode()).isEqualTo(201);
-        jdbc.update("UPDATE users SET role='OPERATOR' WHERE login=?", login);
+        String login = "draft_" + UUID.randomUUID().toString().replace("-", "").substring(0, 20) + "@example.test";
+        String credentials = json.writeValueAsString(Map.of("email", login, "password", "local test password 123"));
+        var registration = request("POST", "/auth/register", credentials, true);
+        assertThat(registration.statusCode()).isEqualTo(201);
+        String id = json.readTree(registration.body()).get("id").asText();
+        assertThat(request("POST", "/auth/login", credentials, true).statusCode()).isEqualTo(200);
+        csrf();
+        jdbc.update("UPDATE users SET role='OPERATOR' WHERE id=CAST(? AS uuid)", id);
         assertThat(request("POST", "/auth/login", credentials, true).statusCode()).isEqualTo(200);
         csrf();
 
@@ -179,14 +208,15 @@ class HttpIntegrationTest {
                 """));
     }
 
-    private void account() throws Exception {
+    private String account() throws Exception {
         csrf();
-        String credentials = "{\"login\":\"test_" + UUID.randomUUID().toString().replace("-", "").substring(0, 20) + "\",\"password\":\"long password for tests\"}";
+        String credentials = "{\"email\":\"test_" + UUID.randomUUID().toString().replace("-", "").substring(0, 20) + "@example.test\",\"password\":\"long password for tests\"}";
         assertThat(request("POST", "/auth/register", credentials, true).statusCode()).isEqualTo(201);
         assertThat(request("POST", "/auth/login", credentials, true).statusCode()).isEqualTo(200);
         csrf();
         assertThat(request("PUT", "/me/profile", "{\"name\":\"Тестовый пользователь\"}", true).statusCode()).isEqualTo(200);
         assertThat(settings(List.of()).statusCode()).isEqualTo(200);
+        return credentials;
     }
 
     private HttpResponse<String> settings(List<String> allergens) throws Exception {
@@ -633,7 +663,7 @@ class HttpIntegrationTest {
 
     @Test
     void rejectsLargeBodiesAndProvidesTraceId() throws Exception {
-        var result = request("POST", "/auth/register", "{\"login\":\"" + "x".repeat(70_000) + "\"}", false);
+        var result = request("POST", "/auth/register", "{\"email\":\"" + "x".repeat(70_000) + "\"}", false);
         assertThat(result.statusCode()).isEqualTo(413);
         assertThat(result.headers().firstValue("X-Trace-Id").orElseThrow()).isEqualTo(json.readTree(result.body()).get("traceId").asText());
     }
@@ -685,7 +715,7 @@ class HttpIntegrationTest {
     @Test
     void failedLoginWindowReturns429AndRetryAfter() throws Exception {
         csrf();
-        String credentials = "{\"login\":\"missing_" + UUID.randomUUID().toString().replace("-", "").substring(0, 16) + "\",\"password\":\"incorrect password 123\"}";
+        String credentials = "{\"email\":\"missing_" + UUID.randomUUID().toString().replace("-", "").substring(0, 16) + "@example.test\",\"password\":\"incorrect password 123\"}";
         for (int i = 0; i < 5; i++)
             assertThat(request("POST", "/auth/login", credentials, true).statusCode()).isEqualTo(401);
         var limited = request("POST", "/auth/login", credentials, true);
@@ -696,15 +726,13 @@ class HttpIntegrationTest {
 
     @Test
     void operatorMetricsAreNotExposedToRegularUsers() throws Exception {
-        account();
+        var credentials = account();
         likeOnePerMeal();
         assertThat(generate(1, UUID.randomUUID().toString()).statusCode()).isEqualTo(201);
         var metricsUrl = URI.create("http://localhost:" + port + "/actuator/metrics/food_manager.generation");
         assertThat(client.send(HttpRequest.newBuilder(metricsUrl).GET().build(), HttpResponse.BodyHandlers.ofString()).statusCode()).isEqualTo(403);
         UUID id = UUID.fromString(json.readTree(request("GET", "/me", null, false).body()).get("id").asText());
         jdbc.update("UPDATE users SET role='OPERATOR' WHERE id=?", id);
-        String login = jdbc.queryForObject("SELECT login FROM users WHERE id=?", String.class, id);
-        var credentials = json.writeValueAsString(Map.of("login", login, "password", "long password for tests"));
         assertThat(request("POST", "/auth/login", credentials, true).statusCode()).isEqualTo(200);
         csrf();
         var result = client.send(HttpRequest.newBuilder(metricsUrl).GET().build(), HttpResponse.BodyHandlers.ofString());
@@ -742,7 +770,9 @@ class HttpIntegrationTest {
         }
         for (var meal : ru.foodmanager.model.MealType.values())
             assertThat(active.stream().filter(r -> r.mealTypes().contains(meal)).count()).isGreaterThanOrEqualTo(20);
-        UUID user = accounts.register("test_" + UUID.randomUUID().toString().replace("-", "").substring(0, 20), "long password for tests");
+        String email = UUID.randomUUID() + "@example.test";
+        accounts.register(email, "long password for tests");
+        UUID user = accounts.authenticate(email, "long password for tests").id();
         profiles.update(user, "Каталог 100", null, null);
         profiles.settings(user, Set.of(), Set.of(), Set.of(), true);
         for (var meal : ru.foodmanager.model.MealType.values()) {
@@ -859,12 +889,12 @@ class HttpIntegrationTest {
     }
 
     @Test
-    void simultaneousRegistrationCreatesOneUserAndProfileAndCannotAssignRole() throws Exception {
+    void simultaneousRegistrationDefersLocalProfileUntilSignInAndCannotAssignRole() throws Exception {
         csrf();
         var other = HttpClient.newBuilder().cookieHandler(new CookieManager(null, CookiePolicy.ACCEPT_ALL)).build();
         String otherToken = json.readTree(other.send(HttpRequest.newBuilder(URI.create("http://localhost:" + port + "/api/v1/auth/csrf")).GET().build(), HttpResponse.BodyHandlers.ofString()).body()).get("csrfToken").asText();
-        String login = "race_" + UUID.randomUUID().toString().replace("-", "").substring(0, 20);
-        String body = json.writeValueAsString(Map.of("login", login, "password", "simultaneous registration password"));
+        String login = "race_" + UUID.randomUUID().toString().replace("-", "").substring(0, 20) + "@example.test";
+        String body = json.writeValueAsString(Map.of("email", login, "password", "simultaneous registration password"));
         var first = HttpRequest.newBuilder(URI.create("http://localhost:" + port + "/api/v1/auth/register")).header("Content-Type", "application/json").header("X-CSRF-TOKEN", token).POST(HttpRequest.BodyPublishers.ofString(body)).build();
         var second = HttpRequest.newBuilder(URI.create("http://localhost:" + port + "/api/v1/auth/register")).header("Content-Type", "application/json").header("X-CSRF-TOKEN", otherToken).POST(HttpRequest.BodyPublishers.ofString(body.replace(login, login.toUpperCase(Locale.ROOT)))).build();
         var a = client.sendAsync(first, HttpResponse.BodyHandlers.ofString());
@@ -872,18 +902,21 @@ class HttpIntegrationTest {
         var ar = a.get();
         var br = b.get();
         assertThat(List.of(ar.statusCode(), br.statusCode())).containsExactlyInAnyOrder(201, 409);
-        assertThat(json.readTree(ar.statusCode() == 409 ? ar.body() : br.body()).get("code").asText()).isEqualTo("LOGIN_TAKEN");
-        assertThat(jdbc.queryForObject("SELECT count(*) FROM users WHERE login=?", Integer.class, login)).isEqualTo(1);
-        assertThat(jdbc.queryForObject("SELECT count(*) FROM user_profiles p JOIN users u ON u.id=p.user_id WHERE u.login=?", Integer.class, login)).isEqualTo(1);
-        assertThat(jdbc.queryForObject("SELECT role FROM users WHERE login=?", String.class, login)).isEqualTo("USER");
+        assertThat(json.readTree(ar.statusCode() == 409 ? ar.body() : br.body()).get("code").asText()).isEqualTo("EMAIL_TAKEN");
+        UUID id = UUID.fromString(json.readTree(ar.statusCode() == 201 ? ar.body() : br.body()).get("id").asText());
+        assertThat(jdbc.queryForObject("SELECT count(*) FROM users WHERE id=?", Integer.class, id)).isZero();
+        assertThat(jdbc.queryForObject("SELECT count(*) FROM user_profiles WHERE user_id=?", Integer.class, id)).isZero();
         assertThat(request("POST", "/auth/register", body.substring(0, body.length() - 1) + ",\"role\":\"OPERATOR\"}", true).statusCode()).isEqualTo(400);
+        assertThat(request("POST", "/auth/login", body, true).statusCode()).isEqualTo(200);
+        assertThat(jdbc.queryForObject("SELECT count(*) FROM user_profiles WHERE user_id=?", Integer.class, id)).isEqualTo(1);
+        assertThat(jdbc.queryForObject("SELECT role FROM users WHERE id=?", String.class, id)).isEqualTo("USER");
     }
 
     @Test
     void loginRotatesSessionAndExpiredSessionCannotReadPersonalData() throws Exception {
         csrf();
-        String login = "expiry_" + UUID.randomUUID().toString().replace("-", "").substring(0, 20);
-        String body = json.writeValueAsString(Map.of("login", login, "password", "session expiry test password"));
+        String login = "expiry_" + UUID.randomUUID().toString().replace("-", "").substring(0, 20) + "@example.test";
+        String body = json.writeValueAsString(Map.of("email", login, "password", "session expiry test password"));
         assertThat(request("POST", "/auth/register", body, true).statusCode()).isEqualTo(201);
         var cookies = (CookieManager) client.cookieHandler().orElseThrow();
         String before = cookies.getCookieStore().getCookies().stream().filter(c -> c.getName().equals("FOOD_MANAGER_TEST_SESSION")).findFirst().orElseThrow().getValue();
@@ -905,16 +938,18 @@ class HttpIntegrationTest {
     void accountSessionProfileAndCsrfLifecycle() throws Exception {
         assertThat(request("GET", "/me", null, false).statusCode()).isEqualTo(401);
         csrf();
-        String login = "test_" + UUID.randomUUID().toString().replace("-", "").substring(0, 20);
-        String credentials = "{\"login\":\"" + login + "\",\"password\":\"a long password 123\"}";
+        String login = "test_" + UUID.randomUUID().toString().replace("-", "").substring(0, 20) + "@example.test";
+        String credentials = "{\"email\":\"" + login + "\",\"password\":\"a long password 123\"}";
         assertThat(request("POST", "/auth/register", credentials, false).statusCode()).isEqualTo(403);
         var registered = request("POST", "/auth/register", credentials, true);
         assertThat(registered.statusCode()).as(registered.body()).isEqualTo(201);
         var duplicate = request("POST", "/auth/register", credentials, true);
         assertThat(duplicate.statusCode()).isEqualTo(409);
-        assertThat(json.readTree(duplicate.body()).get("code").asText()).isEqualTo("LOGIN_TAKEN");
-        var hash = jdbc.queryForObject("SELECT password_hash FROM users WHERE login=?", String.class, login);
-        assertThat(hash).startsWith("$argon2id$").doesNotContain("a long password");
+        assertThat(json.readTree(duplicate.body()).get("code").asText()).isEqualTo("EMAIL_TAKEN");
+        assertThat(jdbc.queryForObject("""
+                SELECT count(*) FROM information_schema.columns
+                WHERE table_schema = current_schema() AND table_name = 'users' AND column_name IN ('login', 'email', 'password_hash')
+                """, Integer.class)).isZero();
         assertThat(request("POST", "/auth/login", credentials, true).statusCode()).isEqualTo(200);
         assertThat(request("GET", "/me", null, false).statusCode()).isEqualTo(200);
         // Authentication rotates CSRF, so the old token must fail.
@@ -939,7 +974,7 @@ class HttpIntegrationTest {
     @Test
     void cannotCompleteOnboardingWithoutNameAndUnknownReferencesRollback() throws Exception {
         csrf();
-        String credentials = "{\"login\":\"test_" + UUID.randomUUID().toString().replace("-", "").substring(0, 20) + "\",\"password\":\"a long password 123\"}";
+        String credentials = "{\"email\":\"test_" + UUID.randomUUID().toString().replace("-", "").substring(0, 20) + "@example.test\",\"password\":\"a long password 123\"}";
         assertThat(request("POST", "/auth/register", credentials, true).statusCode()).isEqualTo(201);
         assertThat(request("POST", "/auth/login", credentials, true).statusCode()).isEqualTo(200);
         csrf();
@@ -953,21 +988,22 @@ class HttpIntegrationTest {
     @Test
     void deletingAccountInvalidatesAllBrowserSessions() throws Exception {
         csrf();
-        String login = "test_" + UUID.randomUUID().toString().replace("-", "").substring(0, 20);
-        String credentials = "{\"login\":\"" + login + "\",\"password\":\"a long password 123\"}";
+        String login = "test_" + UUID.randomUUID().toString().replace("-", "").substring(0, 20) + "@example.test";
+        String credentials = "{\"email\":\"" + login + "\",\"password\":\"a long password 123\"}";
         assertThat(request("POST", "/auth/register", credentials, true).statusCode()).isEqualTo(201);
         assertThat(request("POST", "/auth/login", credentials, true).statusCode()).isEqualTo(200);
+        UUID id = UUID.fromString(json.readTree(request("GET", "/me", null, false).body()).get("id").asText());
         var firstBrowser = client;
         client = HttpClient.newBuilder().cookieHandler(new CookieManager(null, CookiePolicy.ACCEPT_ALL)).build();
         csrf();
         assertThat(request("POST", "/auth/login", credentials, true).statusCode()).isEqualTo(200);
         csrf();
-        assertThat(request("DELETE", "/me", "{\"currentPassword\":\"wrong password 123\"}", true).statusCode()).isEqualTo(401);
+        assertThat(request("DELETE", "/me", "{\"email\":\"" + login + "\",\"currentPassword\":\"wrong password 123\"}", true).statusCode()).isEqualTo(401);
         assertThat(request("GET", "/me", null, false).statusCode()).isEqualTo(200);
-        assertThat(request("DELETE", "/me", "{\"currentPassword\":\"a long password 123\"}", true).statusCode()).isEqualTo(204);
+        assertThat(request("DELETE", "/me", "{\"email\":\"" + login + "\",\"currentPassword\":\"a long password 123\"}", true).statusCode()).isEqualTo(204);
         assertThat(request("GET", "/me", null, false).statusCode()).isEqualTo(401);
         client = firstBrowser;
         assertThat(request("GET", "/me", null, false).statusCode()).isEqualTo(401);
-        assertThat(jdbc.queryForObject("SELECT count(*) FROM users WHERE login=?", Integer.class, login)).isZero();
+        assertThat(jdbc.queryForObject("SELECT count(*) FROM users WHERE id=?", Integer.class, id)).isZero();
     }
 }

@@ -3,6 +3,7 @@ package ru.foodmanager.repository;
 import jakarta.persistence.LockModeType;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Lock;
+import org.springframework.data.jpa.repository.Modifying;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 import ru.foodmanager.model.UserEntity;
@@ -11,7 +12,13 @@ import java.util.Optional;
 import java.util.UUID;
 
 public interface UserRepository extends JpaRepository<UserEntity, UUID> {
-    Optional<Credentials> findByLogin(String login);
+    @Modifying
+    @Query(value = "INSERT INTO users(id) VALUES (:id) ON CONFLICT (id) DO NOTHING", nativeQuery = true)
+    void ensureUser(@Param("id") UUID id);
+
+    @Modifying
+    @Query(value = "INSERT INTO user_profiles(user_id) VALUES (:id) ON CONFLICT (user_id) DO NOTHING", nativeQuery = true)
+    void ensureProfile(@Param("id") UUID id);
 
     @Lock(LockModeType.PESSIMISTIC_WRITE)
     @Query("select u from UserEntity u where u.id = :id")
@@ -30,8 +37,4 @@ public interface UserRepository extends JpaRepository<UserEntity, UUID> {
         boolean getOnboardingCompleted();
     }
 
-    interface Credentials {
-        UUID getId();
-        String getPasswordHash();
-    }
 }
