@@ -16,8 +16,11 @@
         <input id="startDate" name="startDate" type="date" th:min="${today}" th:value="${today}" required>
         <label for="daysCount">Количество дней</label>
         <input id="daysCount" name="daysCount" type="number" min="1" max="7" value="7" required>
-        <button type="submit" th:disabled="${!readiness.canGenerate}">Собрать рацион</button>
+        <button id="generate-plan" type="submit"
+                th:aria-disabled="${!readiness.canGenerate}"
+                th:classappend="${!readiness.canGenerate} ? ' unavailable' : ''">Собрать рацион</button>
     </form>
+    <p id="generate-plan-status" role="status" aria-live="polite"></p>
     <p th:unless="${readiness.canGenerate}">Отметьте понравившиеся блюда для каждого приёма пищи в <a href="/discover">подборе</a>.</p>
     <p th:if="${page.items.isEmpty()}">Рационов пока нет.</p>
     <ul>
@@ -29,5 +32,25 @@
     </ul>
     <a th:if="${page.nextCursor != null}" th:href="@{/plans(cursor=${page.nextCursor})}">Следующая страница</a>
 </main>
+<script th:inline="javascript">
+(() => {
+    const button = document.querySelector("#generate-plan");
+    const status = document.querySelector("#generate-plan-status");
+    if (!button || button.getAttribute("aria-disabled") !== "true") return;
+
+    const showHint = () => {
+        status.textContent = "Недостаточно подходящих блюд для рациона. Отметьте понравившиеся блюда хотя бы для каждого приёма пищи в подборе.";
+    };
+
+    button.addEventListener("click", event => {
+        event.preventDefault();
+        showHint();
+    });
+    button.closest("form").addEventListener("submit", event => {
+        event.preventDefault();
+        showHint();
+    });
+})();
+</script>
 </body>
 </html>

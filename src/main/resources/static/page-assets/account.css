@@ -145,6 +145,10 @@ button, .plan-link {
 }
 button:hover, .plan-link:hover { background: #173c2a; color: white; }
 button:disabled { opacity: .6; cursor: default; }
+button[aria-disabled="true"], button.unavailable {
+    opacity: .6;
+    cursor: not-allowed;
+}
 form > button { justify-self: start; margin-top: .3rem; }
 #sign-out button, dialog form button { margin: 0; }
 [role="alert"]:not(:empty), #guest-access, #guest-transfer, #feed-status:not(:empty) {
