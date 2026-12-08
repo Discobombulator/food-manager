@@ -19,11 +19,29 @@
         <a th:href="@{/plans/{id}/shopping/export(id=${planId},format='PDF')}" aria-label="Скачать список покупок в PDF">PDF</a>
     </nav>
     <p th:if="${shopping.hasConflicts}" role="status">Некоторые блюда конфликтуют с текущими ограничениями. Проверьте рацион перед покупкой.</p>
-    <ul class="shopping-list">
-        <li th:each="item : ${shopping.items}"
-            th:text="|${item.name} · ${T(ru.foodmanager.service.ShoppingExport).grams(item.grams)} · ${T(ru.foodmanager.service.ShoppingExport).rubles(item.cost)}|"></li>
-    </ul>
-    <p th:text="|Итого: ${T(ru.foodmanager.service.ShoppingExport).rubles(shopping.totalCost)}|"></p>
+    <table class="shopping-table">
+        <thead>
+            <tr>
+                <th scope="col">Ингредиент</th>
+                <th scope="col">Вес</th>
+                <th scope="col">Цена</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr th:each="item : ${shopping.items}">
+                <td th:text="${item.name}"></td>
+                <td class="shopping-number" th:text="${T(ru.foodmanager.service.ShoppingExport).grams(item.grams)}"></td>
+                <td class="shopping-number" th:text="${T(ru.foodmanager.service.ShoppingExport).rubles(item.cost)}"></td>
+            </tr>
+        </tbody>
+        <tfoot>
+            <tr>
+                <th scope="row">Итого</th>
+                <td></td>
+                <td class="shopping-number" th:text="${T(ru.foodmanager.service.ShoppingExport).rubles(shopping.totalCost)}"></td>
+            </tr>
+        </tfoot>
+    </table>
 </main>
 </body>
 </html>

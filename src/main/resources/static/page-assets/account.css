@@ -233,12 +233,21 @@ form > button { justify-self: start; margin-top: .3rem; }
 .photo-caption { color: var(--muted); font-size: .85rem; }
 .plan-day { margin-block: 1.5rem; padding: clamp(1rem, 3vw, 1.8rem); background: var(--paper); border-radius: 1rem; }
 .plan-day h2 { margin-top: 0; }
-.plan-day ul, .shopping-list { list-style: none; padding: 0; }
-.plan-day li, .shopping-list li { padding: 1rem 0; border-top: 1px solid var(--line); }
+.plan-day ul { list-style: none; padding: 0; }
+.plan-day li { padding: 1rem 0; border-top: 1px solid var(--line); }
 .plan-day li form { display: flex; align-items: end; flex-wrap: wrap; margin: .65rem 0; }
 .plan-day li input[type="number"] { display: block; max-width: 9rem; }
-.shopping-list li { display: flex; gap: .8rem; align-items: baseline; }
-.shopping-list li::before { content: ""; flex: none; width: .5rem; height: .5rem; border-radius: 50%; background: #77916d; }
+.shopping-table { width: 100%; margin: 1.25rem 0; border-collapse: collapse; table-layout: auto; }
+.shopping-table th, .shopping-table td { padding: .8rem .35rem; vertical-align: top; }
+.shopping-table thead th { border-bottom: 1px solid var(--line); color: var(--muted); font-size: .9rem; font-weight: 600; }
+.shopping-table tbody tr + tr td { border-top: 1px solid var(--line); }
+.shopping-table tfoot th, .shopping-table tfoot td { border-top: 2px solid var(--line); padding-top: 1rem; font-weight: 700; }
+.shopping-table th:first-child, .shopping-table td:first-child { padding-left: 0; text-align: left; overflow-wrap: anywhere; }
+.shopping-table th:nth-child(2), .shopping-table th:nth-child(3), .shopping-table td:nth-child(2), .shopping-table td:nth-child(3) {
+    text-align: right;
+}
+.shopping-table th:nth-child(2), .shopping-table th:nth-child(3) { white-space: nowrap; }
+.shopping-table .shopping-number { white-space: nowrap; }
 .nutrition-totals { display: flex; flex-wrap: wrap; gap: .8rem 1.4rem; margin-block: .75rem; }
 .nutrition-totals div { min-width: 5rem; }
 .nutrition-totals dt { font-size: .875rem; }
@@ -253,6 +262,35 @@ form > button { justify-self: start; margin-top: .3rem; }
 .calendar-grid a[aria-current="date"] { color: white; background: #234633; }
 .calendar-plans { list-style: none; padding: 0; }
 .calendar-plans li { padding-top: .8rem; border-top: 1px solid var(--line); }
+.plan-list { list-style: none; padding: 0; }
+.plan-list li {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: .6rem 0;
+    border-top: 1px solid var(--line);
+}
+.plan-row-main { display: flex; flex-wrap: wrap; align-items: baseline; gap: .25rem .8rem; min-width: 0; }
+.plan-delete-icon {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 2.5rem;
+    height: 2.5rem;
+    padding: 0;
+    border: 1px solid var(--line);
+    border-radius: 50%;
+    background: transparent;
+    color: var(--accent);
+    font-size: 1.65rem;
+    line-height: 1;
+}
+.plan-delete-icon:hover { border-color: var(--accent); background: #f5ead9; color: var(--accent); }
+.plan-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem; }
+.plan-actions form { margin: 1rem 0; }
+.plan-delete-detail { margin: 0; background: var(--accent); }
+.plan-delete-detail:hover { background: #85371f; }
 dialog {
     width: min(38rem, calc(100% - 1.5rem));
     max-height: 85vh;
@@ -265,6 +303,14 @@ dialog {
 }
 dialog::backdrop { background: #182b23a6; }
 dialog form { margin: 0; justify-content: end; }
+#delete-plan-dialog h2 { margin-top: 0; }
+#delete-plan-form { display: block; }
+.plan-delete-dialog-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: .6rem; }
+.plan-delete-dialog-actions button { margin: 0; }
+.plan-delete-cancel { border-color: var(--line); background: transparent; color: var(--green); }
+.plan-delete-cancel:hover { background: var(--leaf); color: var(--green); }
+.plan-delete-confirm { background: var(--accent); }
+.plan-delete-confirm:hover { background: #85371f; }
 
 @media (max-width: 48rem) {
     .collection-page { margin-top: 1rem; }
@@ -280,4 +326,5 @@ dialog form { margin: 0; justify-content: end; }
     #dish-name { margin: .7rem 0 1rem; }
     #reactions { width: 100%; margin-top: 1rem; }
     #reactions button { flex: 1 1 auto; }
+    .shopping-table th, .shopping-table td { padding-inline: .2rem; }
 }

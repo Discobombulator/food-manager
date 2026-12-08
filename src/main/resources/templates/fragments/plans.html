@@ -1,0 +1,13 @@
+<th:block xmlns:th="http://www.thymeleaf.org" th:fragment="deletePlanDialog">
+    <dialog id="delete-plan-dialog" aria-labelledby="delete-plan-title" aria-describedby="delete-plan-description">
+        <h2 id="delete-plan-title">Удалить рацион?</h2>
+        <p id="delete-plan-description">Рацион, дневник питания и список покупок будут удалены.</p>
+        <form id="delete-plan-form" method="post" th:action="@{/plans}">
+            <input id="delete-plan-revision" type="hidden" name="expectedRevision">
+            <div class="plan-delete-dialog-actions">
+                <button id="cancel-plan-delete" type="button" class="plan-delete-cancel">Отмена</button>
+                <button type="submit" class="plan-delete-confirm">Удалить</button>
+            </div>
+        </form>
+    </dialog>
+</th:block>

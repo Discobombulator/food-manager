@@ -36,17 +36,18 @@
             </li>
         </ul>
     </section>
-    <form method="post" th:if="${view.plan.state != 'SAVED'}" th:action="@{/plans/{id}/save(id=${view.plan.id})}">
-        <input type="hidden" name="expectedRevision" th:value="${view.plan.revision}">
-        <button type="submit" th:disabled="${view.hasConflicts}">Сохранить рацион</button>
-    </form>
-    <details>
-        <summary>Удаление рациона</summary>
-        <form method="post" th:action="@{/plans/{id}/delete(id=${view.plan.id})}">
+    <div class="plan-actions">
+        <form method="post" th:if="${view.plan.state != 'SAVED'}" th:action="@{/plans/{id}/save(id=${view.plan.id})}">
             <input type="hidden" name="expectedRevision" th:value="${view.plan.revision}">
-            <button type="submit">Удалить рацион</button>
+            <button type="submit" th:disabled="${view.hasConflicts}">Сохранить рацион</button>
         </form>
-    </details>
+        <button type="button" class="plan-delete-trigger plan-delete-detail"
+                th:attr="data-delete-action=@{/plans/{id}/delete(id=${view.plan.id})},data-revision=${view.plan.revision}">
+            Удалить рацион
+        </button>
+    </div>
+    <th:block th:replace="~{fragments/plans :: deletePlanDialog}"></th:block>
 </main>
+<script src="/page-assets/plans.js" defer></script>
 </body>
 </html>
