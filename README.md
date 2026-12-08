@@ -154,6 +154,30 @@ limits.login-per-ip, limits.registration-per-ip, limits.generation-per-user. О�
 - [Источники, цены и наполнение стартового каталога](docs/catalog-sources.md)
 - [Отключение и повторное включение функций](#отключение-гостевого-подбора-и-смешивания-ленты)
 
+### Публичный запуск для защиты
+
+На Linux-сервере с Docker Compose направьте DNS-запись `PUBLIC_DOMAIN` на сервер и откройте TCP-порты 80 и 443.
+Получите Autentigo по HTTPS из рабочей копии проекта.
+
+```sh
+git -c url.https://github.com/.insteadOf=git@github.com: submodule update --init --recursive
+```
+
+Создайте серверный `.env` по `.env.example`. Укажите домен, отдельные пароли обеих баз данных и пару JWT-ключей Autentigo.
+Для новой пары ключей используйте `openssl genpkey -algorithm EC -pkeyopt ec_paramgen_curve:prime256v1 -out jwt-private.pem`
+и `openssl pkey -in jwt-private.pem -pubout -out jwt-public.pem`. Добавьте содержимое PEM-файлов в
+`AUTENTIGO_JWT_PRIVATE_KEY_PEM` и `AUTENTIGO_JWT_PUBLIC_KEY_PEM` как многострочные значения в одинарных кавычках.
+Для нового стенда оставьте `CATALOG_DEMO_ENABLED=true`, чтобы при первом запуске загрузился справочный каталог.
+
+```sh
+docker compose -f compose.yml -f compose.production.yml config --quiet
+docker compose -f compose.yml -f compose.production.yml up -d --build --wait
+```
+
+Caddy обслуживает HTTPS по указанному домену. Тома PostgreSQL и сертификаты сохраняются при пересборке контейнеров.
+После запуска проверьте `/actuator/health/liveness` по HTTPS, затем регистрацией нового пользователя проверьте вход,
+создание рациона, запись в дневнике и скачивание списка покупок.
+
 ### Импорт дополнительных блюд
 
 Войдите под ролью OPERATOR и откройте `/admin/catalog/import`. Выберите

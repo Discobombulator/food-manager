@@ -1,0 +1,32 @@
+name: food-manager-production
+
+services:
+  app:
+    environment:
+      SPRING_PROFILES_ACTIVE: production
+      PRODUCTION_DB_URL: jdbc:postgresql://db:5432/food_manager?reWriteBatchedInserts=true
+      PRODUCTION_DB_USER: food_manager
+      PRODUCTION_DB_PASSWORD: ${DB_PASSWORD:?Set DB_PASSWORD in .env}
+      SERVER_SERVLET_SESSION_COOKIE_NAME: FOOD_MANAGER_SESSION
+      SERVER_FORWARD_HEADERS_STRATEGY: framework
+  proxy:
+    profiles: ["local-proxy"]
+  https:
+    image: docker.io/library/caddy:2.11-alpine
+    restart: unless-stopped
+    environment:
+      PUBLIC_DOMAIN: ${PUBLIC_DOMAIN:?Set PUBLIC_DOMAIN in .env}
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./src/tools/containers/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    depends_on:
+      app:
+        condition: service_healthy
+
+volumes:
+  caddy_data:
+  caddy_config:

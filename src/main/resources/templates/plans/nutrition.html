@@ -1,0 +1,11 @@
+<!doctype html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<body>
+<dl th:fragment="totals(nutrition)" class="nutrition-totals">
+    <div><dt>Энергия</dt><dd th:text="|${#numbers.formatDecimal(nutrition.kcal, 1, 'NONE', 1, 'COMMA')} ккал|"></dd></div>
+    <div><dt>Белки</dt><dd th:text="|${#numbers.formatDecimal(nutrition.protein, 1, 'NONE', 1, 'COMMA')} г|"></dd></div>
+    <div><dt>Жиры</dt><dd th:text="|${#numbers.formatDecimal(nutrition.fat, 1, 'NONE', 1, 'COMMA')} г|"></dd></div>
+    <div><dt>Углеводы</dt><dd th:text="|${#numbers.formatDecimal(nutrition.carbs, 1, 'NONE', 1, 'COMMA')} г|"></dd></div>
+</dl>
+</body>
+</html>

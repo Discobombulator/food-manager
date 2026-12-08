@@ -1,6 +1,8 @@
 package ru.foodmanager;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
+import org.apache.pdfbox.Loader;
+import org.apache.pdfbox.text.PDFTextStripper;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.condition.EnabledIfEnvironmentVariable;
@@ -17,16 +19,19 @@ import ru.foodmanager.exception.ApiException;
 import ru.foodmanager.service.AutentigoClient;
 import ru.foodmanager.service.CatalogImportService;
 
+import java.io.ByteArrayInputStream;
 import java.net.CookieManager;
 import java.net.CookiePolicy;
 import java.net.URI;
 import java.net.http.HttpClient;
 import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
+import java.nio.charset.StandardCharsets;
 import java.time.Instant;
 import java.time.LocalDate;
 import java.time.ZoneId;
 import java.util.*;
+import java.util.zip.ZipInputStream;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
@@ -303,6 +308,113 @@ class HttpIntegrationTest {
         var response = client.send(HttpRequest.newBuilder(URI.create("http://localhost:" + port + "/internal/ready")).GET().build(), HttpResponse.BodyHandlers.ofString());
         assertThat(response.statusCode()).isEqualTo(200);
         assertThat(json.readTree(response.body()).get("status").asText()).isEqualTo("UP");
+    }
+
+    @Test
+    void diaryRecordsMealsAndShowsDailyAndPeriodTotals() throws Exception {
+        account();
+        likeOnePerMeal();
+        var today = LocalDate.parse(date());
+        var generated = json.readTree(generate(2, UUID.randomUUID().toString()).body());
+        String plan = generated.at("/plan/id").asText();
+        var date = today.plusDays(1);
+        var item = generated.at("/items/4");
+        String diary = "/plans/" + plan + "/diary";
+        String calendar = "/plans/calendar?date=" + date;
+        String meal = diary + "/" + item.get("id").asText();
+        String version = "version=" + item.get("versionId").asText();
+        var updatePortion = request("PATCH", "/meal-plans/" + plan + "/items/" + item.get("id").asText(),
+                "{\"expectedRevision\":1,\"portionGrams\":\"125.500\"}", true);
+        assertThat(updatePortion.statusCode()).isEqualTo(200);
+        var planPage = page("/plans/" + plan);
+        assertThat(planPage.statusCode()).as(planPage.body()).isEqualTo(200);
+        assertThat(planPage.body()).contains("126 г", "value=\"126\"").doesNotContain("125.500");
+
+        var empty = page(diary);
+        assertThat(empty.statusCode()).as(empty.body()).isEqualTo(200);
+        assertThat(empty.body()).contains("За этот день пока нет отметок.");
+        assertThat(postForm(meal, version + "&grams=2001").statusCode()).isEqualTo(400);
+        assertThat(postForm(meal, "version=" + UUID.randomUUID() + "&grams=100").statusCode()).isEqualTo(409);
+
+        var recorded = postForm(meal, version + "&grams=100");
+        assertThat(recorded.statusCode()).as(recorded.body()).isEqualTo(302);
+        assertThat(recorded.headers().firstValue("Location").orElseThrow()).endsWith(diary + "#day-" + date);
+        assertThat(postForm(meal, version + "&grams=100").statusCode()).isEqualTo(302);
+        String kcal = new java.math.BigDecimal(item.at("/nutrition100g/kcal").asText()).setScale(1, java.math.RoundingMode.HALF_EVEN)
+                .toPlainString().replace('.', ',') + " ккал";
+        var updated = page(diary);
+        assertThat(updated.statusCode()).as(updated.body()).isEqualTo(200);
+        assertThat(updated.body()).contains("Съедено 100 г", kcal);
+
+        var calendarPage = page(calendar);
+        assertThat(calendarPage.statusCode()).as(calendarPage.body()).isEqualTo(200);
+        assertThat(calendarPage.body()).contains("есть отметки", diary + "#day-" + date, kcal);
+        assertThat(postForm(meal + "/clear", version).statusCode()).isEqualTo(302);
+        assertThat(page(diary).body()).doesNotContain("Съедено 100 г");
+        assertThat(postForm(meal, version + "&grams=125").statusCode()).isEqualTo(302);
+
+        account();
+        assertThat(page(diary).statusCode()).isEqualTo(404);
+        assertThat(postForm(meal, version + "&grams=155").statusCode()).isEqualTo(404);
+        assertThat(page(calendar).body()).doesNotContain(diary).contains("На эту дату нет рационов.");
+    }
+
+    @Test
+    void shoppingListDownloadsMatchThePageAndRequireOwnership() throws Exception {
+        account();
+        likeOnePerMeal();
+        var generated = json.readTree(generate(1, UUID.randomUUID().toString()).body());
+        String path = "/plans/" + generated.at("/plan/id").asText() + "/shopping";
+        var shopping = page(path);
+        assertThat(shopping.statusCode()).as(shopping.body()).isEqualTo(200);
+        assertThat(shopping.body()).contains("format=TXT", "format=DOCX", "format=PDF")
+                .doesNotMatch("(?s).*\\d[,.]\\d+ г · .*");
+
+        var txt = download(path, "TXT");
+        assertThat(txt.headers().firstValue("Content-Type").orElseThrow()).startsWith("text/plain");
+        var text = new String(txt.body(), StandardCharsets.UTF_8);
+        assertThat(text).startsWith("\uFEFFСписок покупок").contains("Итого:", "₽");
+        String firstIngredient = text.split("\\R")[2].split(" · ")[0];
+        assertThat(firstIngredient).isNotBlank();
+
+        var docx = download(path, "DOCX");
+        assertThat(docx.headers().firstValue("Content-Type").orElseThrow()).contains("wordprocessingml");
+        try (var zip = new ZipInputStream(new ByteArrayInputStream(docx.body()))) {
+            assertThat(zip.getNextEntry().getName()).isEqualTo("[Content_Types].xml");
+            assertThat(zip.getNextEntry().getName()).isEqualTo("_rels/.rels");
+            assertThat(zip.getNextEntry().getName()).isEqualTo("word/document.xml");
+            assertThat(new String(zip.readAllBytes(), StandardCharsets.UTF_8)).contains("Список покупок", "Итого:", "₽");
+        }
+
+        var pdf = download(path, "PDF");
+        assertThat(pdf.headers().firstValue("Content-Type").orElseThrow()).isEqualTo("application/pdf");
+        try (var document = Loader.loadPDF(pdf.body())) {
+            assertThat(new PDFTextStripper().getText(document)).contains("Список покупок", firstIngredient, "Итого:", "₽");
+        }
+
+        account();
+        assertThat(page(path + "/export?format=PDF").statusCode()).isEqualTo(404);
+    }
+
+    private HttpResponse<String> page(String path) throws Exception {
+        return client.send(HttpRequest.newBuilder(URI.create("http://localhost:" + port + path)).GET().build(),
+                HttpResponse.BodyHandlers.ofString(StandardCharsets.UTF_8));
+    }
+
+    private HttpResponse<String> postForm(String path, String data) throws Exception {
+        return client.send(HttpRequest.newBuilder(URI.create("http://localhost:" + port + path))
+                        .header("X-CSRF-TOKEN", token).header("Content-Type", "application/x-www-form-urlencoded")
+                        .POST(HttpRequest.BodyPublishers.ofString(data)).build(),
+                HttpResponse.BodyHandlers.ofString(StandardCharsets.UTF_8));
+    }
+
+    private HttpResponse<byte[]> download(String path, String format) throws Exception {
+        var response = client.send(HttpRequest.newBuilder(URI.create("http://localhost:" + port + path + "/export?format=" + format))
+                        .GET().build(), HttpResponse.BodyHandlers.ofByteArray());
+        assertThat(response.statusCode()).as(new String(response.body(), StandardCharsets.UTF_8)).isEqualTo(200);
+        assertThat(response.headers().firstValue("Content-Disposition").orElseThrow())
+                .isEqualTo("attachment; filename=\"shopping-list." + format.toLowerCase(Locale.ROOT) + "\"");
+        return response;
     }
 
     @Test

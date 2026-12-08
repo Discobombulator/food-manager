@@ -11,6 +11,7 @@
     <nav aria-label="Действия">
         <a href="/plans">Мои рационы</a>
         <a th:href="@{/plans/{id}/shopping(id=${view.plan.id})}">Список покупок</a>
+        <a th:href="@{/plans/{id}/diary(id=${view.plan.id})}">Дневник питания</a>
     </nav>
     <h1 th:text="|Рацион с ${view.plan.startDate}|">Рацион</h1>
     <p th:if="${view.hasConflicts}" role="status">В меню есть блюда, которые конфликтуют с текущими ограничениями.</p>
@@ -21,13 +22,13 @@
         <ul>
             <li th:each="item : ${view.items}" th:if="${item.dayIndex == day.key}">
                 <a th:href="@{/plans/{id}/items/{item}/recipe(id=${view.plan.id},item=${item.id})}" th:text="${item.name}"></a>
-                <span th:text="| · ${#numbers.formatDecimal(item.portionGrams, 1, 1)} г|"></span>
+                <span th:text="| · ${#numbers.formatDecimal(item.portionGrams, 1, 'NONE', 0, 'POINT')} г|"></span>
                 <strong th:unless="${item.conflicts.isEmpty()}"> · Конфликт с ограничениями</strong>
                 <form method="post" th:action="@{/plans/{id}/items/{item}(id=${view.plan.id},item=${item.id})}">
                     <input type="hidden" name="expectedRevision" th:value="${view.plan.revision}">
                     <label>Порция, г
-                        <input type="number" name="portionGrams" min="1" max="2000" step="0.001"
-                               th:value="${item.portionGrams.toPlainString()}" required>
+                        <input type="number" name="portionGrams" min="1" max="2000"
+                               th:value="${#numbers.formatDecimal(item.portionGrams, 1, 'NONE', 0, 'POINT')}" required>
                     </label>
                     <button type="submit">Обновить порцию</button>
                 </form>

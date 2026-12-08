@@ -239,6 +239,20 @@ form > button { justify-self: start; margin-top: .3rem; }
 .plan-day li input[type="number"] { display: block; max-width: 9rem; }
 .shopping-list li { display: flex; gap: .8rem; align-items: baseline; }
 .shopping-list li::before { content: ""; flex: none; width: .5rem; height: .5rem; border-radius: 50%; background: #77916d; }
+.nutrition-totals { display: flex; flex-wrap: wrap; gap: .8rem 1.4rem; margin-block: .75rem; }
+.nutrition-totals div { min-width: 5rem; }
+.nutrition-totals dt { font-size: .875rem; }
+.nutrition-totals dd { margin: .2rem 0 0; font-weight: 700; }
+.calendar-month { display: flex; justify-content: space-between; align-items: baseline; gap: .5rem; }
+.calendar-month h2::first-letter { text-transform: uppercase; }
+.calendar-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: .25rem; text-align: center; }
+.calendar-grid span, .calendar-grid a { padding: .55rem .15rem; }
+.calendar-grid a { border: 1px solid var(--line); border-radius: .4rem; text-decoration: none; }
+.calendar-grid .outside-month { color: #58665f; }
+.calendar-grid .recorded-day { background: #e1ecd8; font-weight: 700; }
+.calendar-grid a[aria-current="date"] { color: white; background: #234633; }
+.calendar-plans { list-style: none; padding: 0; }
+.calendar-plans li { padding-top: .8rem; border-top: 1px solid var(--line); }
 dialog {
     width: min(38rem, calc(100% - 1.5rem));
     max-height: 85vh;

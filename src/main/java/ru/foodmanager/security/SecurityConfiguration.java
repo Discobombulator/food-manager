@@ -43,7 +43,7 @@ public class SecurityConfiguration {
                         .requestMatchers(org.springframework.http.HttpMethod.GET, "/api/v1/auth/status", "/api/v1/guest/dishes/*", "/api/v1/discovery/dishes/*").permitAll()
                         .requestMatchers(org.springframework.http.HttpMethod.POST, "/api/v1/discovery/feed").permitAll()
                         .requestMatchers(org.springframework.http.HttpMethod.GET, "/login", "/register", "/discover", "/profile", "/onboarding",
-                                "/settings", "/favorites", "/history", "/plans", "/plans/*", "/plans/*/shopping",
+                                "/settings", "/favorites", "/history", "/plans", "/plans/*", "/plans/*/shopping", "/plans/*/diary",
                                 "/plans/*/items/*/alternatives", "/plans/*/items/*/recipe",
                                 "/shopping", "/dishes/*", "/page-assets/**").permitAll()
                         .requestMatchers("/api/v1/auth/csrf", "/api/v1/auth/register", "/api/v1/auth/login",
