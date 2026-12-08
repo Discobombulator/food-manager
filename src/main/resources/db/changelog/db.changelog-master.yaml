@@ -31,3 +31,10 @@ databaseChangeLog:
         - dropColumn:
             tableName: users
             columnName: login
+  - changeSet:
+      id: meal-diary
+      author: food-manager
+      changes:
+        - sqlFile:
+            path: meal-diary.sql
+            relativeToChangelogFile: true

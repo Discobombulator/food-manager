@@ -1,0 +1,18 @@
+{$PUBLIC_DOMAIN} {
+	respond /internal/* 404
+
+	@catalogImport path /admin/catalog/import
+	@regularRequest not path /admin/catalog/import
+	request_body @catalogImport {
+		max_size 5242880
+	}
+	request_body @regularRequest {
+		max_size 65536
+	}
+
+	reverse_proxy app:8080 {
+		header_up -Forwarded
+		header_up -X-Forwarded-Prefix
+		header_up -X-Forwarded-Ssl
+	}
+}

@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Дневник питания · По вкусу</title>
+    <link rel="stylesheet" href="/page-assets/account.css">
+</head>
+<body>
+<main class="collection-page">
+    <nav aria-label="Разделы">
+        <a th:href="@{/plans/{id}(id=${period.planId})}">Открыть рацион</a>
+        <a th:href="@{/plans/calendar(date=${period.start})}">Календарь питания</a>
+    </nav>
+    <h1>Дневник питания</h1>
+    <section aria-label="Итоги за период">
+        <h2 th:text="|Съедено за ${#temporals.format(period.start, 'dd.MM.yyyy')} — ${#temporals.format(period.end, 'dd.MM.yyyy')}|"></h2>
+        <dl th:replace="~{plans/nutrition :: totals(${period.nutrition})}"></dl>
+    </section>
+    <section class="plan-day" th:each="day : ${period.days}" th:id="|day-${day.date}|">
+        <h2 th:text="${#temporals.format(day.date, 'dd.MM.yyyy')}"></h2>
+        <dl th:if="${day.recorded()}" th:insert="~{plans/nutrition :: totals(${day.nutrition()})}" th:remove="tag"></dl>
+        <p th:unless="${day.recorded()}">За этот день пока нет отметок.</p>
+        <ul>
+            <li th:each="slot : ${day.slots}">
+                <span th:text="${slot.name}"></span>
+                <strong th:if="${slot.grams != null}" th:text="| · Съедено ${slot.grams} г|"></strong>
+                <form method="post" th:action="@{/plans/{id}/diary/{item}(id=${period.planId},item=${slot.id})}">
+                    <input type="hidden" name="version" th:value="${slot.versionId}">
+                    <label>Съедено, г
+                        <input type="number" name="grams" min="0" max="2000" required
+                               th:value="${slot.grams != null ? slot.grams : #numbers.formatDecimal(slot.plannedGrams, 1, 'NONE', 0, 'POINT')}">
+                    </label>
+                    <button type="submit">Записать</button>
+                    <button th:if="${slot.grams != null}" type="submit"
+                            th:formaction="@{/plans/{id}/diary/{item}/clear(id=${period.planId},item=${slot.id})}"
+                            formnovalidate>Убрать отметку</button>
+                </form>
+            </li>
+        </ul>
+    </section>
+</main>
+</body>
+</html>

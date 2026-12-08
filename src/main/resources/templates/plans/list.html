@@ -10,6 +10,7 @@
 <main class="collection-page">
     <header th:replace="~{fragments/navigation :: header('plans')}"></header>
     <h1>Мои рационы</h1>
+    <p><a href="/plans/calendar">Календарь питания</a></p>
     <form method="post" th:action="@{/plans/generate}">
         <input type="hidden" name="requestKey" th:value="${requestKey}">
         <label for="startDate">Дата начала</label>

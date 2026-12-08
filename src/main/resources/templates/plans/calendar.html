@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Календарь питания · По вкусу</title>
+    <link rel="stylesheet" href="/page-assets/account.css">
+</head>
+<body>
+<main class="collection-page">
+    <nav aria-label="Разделы">
+        <a href="/plans">Мои рационы</a>
+        <a th:href="@{/plans/calendar(date=${today})}">Сегодня</a>
+    </nav>
+    <h1>Календарь питания</h1>
+    <section class="plan-day">
+        <div class="calendar-month">
+            <h2 th:text="${monthTitle}"></h2>
+            <nav aria-label="Выбор месяца">
+                <a th:href="@{/plans/calendar(date=${calendar.month.minusMonths(1).atDay(1)})}" aria-label="Предыдущий месяц">←</a>
+                <a th:href="@{/plans/calendar(date=${calendar.month.plusMonths(1).atDay(1)})}" aria-label="Следующий месяц">→</a>
+            </nav>
+        </div>
+        <div class="calendar-grid">
+            <span th:each="weekday : ${ {'Пн','Вт','Ср','Чт','Пт','Сб','Вс'} }" th:text="${weekday}"></span>
+            <a th:each="day : ${calendar.days}" th:href="@{/plans/calendar(date=${day.date})}"
+               th:classappend="| ${day.date.monthValue != calendar.month.monthValue ? 'outside-month' : ''} ${day.recorded() ? 'recorded-day' : ''}|"
+               th:attr="aria-current=${day.date == calendar.date ? 'date' : null},
+                        aria-label=|${#temporals.format(day.date, 'dd.MM.yyyy')}${day.recorded() ? ', есть отметки' : ''}|"
+               th:text="${day.date.dayOfMonth}"></a>
+        </div>
+    </section>
+    <section>
+        <h2 th:text="|Съедено ${#temporals.format(calendar.date, 'dd.MM.yyyy')}|"></h2>
+        <p th:if="${calendar.plans.isEmpty()}">На эту дату нет рационов.</p>
+        <th:block th:unless="${calendar.plans.isEmpty()}">
+            <dl th:replace="~{plans/nutrition :: totals(${calendar.nutrition})}"></dl>
+            <ul class="calendar-plans">
+                <li th:each="plan : ${calendar.plans}">
+                    <a th:href="@{/plans/{id}/diary(id=${plan.id})} + '#day-' + ${calendar.date}"
+                       th:text="|Дневник рациона с ${#temporals.format(plan.start, 'dd.MM.yyyy')}|"></a>
+                    <dl th:replace="~{plans/nutrition :: totals(${plan.nutrition})}"></dl>
+                </li>
+            </ul>
+        </th:block>
+    </section>
+</main>
+</body>
+</html>

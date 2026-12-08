@@ -32,6 +32,11 @@
     "id": {"type": "bigint", "required": true, "generated": ""},
     "catalog_revision": {"type": "bigint", "required": true, "generated": ""}
   },
+  "meal_diary_entries": {
+    "item_id": {"type": "uuid", "required": true, "generated": ""},
+    "dish_version_id": {"type": "uuid", "required": true, "generated": ""},
+    "grams": {"type": "integer", "required": true, "generated": ""}
+  },
   "users": {
     "discovery_revision": {
       "type": "bigint",
