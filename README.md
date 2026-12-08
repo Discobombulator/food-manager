@@ -26,25 +26,65 @@
 Copy-Item .env.example .env
 ```
 
-Загрузите подмодуль и добавьте в корневой `.env` параметры `AUTENTIGO_*` из `.env.example`. Укажите пароль
-базы Autentigo, настройки SMTP и ключи JWT (EC P-256, закрытый ключ PKCS#8, открытый ключ SPKI). Пример генерации ключей
-есть в `autentigo/justfile`. Вставьте содержимое PEM в `.env`, записав переводы строк как `\n`. Сборка и запуск из корня проекта:
+Загрузите оба подмодуля и добавьте в корневой `.env` параметры `AUTENTIGO_*` и `RAJTIGO_*` из `.env.example`.
+Задайте пароли обеих баз Autentigo и Rajtigo, настройки SMTP и ключи JWT (EC P-256, закрытый ключ PKCS#8,
+открытый ключ SPKI). Пример генерации ключей есть в `autentigo/justfile`. Вставьте содержимое PEM в `.env`,
+записав переводы строк как `\n`. Сборка и запуск из корня проекта:
 
 ```sh
-git submodule update --init autentigo
+git submodule update --init autentigo rajtigo
 docker compose up -d --build
 ```
 
+Compose запускает один сервер PostgreSQL с отдельными базами `food_manager`, `autentigo` и `rajtigo` и отдельной
+ограниченной ролью для каждого сервиса. Контейнер `db-init` идемпотентно создаёт базы и роли при каждом запуске.
 Откройте http://localhost:8081/ после запуска контейнеров. PostgreSQL сохраняет данные в Docker-томе. Liquibase применяет
-миграции при старте приложения. После настройки Autentigo запуск в PowerShell также доступен через
+миграции при старте приложений. После настройки Autentigo запуск в PowerShell также доступен через
 `./src/tools/scripts/start-docker.ps1`.
 
+При обновлении старого локального Compose-стека сначала сохраните базы Autentigo и Rajtigo, пока старые контейнеры
+ещё доступны:
+
+```sh
+docker compose exec -T autentigo-db pg_dump -U autentigo -Fc autentigo > autentigo.dump
+docker compose exec -T rajtigo-db pg_dump -U rajtigo -Fc rajtigo > rajtigo.dump
+```
+
+После обновления `compose.yml` запустите только общий сервер и provision-контейнер, затем импортируйте данные до запуска
+приложений:
+
+```sh
+docker compose up -d db
+docker compose run --rm db-init
+docker compose exec -T db pg_restore -U postgres --role=autentigo --no-owner --no-acl -d autentigo - < autentigo.dump
+docker compose exec -T db pg_restore -U postgres --role=rajtigo --no-owner --no-acl -d rajtigo - < rajtigo.dump
+docker compose up -d --build --remove-orphans
+```
+
+Старые тома сохраняются при обновлении; их можно удалить вручную после проверки перенесённых данных.
+
 Регистрация и вход используют адрес электронной почты. Autentigo хранит учётные данные в собственной базе PostgreSQL.
-Food Manager хранит UUID из Autentigo, профиль, роль и веб-сессии. Профиль создаётся при первом успешном входе.
-Существующие профили сохраняются по UUID. Для входа в старую учётную запись Autentigo используйте её служебный адрес
-вида `<UUID>@foodmanager.invalid` и прежний пароль. Такие адреса не получают письма для сброса пароля.
-Порт Autentigo доступен только контейнерам сети `auth`. Удаление профиля завершает веб-сессии и удаляет данные
-Food Manager. При следующем входе с тем же аккаунтом Autentigo создаётся новый профиль.
+Food Manager хранит UUID из Autentigo и данные профиля; access token передаётся браузером в cookie, недоступной
+JavaScript, и не сохраняется в базе Food Manager. Браузер отправляет токен с запросами, а Food Manager и Rajtigo
+проверяют его подпись и срок действия. Rajtigo проверяет разрешение `food_manager.manage_catalog` для маршрутов
+оператора; без выданного разрешения доступ закрыт.
+
+Чтобы создать новую учётную запись администратора каталога, из корня проекта выполните:
+
+```sh
+just register-admin admin@example.com
+```
+
+Команда запросит новый пароль и его подтверждение, создаст аккаунт через Food Manager/Autentigo, заявит namespace,
+создаст разрешение `food_manager.manage_catalog` и роль `food_manager.catalog_admin`, затем выдаст роль аккаунту.
+Если email уже существует (например, после неудачного предыдущего запуска), команда попросит подтвердить продолжение
+на этой учётной записи.
+Rajtigo Swagger UI доступен на http://localhost:8090/v1/docs для последующего управления ролями и выдачами. Порт
+Rajtigo привязан только к loopback; измените `RAJTIGO_PORT`, если 8090 занят.
+Удаление профиля удаляет данные Food Manager и очищает cookie в браузере; аккаунтом Autentigo по-прежнему управляет
+Autentigo. Существующие профили сохраняются по UUID. Для входа в старую учётную запись Autentigo используйте её
+служебный адрес вида `<UUID>@foodmanager.invalid` и прежний пароль. Такие адреса не получают письма для сброса пароля.
+Порты Autentigo и Rajtigo доступны только контейнерам сети `auth`.
 
 ### Podman на Linux
 
@@ -249,5 +289,5 @@ catalog.builtin-path=classpath:catalog/demo.json. Не запускать эти
 - `src/main/resources/db` — миграции БД.
 - Dockerfile, compose.yml, nginx.conf и .env.example находятся в корне.
 - `src/tools/scripts` содержит команды запуска, проверки и импорта. В `src/tools/content` хранятся источники каталога.
-  Роль PostgreSQL создаётся при инициализации базы скриптом `src/tools/containers/postgres-init.sh`.
+  Роли и базы PostgreSQL создаются скриптом `src/tools/containers/postgres-provision.sh`.
 - `.cache` и `target` — игнорируемые локальные данные и результаты сборки.

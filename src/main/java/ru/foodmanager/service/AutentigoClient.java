@@ -1,6 +1,5 @@
 package ru.foodmanager.service;
 
-import com.fasterxml.jackson.databind.ObjectMapper;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.client.JdkClientHttpRequestFactory;
@@ -9,11 +8,11 @@ import org.springframework.web.client.RestClient;
 import org.springframework.web.client.RestClientException;
 import org.springframework.web.client.RestClientResponseException;
 import ru.foodmanager.exception.ApiException;
+import ru.foodmanager.security.AutentigoJwtVerifier;
 
-import java.io.IOException;
 import java.net.http.HttpClient;
-import java.util.Base64;
 import java.time.Duration;
+import java.time.Instant;
 import java.util.Map;
 import java.util.UUID;
 
@@ -21,11 +20,11 @@ import java.util.UUID;
 public class AutentigoClient {
     private final RestClient client;
     private final boolean enabled;
-    private final ObjectMapper json;
+    private final AutentigoJwtVerifier verifier;
 
-    AutentigoClient(@Value("${auth.autentigo-url:}") String url, ObjectMapper json) {
-        this.json = json;
+    AutentigoClient(@Value("${auth.autentigo-url:}") String url, AutentigoJwtVerifier verifier) {
         enabled = !url.isBlank();
+        this.verifier = verifier;
         var factory = new JdkClientHttpRequestFactory(
                 HttpClient.newBuilder().connectTimeout(Duration.ofSeconds(3)).build());
         factory.setReadTimeout(Duration.ofSeconds(15));
@@ -54,7 +53,7 @@ public class AutentigoClient {
         }
     }
 
-    public UUID verify(String email, String password) {
+    public VerifiedCredentials verify(String email, String password) {
         if (!enabled) throw unavailable();
         try {
             var response = client.post().uri("/v1/sessions")
@@ -63,21 +62,19 @@ public class AutentigoClient {
             if (response == null || !(response.get("access_token") instanceof String token)) {
                 throw unavailable();
             }
-            // This token comes directly from Autentigo's credential exchange.
-            String[] parts = token.split("\\.", -1);
-            if (parts.length != 3 || parts[2].isBlank()) throw unavailable();
-            var subject = json.readTree(Base64.getUrlDecoder().decode(parts[1])).path("sub");
-            if (!subject.isTextual()) throw unavailable();
-            return UUID.fromString(subject.textValue());
+            var claims = verifier.verify(token);
+            return new VerifiedCredentials(claims.subject(), token, claims.expiresAt());
         } catch (RestClientResponseException e) {
             if (e.getStatusCode().value() == 401) {
                 throw new ApiException(HttpStatus.UNAUTHORIZED, "INVALID_CREDENTIALS", "Неверный адрес электронной почты или пароль");
             }
             throw unavailable();
-        } catch (RestClientException | IOException | IllegalArgumentException e) {
+        } catch (RestClientException | IllegalArgumentException e) {
             throw unavailable();
         }
     }
+
+    public record VerifiedCredentials(UUID userId, String accessToken, Instant expiresAt) {}
 
     private static ApiException unavailable() {
         return new ApiException(HttpStatus.SERVICE_UNAVAILABLE, "AUTH_UNAVAILABLE", "Сервис входа временно недоступен");

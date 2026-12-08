@@ -25,6 +25,7 @@ public class UserProfileEntity {
     private BigDecimal weightKg;
     private boolean onboardingCompleted;
     private long restrictionsRevision = 1;
+    private long discoveryRevision;
     private Instant updatedAt = Instant.now();
 
     @ElementCollection
@@ -92,6 +93,10 @@ public class UserProfileEntity {
 
     public long restrictionsRevision() {
         return restrictionsRevision;
+    }
+
+    public long discoveryRevision() {
+        return discoveryRevision;
     }
 
     public Set<UUID> allergens() {

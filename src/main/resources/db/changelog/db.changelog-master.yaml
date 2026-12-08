@@ -32,6 +32,31 @@ databaseChangeLog:
             tableName: users
             columnName: login
   - changeSet:
+      id: remove-food-manager-role
+      author: food-manager
+      changes:
+        - sql:
+            sql: ALTER TABLE users DROP CONSTRAINT users_role
+        - dropColumn:
+            tableName: users
+            columnName: role
+  - changeSet:
+      id: remove-server-sessions
+      author: food-manager
+      changes:
+        - dropTable:
+            tableName: spring_session_attributes
+        - dropTable:
+            tableName: spring_session
+  - changeSet:
+      id: make-profile-local-user-root
+      author: food-manager
+      changes:
+        - sqlFile:
+            path: make-profile-local-user-root.sql
+            relativeToChangelogFile: true
+            splitStatements: false
+  - changeSet:
       id: meal-diary
       author: food-manager
       changes:

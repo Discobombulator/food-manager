@@ -1,9 +1,7 @@
 package ru.foodmanager.controller.page;
 
-import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.validation.Valid;
-import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
@@ -16,6 +14,7 @@ import ru.foodmanager.controller.api.ProfileController;
 import ru.foodmanager.exception.ApiException;
 import ru.foodmanager.service.AccountService;
 import ru.foodmanager.service.ProfileService;
+import ru.foodmanager.security.AutentigoTokenCookie;
 
 import java.security.Principal;
 import java.util.Set;
@@ -25,10 +24,12 @@ import java.util.UUID;
 public class ProfilePageController {
     private final ProfileService profiles;
     private final AccountService accounts;
+    private final AutentigoTokenCookie authCookie;
 
-    public ProfilePageController(ProfileService profiles, AccountService accounts) {
+    public ProfilePageController(ProfileService profiles, AccountService accounts, AutentigoTokenCookie authCookie) {
         this.profiles = profiles;
         this.accounts = accounts;
+        this.authCookie = authCookie;
     }
 
     @GetMapping({"/profile", "/settings"})
@@ -122,7 +123,7 @@ public class ProfilePageController {
 
     @PostMapping("/profile/delete")
     String delete(Principal principal, @Valid @ModelAttribute ProfileController.DeleteAccount body,
-                  BindingResult errors, HttpServletRequest request, HttpServletResponse response, Model model) {
+                  BindingResult errors, HttpServletResponse response, Model model) {
         UUID user = UUID.fromString(principal.getName());
         if (errors.hasErrors()) {
             response.setStatus(HttpServletResponse.SC_BAD_REQUEST);
@@ -136,9 +137,7 @@ public class ProfilePageController {
             model.addAttribute("problem", e.getMessage());
             return render(user, model);
         }
-        var session = request.getSession(false);
-        if (session != null) session.invalidate();
-        SecurityContextHolder.clearContext();
+        authCookie.clear(response);
         return "redirect:/discover";
     }
 

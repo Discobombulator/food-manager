@@ -11,6 +11,7 @@ import org.springframework.test.context.DynamicPropertySource;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import ru.foodmanager.service.AccountService;
 import ru.foodmanager.service.AutentigoClient;
+import java.time.Instant;
 
 import java.util.ArrayList;
 import java.util.UUID;
@@ -51,13 +52,13 @@ class PasswordPoolIntegrationTest {
             if (!release.await(10, TimeUnit.SECONDS)) {
                 throw new IllegalStateException("Autentigo test barrier timed out");
             }
-            return user;
+            return new AutentigoClient.VerifiedCredentials(user, user.toString(), Instant.now().plusSeconds(3600));
         }).when(autentigo).verify(email, "pool test password 123");
         var executor = Executors.newFixedThreadPool(20);
         var futures = new ArrayList<Future<UUID>>();
         try {
             for (int i = 0; i < 20; i++)
-                futures.add(executor.submit(() -> accounts.authenticate(email, "pool test password 123").id()));
+                futures.add(executor.submit(() -> accounts.authenticate(email, "pool test password 123").account().id()));
             boolean allEntered;
             try {
                 allEntered = entered.await(5, TimeUnit.SECONDS);
@@ -70,7 +71,7 @@ class PasswordPoolIntegrationTest {
             release.countDown();
             executor.shutdownNow();
             executor.awaitTermination(10, TimeUnit.SECONDS);
-            jdbc.update("DELETE FROM users WHERE id=?", user);
+            jdbc.update("DELETE FROM user_profiles WHERE user_id=?", user);
         }
     }
 }

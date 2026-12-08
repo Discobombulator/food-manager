@@ -2,12 +2,11 @@ const {test, expect} = require("@playwright/test");
 
 async function signedIn(page) {
     const credentials = {
-        login: "error_" + Date.now(),
+        email: "error_" + Date.now() + "@example.test",
         password: "browser error password 123",
     };
-    let csrf = (await (await page.request.get("/api/v1/auth/csrf")).json())
-        .csrfToken;
-    const headers = {"X-CSRF-TOKEN": csrf};
+    let csrf = await (await page.request.get("/api/v1/auth/csrf")).json();
+    const headers = {[csrf.headerName]: csrf.csrfToken};
     expect(
         (
             await page.request.post("/api/v1/auth/register", {
@@ -24,12 +23,12 @@ async function signedIn(page) {
             })
         ).status(),
     ).toBe(200);
-    csrf = (await (await page.request.get("/api/v1/auth/csrf")).json()).csrfToken;
+    csrf = await (await page.request.get("/api/v1/auth/csrf")).json();
     expect(
         (
             await page.request.put("/api/v1/me/profile", {
                 data: {name: "Проверка сети"},
-                headers: {"X-CSRF-TOKEN": csrf},
+                headers: {[csrf.headerName]: csrf.csrfToken},
             })
         ).status(),
     ).toBe(200);
@@ -42,7 +41,7 @@ async function signedIn(page) {
                     preferenceTagIds: [],
                     onboardingCompleted: true,
                 },
-                headers: {"X-CSRF-TOKEN": csrf},
+                headers: {[csrf.headerName]: csrf.csrfToken},
             })
         ).status(),
     ).toBe(200);

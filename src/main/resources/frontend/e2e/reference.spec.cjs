@@ -8,16 +8,15 @@ test("Reference recipes paginate, explain sources and build a week", async ({
                                                                           page,
                                                                       }, info) => {
     const credentials = {
-        login: "reference_" + Date.now(),
+        email: "reference_" + Date.now() + "@example.test",
         password: "reference catalog password 123",
     };
-    let token = (await (await page.request.get("/api/v1/auth/csrf")).json())
-        .csrfToken;
+    let csrf = await (await page.request.get("/api/v1/auth/csrf")).json();
     expect(
         (
             await page.request.post("/api/v1/auth/register", {
                 data: credentials,
-                headers: {"X-CSRF-TOKEN": token},
+                headers: {[csrf.headerName]: csrf.csrfToken},
             })
         ).status(),
     ).toBe(201);
@@ -25,17 +24,16 @@ test("Reference recipes paginate, explain sources and build a week", async ({
         (
             await page.request.post("/api/v1/auth/login", {
                 data: credentials,
-                headers: {"X-CSRF-TOKEN": token},
+                headers: {[csrf.headerName]: csrf.csrfToken},
             })
         ).status(),
     ).toBe(200);
-    token = (await (await page.request.get("/api/v1/auth/csrf")).json())
-        .csrfToken;
+    csrf = await (await page.request.get("/api/v1/auth/csrf")).json();
     expect(
         (
             await page.request.put("/api/v1/me/profile", {
                 data: {name: "Справочный каталог"},
-                headers: {"X-CSRF-TOKEN": token},
+                headers: {[csrf.headerName]: csrf.csrfToken},
             })
         ).status(),
     ).toBe(200);
@@ -49,7 +47,7 @@ test("Reference recipes paginate, explain sources and build a week", async ({
         (
             await page.request.put("/api/v1/me/food-settings", {
                 data: settings,
-                headers: {"X-CSRF-TOKEN": token},
+                headers: {[csrf.headerName]: csrf.csrfToken},
             })
         ).status(),
     ).toBe(200);
@@ -59,7 +57,7 @@ test("Reference recipes paginate, explain sources and build a week", async ({
         expect(
             (await page.context().cookies()).some(
                 (cookie) =>
-                    cookie.name === "FOOD_MANAGER_DOCKER_SESSION" && cookie.httpOnly,
+                    cookie.name === "FOOD_MANAGER_AUTH" && cookie.httpOnly,
             ),
         ).toBeTruthy();
         expect((await page.request.get("/internal/ready")).status()).toBe(404);

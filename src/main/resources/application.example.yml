@@ -5,10 +5,6 @@ spring:
     url: jdbc:postgresql://localhost:5432/foodManagerDB
     username: postgres
     password: CHANGE_ME_LOCALLY
-  session:
-    timeout: 60m
-    jdbc:
-      initialize-schema: never
   jpa:
     open-in-view: false
     hibernate:
@@ -20,12 +16,6 @@ catalog:
   demo-enabled: true
   builtin-path: classpath:catalog/reference-current.json
 server:
-  servlet:
-    session:
-      cookie:
-        http-only: true
-        secure: false
-        same-site: lax
   error:
     include-message: never
     include-stacktrace: never
@@ -44,3 +34,9 @@ management:
           include: readinessState,db
         liveness:
           include: livenessState
+auth:
+  autentigo-issuer: ${AUTH_AUTENTIGO_ISSUER:autentigo}
+  autentigo-public-key-pem: ${AUTH_AUTENTIGO_PUBLIC_KEY_PEM:}
+  rajtigo-url: ${AUTH_RAJTIGO_URL:}
+  rajtigo-operator-permission: ${AUTH_RAJTIGO_OPERATOR_PERMISSION:food-manager.manage_catalog}
+  cookie-secure: ${AUTH_COOKIE_SECURE:false}

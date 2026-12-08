@@ -9,20 +9,15 @@ import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Size;
 import org.springframework.http.ResponseEntity;
-import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
-import org.springframework.security.core.authority.SimpleGrantedAuthority;
-import org.springframework.security.core.context.SecurityContextHolder;
-import org.springframework.security.web.context.SecurityContextRepository;
 import org.springframework.security.web.csrf.CsrfToken;
-import org.springframework.security.web.csrf.CsrfTokenRepository;
 import org.springframework.web.bind.annotation.*;
 import ru.foodmanager.security.AttemptLimiter;
+import ru.foodmanager.security.AutentigoTokenCookie;
 import ru.foodmanager.service.AccountService;
 import ru.foodmanager.service.ProfileService;
 
 import java.net.URI;
 import java.security.Principal;
-import java.util.List;
 import java.util.Map;
 import java.util.UUID;
 
@@ -31,16 +26,15 @@ import java.util.UUID;
 public class AuthController {
     private final AccountService accounts;
     private final ProfileService profiles;
-    private final SecurityContextRepository contexts;
-    private final CsrfTokenRepository tokens;
     private final AttemptLimiter limiter;
+    private final AutentigoTokenCookie authCookie;
 
-    public AuthController(AccountService accounts, ProfileService profiles, SecurityContextRepository contexts, CsrfTokenRepository tokens, AttemptLimiter limiter) {
+    public AuthController(AccountService accounts, ProfileService profiles,
+                          AttemptLimiter limiter, AutentigoTokenCookie authCookie) {
         this.accounts = accounts;
         this.profiles = profiles;
-        this.contexts = contexts;
-        this.tokens = tokens;
         this.limiter = limiter;
+        this.authCookie = authCookie;
     }
 
     @GetMapping("/status")
@@ -69,25 +63,18 @@ public class AuthController {
     AccountService.Account login(@Valid @RequestBody Credentials credentials,
                                  HttpServletRequest request, HttpServletResponse response) {
         var permit = limiter.beginLogin(credentials.email(), request.getRemoteAddr());
-        AccountService.Account account;
+        AccountService.LoginResult login;
         boolean failed = false;
         try {
-            account = accounts.authenticate(credentials.email(), credentials.password());
+            login = accounts.authenticate(credentials.email(), credentials.password());
         } catch (ru.foodmanager.exception.ApiException e) {
             failed = e.code().equals("INVALID_CREDENTIALS");
             throw e;
         } finally {
             limiter.finishLogin(permit, failed);
         }
-        request.getSession(true);
-        request.changeSessionId();
-        var context = SecurityContextHolder.createEmptyContext();
-        context.setAuthentication(UsernamePasswordAuthenticationToken.authenticated(account.id().toString(), null,
-                List.of(new SimpleGrantedAuthority("ROLE_" + accounts.role(account.id())))));
-        SecurityContextHolder.setContext(context);
-        contexts.saveContext(context, request, response);
-        tokens.saveToken(null, request, response);
-        return account;
+        authCookie.write(response, login.accessToken(), login.expiresAt());
+        return login.account();
     }
 
     public record Credentials(

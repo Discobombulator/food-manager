@@ -6,8 +6,5 @@ spring:
     password: ${PRODUCTION_DB_PASSWORD}
 catalog:
   demo-enabled: false
-server:
-  servlet:
-    session:
-      cookie:
-        secure: true
+auth:
+  cookie-secure: true

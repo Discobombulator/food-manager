@@ -1,24 +1,24 @@
 const {test, expect} = require("@playwright/test");
 
 test("photo swipes persist LIKE/SKIP; a photo tap still opens the recipe", async ({page}, info) => {
-    let token = "";
+    let csrf = {};
 
     async function api(path, method = "GET", data) {
         const response = await page.request.fetch("/api/v1" + path, {
-            method, data, headers: method === "GET" ? {} : {"X-CSRF-TOKEN": token},
+            method, data, headers: method === "GET" ? {} : {[csrf.headerName]: csrf.csrfToken},
         });
         expect(response.ok(), method + " " + path).toBeTruthy();
         return response.json();
     }
 
-    token = (await api("/auth/csrf")).csrfToken;
+    csrf = await api("/auth/csrf");
     const credentials = {
-        login: "gesture_" + Date.now() + "_" + info.project.name,
+        email: "gesture_" + Date.now() + "_" + info.project.name + "@example.test",
         password: "gesture browser test password"
     };
     await api("/auth/register", "POST", credentials);
     await api("/auth/login", "POST", credentials);
-    token = (await api("/auth/csrf")).csrfToken;
+    csrf = await api("/auth/csrf");
     await api("/me/profile", "PUT", {name: "Проверка жестов"});
     await api("/me/food-settings", "PUT", {
         allergenIds: [],
@@ -77,9 +77,8 @@ test("photo swipes persist LIKE/SKIP; a photo tap still opens the recipe", async
     const dialog = page.getByRole("dialog");
     await dialog.locator("summary").click();
     await expect(dialog.locator("details")).toHaveAttribute("open", "");
-    const bounds = await dialog.boundingBox();
-    const backdropX = bounds.x + bounds.width / 2;
-    const backdropY = bounds.y / 2;
+    const backdropX = 1;
+    const backdropY = await page.evaluate(() => innerHeight / 2);
     if (info.project.use.hasTouch) await page.touchscreen.tap(backdropX, backdropY);
     else await page.mouse.click(backdropX, backdropY);
     await expect(dialog).toHaveCount(0);

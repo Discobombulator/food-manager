@@ -7,8 +7,5 @@ spring:
 catalog:
   demo-enabled: true
   builtin-path: classpath:catalog/demo.json
-server:
-  servlet:
-    session:
-      cookie:
-        secure: false
+auth:
+  cookie-secure: false

@@ -23,7 +23,7 @@ public class ProfileQueryRepository {
                 .param("allergens", allergenChanges.toArray(UUID[]::new)).query(Long.class).single();
     }
     public void lock(UUID user) {
-        jdbc.sql("SELECT id FROM users WHERE id=:id FOR UPDATE").param("id", user).query(UUID.class).single();
+        jdbc.sql("SELECT user_id FROM user_profiles WHERE user_id=:id FOR UPDATE").param("id", user).query(UUID.class).single();
     }
     public long countKnown(String table, Set<UUID> values) {
         if (!Set.of("allergens", "ingredients", "tags").contains(table)) throw new IllegalArgumentException("Unknown reference table");

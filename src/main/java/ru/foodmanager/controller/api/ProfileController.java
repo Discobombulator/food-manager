@@ -1,10 +1,10 @@
 package ru.foodmanager.controller.api;
 
-import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.*;
 import org.springframework.http.ResponseEntity;
-import org.springframework.security.core.context.SecurityContextHolder;
+import ru.foodmanager.security.AutentigoTokenCookie;
 import org.springframework.web.bind.annotation.*;
 import ru.foodmanager.service.AccountService;
 import ru.foodmanager.service.ProfileService;
@@ -19,10 +19,12 @@ import java.util.UUID;
 public class ProfileController {
     private final ProfileService profiles;
     private final AccountService accounts;
+    private final AutentigoTokenCookie authCookie;
 
-    public ProfileController(ProfileService profiles, AccountService accounts) {
+    public ProfileController(ProfileService profiles, AccountService accounts, AutentigoTokenCookie authCookie) {
         this.profiles = profiles;
         this.accounts = accounts;
+        this.authCookie = authCookie;
     }
 
     @GetMapping
@@ -41,11 +43,9 @@ public class ProfileController {
     }
 
     @DeleteMapping
-    ResponseEntity<Void> delete(Principal p, @Valid @RequestBody DeleteAccount body, HttpServletRequest request) {
+    ResponseEntity<Void> delete(Principal p, @Valid @RequestBody DeleteAccount body, HttpServletResponse response) {
         accounts.delete(UUID.fromString(p.getName()), body.email(), body.currentPassword());
-        var session = request.getSession(false);
-        if (session != null) session.invalidate();
-        SecurityContextHolder.clearContext();
+        authCookie.clear(response);
         return ResponseEntity.noContent().build();
     }
 

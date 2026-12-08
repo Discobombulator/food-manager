@@ -17,6 +17,8 @@ import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.http.HttpStatus;
 import ru.foodmanager.exception.ApiException;
 import ru.foodmanager.service.AutentigoClient;
+import ru.foodmanager.service.RajtigoClient;
+import ru.foodmanager.security.AutentigoJwtVerifier;
 import ru.foodmanager.service.CatalogImportService;
 
 import java.io.ByteArrayInputStream;
@@ -65,6 +67,11 @@ class HttpIntegrationTest {
     ru.foodmanager.validation.SchemaContractValidator schemaValidator;
     @MockitoBean
     AutentigoClient autentigo;
+    @MockitoBean
+    AutentigoJwtVerifier jwtVerifier;
+    @MockitoBean
+    RajtigoClient rajtigo;
+    private final Set<UUID> operators = java.util.concurrent.ConcurrentHashMap.newKeySet();
     private HttpClient client;
     private String token;
 
@@ -73,10 +80,8 @@ class HttpIntegrationTest {
         registry.add("spring.datasource.url", () -> System.getenv("TEST_DB_URL"));
         registry.add("spring.datasource.username", () -> System.getenv().getOrDefault("TEST_DB_USER", "food_test"));
         registry.add("spring.datasource.password", () -> System.getenv().getOrDefault("TEST_DB_PASSWORD", ""));
-        registry.add("server.servlet.session.cookie.secure", () -> "false");
         registry.add("limits.registration-per-ip", () -> "100");
         registry.add("health.internal.probes", () -> "true");
-        registry.add("server.servlet.session.cookie.name", () -> "FOOD_MANAGER_TEST_SESSION");
     }
 
     @BeforeEach
@@ -95,8 +100,12 @@ class HttpIntegrationTest {
             if (identity == null || !identity.password().equals(call.getArgument(1))) {
                 throw new ApiException(HttpStatus.UNAUTHORIZED, "INVALID_CREDENTIALS", "Неверный адрес электронной почты или пароль");
             }
-            return identity.id();
+            return new AutentigoClient.VerifiedCredentials(identity.id(), identity.id().toString(), Instant.now().plusSeconds(3600));
         }).when(autentigo).verify(anyString(), anyString());
+        doAnswer(call -> new AutentigoJwtVerifier.Claims(UUID.fromString(call.getArgument(0)), Instant.now().plusSeconds(3600)))
+                .when(jwtVerifier).verify(anyString());
+        doAnswer(call -> operators.contains(UUID.fromString(call.getArgument(0))))
+                .when(rajtigo).hasPermission(anyString(), anyString(), anyString());
         client = HttpClient.newBuilder().cookieHandler(new CookieManager(null, CookiePolicy.ACCEPT_ALL)).build();
     }
 
@@ -123,7 +132,7 @@ class HttpIntegrationTest {
         String id = json.readTree(registration.body()).get("id").asText();
         assertThat(request("POST", "/auth/login", credentials, true).statusCode()).isEqualTo(200);
         csrf();
-        jdbc.update("UPDATE users SET role='OPERATOR' WHERE id=CAST(? AS uuid)", id);
+        operators.add(UUID.fromString(id));
         assertThat(request("POST", "/auth/login", credentials, true).statusCode()).isEqualTo(200);
         csrf();
 
@@ -844,7 +853,7 @@ class HttpIntegrationTest {
         var metricsUrl = URI.create("http://localhost:" + port + "/actuator/metrics/food_manager.generation");
         assertThat(client.send(HttpRequest.newBuilder(metricsUrl).GET().build(), HttpResponse.BodyHandlers.ofString()).statusCode()).isEqualTo(403);
         UUID id = UUID.fromString(json.readTree(request("GET", "/me", null, false).body()).get("id").asText());
-        jdbc.update("UPDATE users SET role='OPERATOR' WHERE id=?", id);
+        operators.add(id);
         assertThat(request("POST", "/auth/login", credentials, true).statusCode()).isEqualTo(200);
         csrf();
         var result = client.send(HttpRequest.newBuilder(metricsUrl).GET().build(), HttpResponse.BodyHandlers.ofString());
@@ -856,10 +865,8 @@ class HttpIntegrationTest {
     }
 
     @Test
-    void databaseCannotPersistAnAuthenticatedSessionForDeletedAccount() {
-        UUID session = UUID.randomUUID();
-        assertThatThrownBy(() -> jdbc.update("INSERT INTO spring_session(primary_id,session_id,creation_time,last_access_time,max_inactive_interval,expiry_time,principal_name) VALUES (?, ?, 1, 1, 3600, 9999999999999, ?)",
-                session.toString(), session.toString(), UUID.randomUUID().toString())).isInstanceOf(org.springframework.dao.DataIntegrityViolationException.class);
+    void databaseDoesNotStoreServerSessions() {
+        assertThat(jdbc.queryForObject("SELECT count(*) FROM information_schema.tables WHERE table_schema=current_schema() AND table_name LIKE 'spring_session%'", Integer.class)).isZero();
     }
 
     @Test
@@ -884,7 +891,7 @@ class HttpIntegrationTest {
             assertThat(active.stream().filter(r -> r.mealTypes().contains(meal)).count()).isGreaterThanOrEqualTo(20);
         String email = UUID.randomUUID() + "@example.test";
         accounts.register(email, "long password for tests");
-        UUID user = accounts.authenticate(email, "long password for tests").id();
+        UUID user = accounts.authenticate(email, "long password for tests").account().id();
         profiles.update(user, "Каталог 100", null, null);
         profiles.settings(user, Set.of(), Set.of(), Set.of(), true);
         for (var meal : ru.foodmanager.model.MealType.values()) {
@@ -1016,34 +1023,27 @@ class HttpIntegrationTest {
         assertThat(List.of(ar.statusCode(), br.statusCode())).containsExactlyInAnyOrder(201, 409);
         assertThat(json.readTree(ar.statusCode() == 409 ? ar.body() : br.body()).get("code").asText()).isEqualTo("EMAIL_TAKEN");
         UUID id = UUID.fromString(json.readTree(ar.statusCode() == 201 ? ar.body() : br.body()).get("id").asText());
-        assertThat(jdbc.queryForObject("SELECT count(*) FROM users WHERE id=?", Integer.class, id)).isZero();
+        assertThat(jdbc.queryForObject("SELECT count(*) FROM information_schema.tables WHERE table_schema=current_schema() AND table_name='users'", Integer.class)).isZero();
         assertThat(jdbc.queryForObject("SELECT count(*) FROM user_profiles WHERE user_id=?", Integer.class, id)).isZero();
         assertThat(request("POST", "/auth/register", body.substring(0, body.length() - 1) + ",\"role\":\"OPERATOR\"}", true).statusCode()).isEqualTo(400);
         assertThat(request("POST", "/auth/login", body, true).statusCode()).isEqualTo(200);
         assertThat(jdbc.queryForObject("SELECT count(*) FROM user_profiles WHERE user_id=?", Integer.class, id)).isEqualTo(1);
-        assertThat(jdbc.queryForObject("SELECT role FROM users WHERE id=?", String.class, id)).isEqualTo("USER");
+        assertThat(jdbc.queryForObject("SELECT count(*) FROM information_schema.columns WHERE table_schema=current_schema() AND table_name='user_profiles' AND column_name='discovery_revision'", Integer.class)).isEqualTo(1);
     }
 
     @Test
-    void loginRotatesSessionAndExpiredSessionCannotReadPersonalData() throws Exception {
+    void loginUsesExpiringAutentigoTokenCookie() throws Exception {
         csrf();
         String login = "expiry_" + UUID.randomUUID().toString().replace("-", "").substring(0, 20) + "@example.test";
         String body = json.writeValueAsString(Map.of("email", login, "password", "session expiry test password"));
         assertThat(request("POST", "/auth/register", body, true).statusCode()).isEqualTo(201);
         var cookies = (CookieManager) client.cookieHandler().orElseThrow();
-        String before = cookies.getCookieStore().getCookies().stream().filter(c -> c.getName().equals("FOOD_MANAGER_TEST_SESSION")).findFirst().orElseThrow().getValue();
         var loggedIn = request("POST", "/auth/login", body, true);
         assertThat(loggedIn.statusCode()).isEqualTo(200);
-        String user = json.readTree(loggedIn.body()).get("id").asText();
-        String after = cookies.getCookieStore().getCookies().stream().filter(c -> c.getName().equals("FOOD_MANAGER_TEST_SESSION")).findFirst().orElseThrow().getValue();
-        assertThat(after).isNotEqualTo(before);
-        var oldSession = HttpClient.newHttpClient().send(HttpRequest.newBuilder(URI.create("http://localhost:" + port + "/api/v1/me"))
-                .header("Cookie", "FOOD_MANAGER_TEST_SESSION=" + before).GET().build(), HttpResponse.BodyHandlers.ofString());
-        assertThat(oldSession.statusCode()).isEqualTo(401);
+        var authCookie = cookies.getCookieStore().getCookies().stream().filter(c -> c.getName().equals("FOOD_MANAGER_AUTH")).findFirst().orElseThrow();
+        assertThat(authCookie.isHttpOnly()).isTrue();
         assertThat(request("GET", "/me", null, false).statusCode()).isEqualTo(200);
-        assertThat(jdbc.queryForObject("SELECT max_inactive_interval FROM spring_session WHERE principal_name=?", Integer.class, user)).isEqualTo(3600);
-        assertThat(jdbc.update("UPDATE spring_session SET last_access_time=0,expiry_time=0 WHERE principal_name=?", user)).isEqualTo(1);
-        assertThat(request("GET", "/me", null, false).statusCode()).isEqualTo(401);
+        assertThat(authCookie.getMaxAge()).isBetween(1L, 3600L);
     }
 
     @Test
@@ -1060,7 +1060,7 @@ class HttpIntegrationTest {
         assertThat(json.readTree(duplicate.body()).get("code").asText()).isEqualTo("EMAIL_TAKEN");
         assertThat(jdbc.queryForObject("""
                 SELECT count(*) FROM information_schema.columns
-                WHERE table_schema = current_schema() AND table_name = 'users' AND column_name IN ('login', 'email', 'password_hash')
+                WHERE table_schema = current_schema() AND table_name = 'user_profiles' AND column_name IN ('login', 'email', 'password_hash')
                 """, Integer.class)).isZero();
         assertThat(request("POST", "/auth/login", credentials, true).statusCode()).isEqualTo(200);
         assertThat(request("GET", "/me", null, false).statusCode()).isEqualTo(200);
@@ -1075,10 +1075,10 @@ class HttpIntegrationTest {
         assertThat(settings.statusCode()).as(settings.body()).isEqualTo(200);
         assertThat(json.readTree(settings.body()).get("restrictionsRevision").asLong()).isEqualTo(2);
         assertThat(json.readTree(request("GET", "/me", null, false).body()).get("onboardingCompleted").asBoolean()).isTrue();
-        assertThat(jdbc.queryForObject("SELECT count(*) FROM spring_session WHERE principal_name IS NOT NULL", Integer.class)).isPositive();
+        assertThat(jdbc.queryForObject("SELECT count(*) FROM information_schema.tables WHERE table_schema=current_schema() AND table_name LIKE 'spring_session%'", Integer.class)).isZero();
         var loggedOut = request("POST", "/auth/logout", null, true);
         assertThat(loggedOut.statusCode()).isEqualTo(204);
-        assertThat(loggedOut.headers().allValues("Set-Cookie")).anyMatch(value -> value.startsWith("FOOD_MANAGER_TEST_SESSION="));
+        assertThat(loggedOut.headers().allValues("Set-Cookie")).anyMatch(value -> value.startsWith("FOOD_MANAGER_AUTH="));
         assertThat(loggedOut.headers().allValues("Set-Cookie")).noneMatch(value -> value.startsWith("SESSION="));
         assertThat(request("GET", "/me", null, false).statusCode()).isEqualTo(401);
     }
@@ -1116,6 +1116,6 @@ class HttpIntegrationTest {
         assertThat(request("GET", "/me", null, false).statusCode()).isEqualTo(401);
         client = firstBrowser;
         assertThat(request("GET", "/me", null, false).statusCode()).isEqualTo(401);
-        assertThat(jdbc.queryForObject("SELECT count(*) FROM users WHERE id=?", Integer.class, id)).isZero();
+        assertThat(jdbc.queryForObject("SELECT count(*) FROM user_profiles WHERE user_id=?", Integer.class, id)).isZero();
     }
 }

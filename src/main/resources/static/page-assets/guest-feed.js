@@ -14,6 +14,13 @@ const nutritionNumber = new Intl.NumberFormat("ru-RU", {maximumFractionDigits: 1
 const channel = typeof BroadcastChannel === "undefined" ? null : new BroadcastChannel("mp_guest_v1");
 const feedPageSize = 4;
 let guest, persistent, current, cursor, lastType, expiryTimer, requestGeneration = 0, saving = false;
+let recipeOpener = null;
+
+dialog.addEventListener("close", () => {
+    const opener = recipeOpener;
+    recipeOpener = null;
+    if (opener?.isConnected && !opener.disabled) requestAnimationFrame(() => opener.focus());
+});
 
 const lock = operation => navigator.locks ? navigator.locks.request("mp_guest_v1", operation) : Promise.resolve(operation());
 const expired = state => state.expiresAt * 1000 <= Date.now();
@@ -244,6 +251,10 @@ element("open-recipe").addEventListener("click", async () => {
     if (!current) return;
     const {dish} = current;
     const generation = requestGeneration;
+    // Touch browsers don't necessarily focus a button when it is tapped.
+    // Set the dialog's return-focus target explicitly before opening it.
+    recipeOpener = element("open-recipe");
+    recipeOpener.focus();
     element("recipe-name").textContent = dish.name;
     element("recipe-status").textContent = "Открываем рецепт…";
     element("recipe-description").textContent = "";

@@ -26,7 +26,7 @@ public class DiscoveryQueryRepository {
                 .list();
     }
     public long discoveryRevision(UUID user) {
-        return jdbc.sql("SELECT discovery_revision FROM users WHERE id=:id").param("id", user).query(Long.class).single();
+        return jdbc.sql("SELECT discovery_revision FROM user_profiles WHERE user_id=:id").param("id", user).query(Long.class).single();
     }
     public long catalogRevision() {
         return jdbc.sql("SELECT catalog_revision FROM catalog_state WHERE id=1").query(Long.class).single();

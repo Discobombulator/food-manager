@@ -37,28 +37,6 @@
     "dish_version_id": {"type": "uuid", "required": true, "generated": ""},
     "grams": {"type": "integer", "required": true, "generated": ""}
   },
-  "users": {
-    "discovery_revision": {
-      "type": "bigint",
-      "required": true,
-      "generated": ""
-    },
-    "id": {
-      "type": "uuid",
-      "required": true,
-      "generated": ""
-    },
-    "role": {
-      "type": "character varying(16)",
-      "required": true,
-      "generated": ""
-    },
-    "created_at": {
-      "type": "timestamp with time zone",
-      "required": true,
-      "generated": ""
-    }
-  },
   "dishes": {
     "primary_feed_type": {
       "type": "character varying(16)",
@@ -434,46 +412,9 @@
       "type": "bigint",
       "required": true,
       "generated": ""
-    }
-  },
-  "spring_session": {
-    "user_id": {
-      "type": "uuid",
-      "required": false,
-      "generated": "s"
     },
-    "primary_id": {
-      "type": "character(36)",
-      "required": true,
-      "generated": ""
-    },
-    "session_id": {
-      "type": "character(36)",
-      "required": true,
-      "generated": ""
-    },
-    "expiry_time": {
+    "discovery_revision": {
       "type": "bigint",
-      "required": true,
-      "generated": ""
-    },
-    "creation_time": {
-      "type": "bigint",
-      "required": true,
-      "generated": ""
-    },
-    "principal_name": {
-      "type": "character varying(100)",
-      "required": false,
-      "generated": ""
-    },
-    "last_access_time": {
-      "type": "bigint",
-      "required": true,
-      "generated": ""
-    },
-    "max_inactive_interval": {
-      "type": "integer",
       "required": true,
       "generated": ""
     }
@@ -689,23 +630,6 @@
     },
     "price_effective_at": {
       "type": "timestamp with time zone",
-      "required": true,
-      "generated": ""
-    }
-  },
-  "spring_session_attributes": {
-    "attribute_name": {
-      "type": "character varying(200)",
-      "required": true,
-      "generated": ""
-    },
-    "attribute_bytes": {
-      "type": "bytea",
-      "required": true,
-      "generated": ""
-    },
-    "session_primary_id": {
-      "type": "character(36)",
       "required": true,
       "generated": ""
     }

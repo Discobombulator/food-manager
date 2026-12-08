@@ -4,19 +4,6 @@ test("registration → profile → choices → plan → portion → save → sho
                                                                                                page,
                                                                                            }, info) => {
     const errors = [];
-    if (process.env.DOCKER_SMOKE === "1") {
-        await page
-            .context()
-            .addCookies([
-                {
-                    name: "SESSION",
-                    value: "native-session-sentinel",
-                    url: process.env.UI_BASE_URL,
-                    httpOnly: true,
-                    sameSite: "Lax",
-                },
-            ]);
-    }
     page.on("pageerror", (e) => errors.push(e.message));
     await page.goto("/login");
     await expect(
@@ -46,6 +33,7 @@ test("registration → profile → choices → plan → portion → save → sho
     await expect(
         page.getByRole("heading", {name: "Давайте подберём ваш вкус"}),
     ).toBeVisible();
+    expect((await page.context().cookies()).find(cookie => cookie.name === "FOOD_MANAGER_AUTH")?.httpOnly).toBeTruthy();
     await page.getByLabel("Имя", {exact: true}).fill("Тестовая кухня");
     await page
         .getByRole("button", {name: "Подтвердить и выбрать блюда →"})
@@ -73,7 +61,7 @@ test("registration → profile → choices → plan → portion → save → sho
     await expect(portions).toHaveCount(4);
     await portions.first().fill("250");
     await page.getByRole("button", {name: "Обновить порцию"}).first().click();
-    await expect(portions.first()).toHaveValue("250.000");
+    await expect(portions.first()).toHaveValue("250");
     await page.getByRole("link", {name: "Заменить блюдо"}).first().click();
     await expect(page.getByRole("heading", {name: "Заменить блюдо"})).toBeVisible();
     await page.getByRole("button", {name: "Выбрать блюдо"}).first().click();
@@ -92,10 +80,7 @@ test("registration → profile → choices → plan → portion → save → sho
     await page.goto("/discover");
     await page.getByRole("button", {name: "Выйти из аккаунта"}).click();
     await expect(page.locator("main[data-mode=guest]")).toBeVisible();
-    if (process.env.DOCKER_SMOKE === "1") {
-        expect((await page.context().cookies()).find(cookie => cookie.name === "SESSION")?.value)
-            .toBe("native-session-sentinel");
-    }
+    expect((await page.context().cookies()).some(cookie => cookie.name === "FOOD_MANAGER_AUTH")).toBeFalsy();
     await page.getByRole("link", {name: "Войти", exact: true}).click();
     await page.getByLabel("Электронная почта").fill(email);
     await page.getByLabel("Пароль", {exact: true}).fill("browser test password 123");

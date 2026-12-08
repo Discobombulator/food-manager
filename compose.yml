@@ -4,25 +4,56 @@ x-logging: &logging
   options:
     max-size: "10m"
     max-file: "3"
+x-rajtigo-environment: &rajtigo-environment
+  APP_PORT: "8080"
+  POSTGRES_URL: jdbc:postgresql://db:5432/rajtigo
+  POSTGRES_USER: rajtigo
+  POSTGRES_PASSWORD: ${RAJTIGO_DB_PASSWORD:?Set RAJTIGO_DB_PASSWORD in .env}
+  JWT_ISSUER: ${AUTENTIGO_JWT_ISSUER:-autentigo}
+  JWT_PUBLIC_KEY_PEM: ${AUTENTIGO_JWT_PUBLIC_KEY_PEM:?Set AUTENTIGO_JWT_PUBLIC_KEY_PEM in .env}
+  NAMESPACE_OWNERSHIP_NAMESPACE: ${RAJTIGO_NAMESPACE_OWNERSHIP_NAMESPACE:-rajtigo}
+  NAMESPACE_OWNERSHIP_PERMISSION_NAME: ${RAJTIGO_NAMESPACE_OWNERSHIP_PERMISSION_NAME:-manage_namespace}
+  NAMESPACE_OWNERSHIP_PERMISSION_DESCRIPTION: ${RAJTIGO_NAMESPACE_OWNERSHIP_PERMISSION_DESCRIPTION:-Grants rights to manage a namespace.}
+  NAMESPACE_OWNERSHIP_ROLE_NAME: ${RAJTIGO_NAMESPACE_OWNERSHIP_ROLE_NAME:-namespace_owner}
+  NAMESPACE_OWNERSHIP_ROLE_DESCRIPTION: ${RAJTIGO_NAMESPACE_OWNERSHIP_ROLE_DESCRIPTION:-Bundles namespace management rights.}
 services:
   db:
     image: docker.io/library/postgres:17.9-alpine
     restart: unless-stopped
     environment:
-      POSTGRES_DB: food_manager
+      POSTGRES_DB: postgres
       POSTGRES_USER: postgres
       POSTGRES_PASSWORD: ${DB_ADMIN_PASSWORD:?Set DB_ADMIN_PASSWORD in .env}
-      APP_DB_PASSWORD: ${DB_PASSWORD:?Set DB_PASSWORD in .env}
     volumes:
       - postgres_data:/var/lib/postgresql/data
-      - ./src/tools/containers/postgres-init.sh:/docker-entrypoint-initdb.d/10-app-role.sh:ro
+    networks:
+      - auth
     healthcheck:
-      test: [ "CMD-SHELL", "pg_isready -h 127.0.0.1 -U postgres -d food_manager" ]
+      test: [ "CMD-SHELL", "pg_isready -h 127.0.0.1 -U postgres -d postgres" ]
       interval: 5s
       timeout: 3s
       retries: 20
     cpus: 2.0
     mem_limit: 1536m
+    logging: *logging
+  db-init:
+    image: docker.io/library/postgres:17.9-alpine
+    restart: "no"
+    entrypoint: [ "/bin/sh", "/opt/postgres-provision.sh" ]
+    environment:
+      POSTGRES_HOST: db
+      POSTGRES_USER: postgres
+      DB_ADMIN_PASSWORD: ${DB_ADMIN_PASSWORD:?Set DB_ADMIN_PASSWORD in .env}
+      DB_PASSWORD: ${DB_PASSWORD:?Set DB_PASSWORD in .env}
+      AUTENTIGO_DB_PASSWORD: ${AUTENTIGO_DB_PASSWORD:?Set AUTENTIGO_DB_PASSWORD in .env}
+      RAJTIGO_DB_PASSWORD: ${RAJTIGO_DB_PASSWORD:?Set RAJTIGO_DB_PASSWORD in .env}
+    volumes:
+      - ./src/tools/containers/postgres-provision.sh:/opt/postgres-provision.sh:ro
+    networks:
+      - auth
+    depends_on:
+      db:
+        condition: service_healthy
     logging: *logging
   app:
     build: .
@@ -37,9 +68,13 @@ services:
       SPRING_DATASOURCE_USERNAME: food_manager
       SPRING_DATASOURCE_PASSWORD: ${DB_PASSWORD:?Set DB_PASSWORD in .env}
       SPRING_DATASOURCE_HIKARI_CONNECTION_TIMEOUT: 3000
-      SERVER_SERVLET_SESSION_COOKIE_NAME: FOOD_MANAGER_DOCKER_SESSION
       SERVER_FORWARD_HEADERS_STRATEGY: none
       AUTH_AUTENTIGO_URL: http://autentigo:8080
+      AUTH_AUTENTIGO_ISSUER: ${AUTENTIGO_JWT_ISSUER:-autentigo}
+      AUTH_AUTENTIGO_PUBLIC_KEY_PEM: ${AUTENTIGO_JWT_PUBLIC_KEY_PEM:?Set AUTENTIGO_JWT_PUBLIC_KEY_PEM in .env}
+      AUTH_RAJTIGO_URL: http://rajtigo:8080
+      AUTH_RAJTIGO_OPERATOR_PERMISSION: ${RAJTIGO_OPERATOR_PERMISSION:-food_manager.manage_catalog}
+      AUTH_COOKIE_SECURE: ${AUTH_COOKIE_SECURE:-false}
       HEALTH_INTERNAL_PROBES: "true"
       CATALOG_DEMO_ENABLED: ${CATALOG_DEMO_ENABLED:-true}
       DISCOVERY_GUEST_DISCOVERY_ENABLED: ${DISCOVERY_GUEST_DISCOVERY_ENABLED:-true}
@@ -48,7 +83,11 @@ services:
     depends_on:
       db:
         condition: service_healthy
+      db-init:
+        condition: service_completed_successfully
       autentigo:
+        condition: service_started
+      rajtigo:
         condition: service_started
     networks:
       - default
@@ -94,7 +133,7 @@ services:
     environment:
       APP_PORT: "8080"
       JAVA_TOOL_OPTIONS: -Dlogback.configurationFile=/etc/autentigo/logback.xml
-      POSTGRES_URL: jdbc:postgresql://autentigo-db:5432/autentigo
+      POSTGRES_URL: jdbc:postgresql://db:5432/autentigo
       POSTGRES_USER: autentigo
       POSTGRES_PASSWORD: ${AUTENTIGO_DB_PASSWORD:?Set AUTENTIGO_DB_PASSWORD in .env}
       JWT_ISSUER: ${AUTENTIGO_JWT_ISSUER:-autentigo}
@@ -110,28 +149,32 @@ services:
     networks:
       - auth
     depends_on:
-      autentigo-db:
-        condition: service_healthy
+      db-init:
+        condition: service_completed_successfully
     logging: *logging
-  autentigo-db:
-    image: docker.io/library/postgres:17.9-alpine
+  rajtigo:
+    build: ./rajtigo
+    image: localhost/food-manager-rajtigo:local
     restart: unless-stopped
-    environment:
-      POSTGRES_DB: autentigo
-      POSTGRES_USER: autentigo
-      POSTGRES_PASSWORD: ${AUTENTIGO_DB_PASSWORD:?Set AUTENTIGO_DB_PASSWORD in .env}
-    volumes:
-      - autentigo_data:/var/lib/postgresql/data
+    environment: *rajtigo-environment
+    ports:
+      - "127.0.0.1:${RAJTIGO_PORT:-8090}:8080"
     networks:
       - auth
-    healthcheck:
-      test: [ "CMD-SHELL", "pg_isready -h 127.0.0.1 -U autentigo -d autentigo" ]
-      interval: 5s
-      timeout: 3s
-      retries: 20
+    depends_on:
+      db-init:
+        condition: service_completed_successfully
     logging: *logging
+  rajtigo-cli:
+    profiles: [ "tools" ]
+    build:
+      context: ./rajtigo
+      target: build
+    entrypoint: [ "sbt" ]
+    environment: *rajtigo-environment
+    networks:
+      - auth
 volumes:
   postgres_data:
-  autentigo_data:
 networks:
   auth:

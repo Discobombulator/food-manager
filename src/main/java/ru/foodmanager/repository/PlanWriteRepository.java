@@ -18,7 +18,7 @@ public class PlanWriteRepository {
     }
 
     public boolean lockUser(UUID user) {
-        return jdbc.sql("SELECT id FROM users WHERE id=:id FOR UPDATE")
+        return jdbc.sql("SELECT user_id FROM user_profiles WHERE user_id=:id FOR UPDATE")
                 .param("id", user).query(UUID.class).optional().isPresent();
     }
 

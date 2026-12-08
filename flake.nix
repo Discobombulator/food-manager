@@ -18,12 +18,10 @@
           packages = with pkgs; [
             jdk21
             maven
-            nodejs_22
-            postgresql_17
-            docker-client
             just
             openssl
-          ] ++ pkgs.lib.optionals pkgs.stdenv.isLinux [ pkgs.docker-compose ];
+            python3
+          ];
 
           JAVA_HOME = pkgs.jdk21.home;
         };

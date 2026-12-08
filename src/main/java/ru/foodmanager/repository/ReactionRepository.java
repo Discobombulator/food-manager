@@ -32,7 +32,7 @@ public class ReactionRepository {
     }
 
     public void lockAccount(UUID user) {
-        jdbc.sql("SELECT id FROM users WHERE id=:user FOR UPDATE").param("user", user).query(UUID.class).single();
+        jdbc.sql("SELECT user_id FROM user_profiles WHERE user_id=:user FOR UPDATE").param("user", user).query(UUID.class).single();
     }
 
     public int insertIfAbsent(UUID user, UUID dish, String reaction) {
@@ -66,7 +66,7 @@ public class ReactionRepository {
     }
 
     public void incrementRevision(UUID user) {
-        jdbc.sql("UPDATE users SET discovery_revision=discovery_revision+1 WHERE id=:user").param("user", user).update();
+        jdbc.sql("UPDATE user_profiles SET discovery_revision=discovery_revision+1 WHERE user_id=:user").param("user", user).update();
     }
 
     public record Decisions(Map<UUID, String> reactions, Set<UUID> favorites, Map<UUID, Instant> reactionTimes,

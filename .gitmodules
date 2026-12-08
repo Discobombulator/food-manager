@@ -1,3 +1,7 @@
 [submodule "autentigo"]
 	path = autentigo
 	url = git@github.com:ASHGOLDOFFICIAL/autentigo.git
+[submodule "rajtigo"]
+	path = rajtigo
+	url = git@github.com:ASHGOLDOFFICIAL/rajtigo.git
+	branch = master
