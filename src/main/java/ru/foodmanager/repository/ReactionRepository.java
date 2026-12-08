@@ -55,6 +55,18 @@ public class ReactionRepository {
                 .param("user", user).param("dish", dish).update();
     }
 
+    public int resetWeeklyHistory() {
+        return jdbc.sql("""
+                WITH cleared AS (
+                    DELETE FROM user_dish_reactions
+                    RETURNING user_id
+                )
+                UPDATE user_profiles
+                SET discovery_revision = discovery_revision + 1
+                WHERE user_id IN (SELECT DISTINCT user_id FROM cleared)
+                """).update();
+    }
+
     public int addFavorite(UUID user, UUID dish) {
         return jdbc.sql("INSERT INTO favorites(user_id,dish_id) VALUES (:user,:dish) ON CONFLICT DO NOTHING")
                 .param("user", user).param("dish", dish).update();

@@ -15,6 +15,7 @@
         <a href="/history?reaction=LIKE" th:attr="aria-current=${reaction == 'LIKE' ? 'page' : null}">Понравились</a>
         <a href="/history?reaction=SKIP" th:attr="aria-current=${reaction == 'SKIP' ? 'page' : null}">Пропущены</a>
     </nav>
+    <p th:if="${mode == 'history'}">История очищается каждый понедельник в 00:00 по времени Екатеринбурга. После этого блюда снова появятся в подборе.</p>
     <p th:if="${stale}">Список изменился. <a th:href="@{/{mode}(mode=${mode},reaction=${reaction})}">Открыть первую страницу</a></p>
     <th:block th:if="${page != null}">
         <p th:if="${page.items.isEmpty()}">Здесь пока нет блюд.</p>
